@@ -14,8 +14,460 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 19;
+const SEED_VERSION = 21;
 const SEED_EVENTS = [
+{
+  "id": "math-2026-alpoge-abc-vojta-announcement",
+  "domain": "math",
+  "date": "2026-12-08",
+  "title": "Alpöge 公告 Claude 辅助的 abc、Vojta 等结果，目前仅公开命题",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Levent Alpöge / 暂未具名的合作者",
+  "model": "Claude（具体版本未披露）",
+  "summary": "Alpöge 公告与合作者大量使用 Claude 获得数体上的统一 abc、有效 Roth、有效 Mordell、Vojta、有效 Zilber–Pink 等结果。作者网站目前提供 statements_only.tar.gz；本站读取到 41 个 Lean 文件、7,424 行，每个最终命题均以 sorry 代替证明。",
+  "impact": "这是一组重大结果的作者公告，尚不能认定 abc 已解决或已经机检。公开包给出主张供比较，没有完整证明或新理论的定义；不能将此前 RH 的外部核验沿用到本批。暂按一组公告收录，不将 41 个声明计为 41 项已解决问题。日期采用北京时间 12 月 8 日，原帖为 12 月 7 日 23:21 UTC；核对截至 12 月 9 日。",
+  "before": "abc 与一系列有效丢番图问题的公开证明缺口",
+  "after": "作者公告 + 41 个命题文件 / 证明待公开",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Alpöge 原始公告：结果清单与 Claude 分工",
+      "url": "https://x.com/__alpoge__/status/2130080183470411888",
+      "type": "作者公告 · 北京时间 2026-12-08"
+    },
+    {
+      "title": "作者公开包：statements_only.tar.gz",
+      "url": "https://alpo.ge/statements_only.tar.gz",
+      "type": "本站读取：41 文件、41 个 sorry，非完整证明"
+    }
+  ]
+},
+{
+  "id": "math-2026-deepmind-formal-papers-paperlib",
+  "domain": "math",
+  "date": "2026-12-04",
+  "title": "Google 发布“约 2.8 万篇”论文形式化资料库，当前目录列 25,024 篇",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind / Formal Papers / PaperLib",
+  "model": "AI 自动形式化系统；所查样例标注 Gemini 4",
+  "summary": "Formal Papers 将既有数学与计算机科学文献转为 Lean 4 工程，并共享 PaperLib 背景库。传播中的规模为约 28,000 篇；本站读取的官方目录 12 月 8 日 12:04:54 UTC 快照实际列出 25,024 篇已开放条目，应与全仓库或其他快照口径分开。",
+  "impact": "这是既有论文的规模化形式化资料发布，不能计为新解 2.8 万个开放问题。官方明确：无 sorry 的内核检查仍不能保证命题忠实于原论文；部分结果依赖作为额外公理的 megatheorem。差异说明可能来自隐含约定或 AI 翻译错误，不能据此宣称大量人类论文被推翻。所查样例为 agent-reviewed，作者未被联系；本站未批量重建。日期采用主仓库创建日。",
+  "before": "研究论文逐篇形式化 / 背景理论重复建设",
+  "after": "数万篇实验性形式化 + 共享 PaperLib",
+  "featured": true,
+  "sources": [
+    {
+      "title": "官方仓库：项目范围、megatheorem 与准确性说明",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "type": "一手资料 · 实验性 AI 形式化"
+    },
+    {
+      "title": "官方目录统计快照：paper_count = 25024",
+      "url": "https://google-deepmind.github.io/formal-papers/data/manifest.json",
+      "type": "本站读取 · built_at 2026-12-08T12:04:54Z"
+    },
+    {
+      "title": "样例元数据：模型、标准公理及 agent-reviewed",
+      "url": "https://github.com/google-deepmind/formal-papers-2024/blob/main/arxiv/2407.14091/formalization.yaml",
+      "type": "单篇样例 · 不代表全库均无额外公理"
+    }
+  ]
+},
+{
+  "id": "math-2026-claude-invariant-subspace-counterexample",
+  "domain": "math",
+  "date": "2026-12-02",
+  "title": "Claude 五页反例否定复 Hilbert 空间不变子空间问题，Tao 发布读稿视频",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Anthropic / Claude；Terence Tao 公开读稿",
+  "model": "内部 Claude 研究模型（Claude Tag；版本未披露）",
+  "summary": "Anthropic 公开 ℓ²(ℕ,ℂ) 上有界线性算子的反例及 Lean 工程：其闭不变子空间只有零空间与全空间。作者披露证明由内部 Claude 于 11 月 14 日产出，研究人员核读并改进表述；12 月 2 日公开，Tao 于 12 月 6 日发布阅读这篇短证明的视频。",
+  "impact": "反例针对可分无限维复 Hilbert 空间的经典问题，不是有限维矩阵，也不是只重复早已存在的 Banach 空间反例。公开论文和 Lean 均归于 Claude；Tao 的角色是阅读解释，不应写成 Tao 与 Claude 共同发现。仓库提供主命题、偏差清单及检查方法，报告标准公理和额外内核检查；本站未本地重建，保留机构发布标签。五页论文与形式化代码的规模分开理解。",
+  "before": "复 Hilbert 空间上的经典不变子空间问题",
+  "after": "ℓ² 上无非平凡闭不变子空间的有界算子",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Anthropic：论文、发现归属、Lean 与偏差清单",
+      "url": "https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces",
+      "type": "原始发布 · 2026-12-02"
+    },
+    {
+      "title": "Claude：A counterexample to the invariant subspace problem on ℓ²",
+      "url": "https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/paper.pdf",
+      "type": "原始论文 · 含 AI usage statement"
+    },
+    {
+      "title": "Terence Tao：Reading the negative answer to the invariant subspace problem",
+      "url": "https://www.youtube.com/watch?v=uMrZxpr8gWE",
+      "type": "本人频道读稿 · 发布于 2026-12-06"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-exotic-four-spheres",
+  "domain": "math",
+  "date": "2026-12-04",
+  "title": "OpenAI 发布 exotic 四维球面手稿，声称否定四维光滑庞加莱猜想",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI",
+  "model": "未具名的内部 OpenAI 研究模型",
+  "summary": "第 381 族六篇手稿提出 Khovanov 同调与非阿贝尔单极子两条路线，构造与标准四维球面同胚但不微分同胚的光滑流形，并讨论光滑纽结、Yamabe 不变量与连通和。官方同时公开否定四维光滑庞加莱猜想的 Lean 材料。",
+  "impact": "四维的光滑结构问题与 Perelman 解决的三维庞加莱猜想不同。Lean 范围说明明确：形式化采用不同于配套论文的论证，直接排除微分同胚，没有计算 Yamabe 不变量；不能将六篇全部结论称为已机检。本站未编译、未取得独立专家全面审阅，按待审阅收录。日期为官方 12 月 4 日版本，仓库公开合并在 12 月 5 日；六篇按一个结果家族记档。",
+  "before": "四维拓扑球面是否必有标准光滑结构",
+  "after": "exotic S⁴ 构造声明 / 六篇手稿 + 所选 Lean",
+  "featured": true,
+  "sources": [
+    {
+      "title": "OpenAI 发布历史：2026-12-04 第 381 族",
+      "url": "https://github.com/openai/math/blob/main/history.md",
+      "type": "官方目录与版本日期"
+    },
+    {
+      "title": "Lean 范围：否定四维光滑庞加莱，未计算 Yamabe 不变量",
+      "url": "https://github.com/openai/math/blob/main/lean/docs/381.md",
+      "type": "形式化范围说明 · 本站未编译"
+    },
+    {
+      "title": "Exotic four-spheres detected by Khovanov homology",
+      "url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026",
+      "type": "主手稿与原始源码"
+    }
+  ]
+},
+{
+  "id": "math-2026-alpoge-claude-exotic-four-sphere",
+  "domain": "math",
+  "date": "2026-12-07",
+  "title": "拓扑学家公开 Alpöge／Claude 的另一条 exotic 四维球面路线",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Levent Alpöge / Ciprian Manolescu 等拓扑学家 / Anthropic",
+  "model": "内部 Claude 研究模型",
+  "summary": "Manolescu 的仓库公开 Alpöge 在 Anthropic 使用内部 Claude 产出的 Lean 代码，以及 Claude 辅助生成的概览和长篇解释稿，目标同为四维光滑庞加莱猜想的反例。发布者说明其构造与 OpenAI 单极子路线不同，采用的规范群亦不同。",
+  "impact": "这是同一开放问题的另一条公开研究路线，不据此统计为两次不同猜想的解决。发布这些材料的拓扑学家明确尚不声称理解配套文档，不能把代为发布当成专家背书。本站核对 README 与仓库公开时间，没有重建 Lean 或审计解释稿，保持待审阅。日期采用仓库 12 月 7 日 UTC 创建和公开时间，区别于传述的内部发现时间。",
+  "before": "OpenAI 已公开的两条四维球面构造声明",
+  "after": "另一构造的 Lean 与 Claude 解释稿公开",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Manolescu：ExoticFourSphere 来源、分工与理解状态",
+      "url": "https://github.com/manolesc/ExoticFourSphere",
+      "type": "拓扑学家原始发布 · 2026-12-07"
+    }
+  ]
+},
+{
+  "id": "math-2026-cogentic-cohen-lenstra-five-torsion",
+  "domain": "math",
+  "date": "2026-12-03",
+  "title": "Cogentic／Gemini 4 声称证明虚二次域类群 5-torsion 平均值为 2",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind / Cogentic / Carlo Pagano（Concordia）",
+  "model": "内部 Gemini 4 / Cogentic / Aletheia 2",
+  "summary": "Google DeepMind 公开证明手稿，声称虚二次域类群中 5-torsion 子群的平均大小等于 2，符合 Cohen–Lenstra 启发式的一项预测。作者说明初始突破和后续推进由 Cogentic 完成，Pagano 引导系统，并借助 Aletheia 2 推广概念。",
+  "impact": "这是 5-torsion 的一阶平均结果，不等于完整证明 Cohen–Lenstra 所有群、所有矩与分布预测。官方称主定理的 Lean 已产生且只依赖标准公理，但 README 仍写代码稍后公开；本站未取得可重建形式化，保持待审阅。日期采用 superhuman 仓库 12 月 3 日实际公开提交；Google Research 汇总目录将该批列在 12 月 2 日。",
+  "before": "Cohen–Lenstra 对虚二次域 5-torsion 的平均预测",
+  "after": "平均大小 = 2 的公开证明声明 / Lean 待发布",
+  "featured": true,
+  "sources": [
+    {
+      "title": "官方说明：两项主张、人机分工与 Lean 发布状态",
+      "url": "https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra",
+      "type": "原始研究材料 · 2026-12-03 公开"
+    },
+    {
+      "title": "The average 5-torsion in class groups of imaginary quadratic fields",
+      "url": "https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/average_5_torsion.pdf",
+      "type": "原始证明手稿 · 待独立审阅"
+    }
+  ]
+},
+{
+  "id": "math-2026-cogentic-three-torsion-second-moment",
+  "domain": "math",
+  "date": "2026-12-03",
+  "title": "Cogentic 声称二次域类群 3-torsion 的二阶矩有界",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind / Cogentic / Carlo Pagano",
+  "model": "内部 Gemini 4 / Cogentic / Aletheia 2",
+  "summary": "与 5-torsion 手稿同批公开的另一篇论文声称：二次域类群 3-torsion 大小的二阶矩有界，进而推出正比例的实二次域与虚二次域，其类数能被 3 整除。两篇研究使用同一人类引导的 Cogentic 工作流程。",
+  "impact": "二阶矩有界与得到精确矩值、完整类群分布不同，也不是 5-torsion 平均定理的重复记录。官方报告已有主定理形式化，但代码尚待公开；本站核对主张与分工，没有独立检查全文证明，按待审阅收录。采用 12 月 3 日仓库公开提交日，并在本轮文档保留汇总目录 12 月 2 日的不同日期口径。",
+  "before": "二次域 3-torsion 的高阶统计控制",
+  "after": "二阶矩有界 / 正比例类数被 3 整除的声明",
+  "featured": false,
+  "sources": [
+    {
+      "title": "官方研究说明：二阶矩与正比例推论",
+      "url": "https://github.com/google-deepmind/superhuman/tree/main/cohen_lenstra",
+      "type": "原始研究发布 · Lean 待公开"
+    },
+    {
+      "title": "The second moment of the 3-torsion in class groups of quadratic fields is bounded",
+      "url": "https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/second_moment_3_torsion.pdf",
+      "type": "原始证明手稿"
+    }
+  ]
+},
+{
+  "id": "math-2026-anonymous-resolution-singularities",
+  "domain": "math",
+  "date": "2026-12-06",
+  "title": "Bhatt、Kollár 公开匿名奇点消解 Lean；镜像补入独立命题对照",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "匿名提供者 / Bhargav Bhatt / János Kollár / Chris Birkbeck",
+  "model": "解释稿由未具名 LLM 生成；证明的模型归属未披露",
+  "summary": "Bhatt 与 Kollár 发布匿名提供的约 450 万行 Lean，主张正特征与混合特征下的奇点消解及半稳定约化，报告已在其电脑上编译。Birkbeck 镜像进一步给出正特征完美域情形到 Formal Conjectures 命题的桥接，报告编译后仅用三项标准公理。",
+  "impact": "镜像的命题桥接比单纯编译更进一步，但其范围不能自动扩大为所有配套文档与所有混合特征结论均已独立验证。原发布者不主张作出数学贡献，也不保证 LLM 解释稿准确。公开信息未指明证明是何人或何模型生成，不能归给 Claude 或 Gemini。本站未重建或审计全部定义，仍待审阅；日期采用 IAS 首发，附带 12 月 8 日更新。",
+  "before": "高维正特征与混合特征的奇点消解难题",
+  "after": "匿名 Lean 发布 / 编译报告 + 所选命题桥接",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Bhatt、Kollár：Resolutions 原始发布与更新",
+      "url": "https://www.math.ias.edu/~bhatt/resolutions/index.html",
+      "type": "2026-12-06 首发 · 12-08 更新"
+    },
+    {
+      "title": "Birkbeck 源码镜像、形式命题桥接与公理检查说明",
+      "url": "https://github.com/CBirkbeck/resolutionOfSingularities",
+      "type": "公开源码及检查报告 · 本站未重建"
+    }
+  ]
+},
+{
+  "id": "math-2026-hadwiger-three-dimensional-covering",
+  "domain": "math",
+  "date": "2026-11-24",
+  "title": "Gemini 4 辅助三维 Hadwiger 覆盖证明：一般凸体上界由 14 降至 8",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Dror Aiger / Sariel Har-Peled / Goran Žužić",
+  "model": "Gemini 4 Carbon / Google 实验性研究系统",
+  "summary": "预印本证明：任意三维凸体可用八个更小的正位似副本覆盖，达到 Hadwiger 覆盖猜想在三维所要求的界。作者披露 Gemini 4 Carbon 系统在少量人类引导下发现证明并生成 Lean，人类核查数学并整理文章；11 月 27 日 v3 提供形式化附件。",
+  "impact": "结论限三维，不解决一般维数的 2^d 覆盖猜想；这里是凸几何覆盖问题，与站内图着色 Hadwiger 反例是不同问题。正位似允许缩放与平移，应避免写成任意旋转或全等覆盖。本次核对原论文的定理、AI 披露与附件入口，未重建 Lean。属于此前更新漏项，日期保留 11 月 24 日首投，不伪装为 12 月新发现。",
+  "before": "一般三维凸体已知覆盖上界 14",
+  "after": "8 个更小的正位似副本 / 论文与 Lean 附件",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Hadwiger's Covering Conjecture in Three Dimensions：版本历史与 Lean 附件",
+      "url": "https://arxiv.org/abs/2611.32334",
+      "type": "11-24 首投 · 11-27 v3"
+    },
+    {
+      "title": "原文定理、旧上界与 AI Disclosure",
+      "url": "https://arxiv.org/html/2611.32334v3",
+      "type": "作者论文 · 未独立编译形式化"
+    }
+  ]
+},
+{
+  "id": "algorithms-2026-claude-lattice-research-papers",
+  "domain": "algorithms",
+  "date": "2026-11-30",
+  "title": "Anthropic 公开四篇格算法与格密码手稿及 Lean 形式化",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Anthropic",
+  "model": "内部 Claude 研究模型；形式化由 AI 模型完成",
+  "summary": "四篇论文研究整数格与模格的渐近量子算法、近似 search-SVP 到 SIS／SIVP／LWE／GapSVP 的归约、低噪声下的 SIVP–LWE 量子关系，以及从近线性近似 GapSVP 假设构造公钥加密。仓库列出 132 个主要声明和 190 个进一步声明的形式化对应。",
+  "impact": "量子准多项式结论具有固定模秩、足够大维数、模数及输入分布条件；不是一般格问题的统一快速解法，也不意味着当前 ML-KEM／ML-DSA 参数可被实用攻击。Lean 按所定义量子 word-RAM 的步数计时，与纸面位操作、门数界有对数因子等差别；偏差文档另列未覆盖的启发式及条件命题。本站未重建，按一个论文集合记录，公开日为 11 月 30 日。",
+  "before": "格问题最坏情形归约与量子算法的已知边界",
+  "after": "四篇新手稿 + 主要声明的 Lean 对照",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Anthropic：四篇论文、参数范围、形式化与检查说明",
+      "url": "https://github.com/anthropics/formal-math/tree/main/lattices",
+      "type": "原始发布 · 2026-11-30"
+    },
+    {
+      "title": "Lean 与论文的计算模型、假设及覆盖差别",
+      "url": "https://github.com/anthropics/formal-math/blob/main/lattices/docs/departures.md",
+      "type": "作者偏差清单 · 本站未编译"
+    }
+  ]
+},
+{
+  "id": "physics-2026-generative-monte-carlo-transport",
+  "domain": "physics",
+  "date": "2026-12-04",
+  "title": "生成式 Monte Carlo 用流匹配跳过散射轨迹，加速厚介质粒子输运",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Joseph A. Farmer / Aidan Murray / Johannes Krotz / Ryan G. McClarren（Notre Dame）",
+  "model": "条件流匹配生成模型（Generative Monte Carlo）",
+  "summary": "PNAS 论文将线性 Boltzmann 粒子输运中的单元穿越变为条件生成任务，直接采样出口位置、方向与路径长。作者在时变非结构异质介质和三维 Kobayashi 屏蔽基准上报告保留统计精度，并在光学厚介质区间获得数量级加速。",
+  "impact": "常数成本针对已训练模型的一次单元穿越，随光学厚度增长的成本得到缓解，不是整个任意输运问题都能 O(1) 求解。模型训练、误差和适用介质范围仍需计入；这是数值模拟方法进展，并非新物理定律的实验确认。本站依据论文摘要与正式文献信息收录，未独立复跑；日期采用数据库列的 12 月 4 日文章日期，期刊期次日期为 12 月 8 日。",
+  "before": "逐次模拟散射；厚介质下单元穿越计算昂贵",
+  "after": "生成式出口采样 / 所测厚介质数量级加速",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Generative Monte Carlo sampling for constant-cost particle transport",
+      "url": "https://doi.org/10.1073/pnas.2536588123",
+      "type": "PNAS 原始论文 · 2026-12"
+    },
+    {
+      "title": "PubMed：作者、摘要与文章／期次日期",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43138002/",
+      "type": "原始文献索引 · 本站未复跑"
+    }
+  ]
+},
+{
+  "id": "biology-2026-postprot-protein-post-training",
+  "domain": "biology",
+  "date": "2026-12-04",
+  "title": "PostProt 将蛋白扩散生成由 500 步降至 20 步，并减少重复序列",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Jake Silberg / Anshul Kundaje / James Zou（Stanford）",
+  "model": "PostProt / DPLM；另测试 ESM3 与 DISCO",
+  "summary": "预印本以自纠正微调与强化学习后训练 DPLM，在保留预测折叠质量的同时，将生成步数从 500 降到 20，报告 25 倍的步数效率并减少重复退化。相同流程也改善 ESM3 的纯序列生成；替换 DISCO 的 DPLM 检查点可减少特定氨基酸的过量生成。",
+  "impact": "25 倍对应论文设置下的生成步数比较，不可直接推成全部硬件、训练或实验流程都快 25 倍。折叠与质量结果依赖计算预测，未提供足以把本项写成湿实验功能验证或临床突破的证据。作者公开代码，本站未复跑。日期为 arXiv 12 月 4 日首投，12 月 7 日列表公告不另算一项。",
+  "before": "DPLM 500 步生成与重复序列退化",
+  "after": "20 步 / 预测折叠质量保持与重复减少",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Making Generative Protein Language Models Faster and Less Repetitive with Post-Training",
+      "url": "https://arxiv.org/abs/2612.06694",
+      "type": "作者预印本 · 2026-12-04"
+    },
+    {
+      "title": "原文：20／500 步、评估指标与适用范围",
+      "url": "https://arxiv.org/html/2612.06694v1",
+      "type": "计算评估 · 非湿实验验证"
+    },
+    {
+      "title": "PostProt 作者代码",
+      "url": "https://github.com/jsilbergDS/PostProt",
+      "type": "公开实现 · 本站未复跑"
+    }
+  ]
+},
+{
+  "id": "algorithms-2026-critnos-output-linear-primes",
+  "domain": "algorithms",
+  "date": "2026-11-28",
+  "title": "critnos 整理 GPT 辅助的 O(k) 素数枚举方案，复杂度待核验",
+  "status": "review",
+  "evidenceLevel": "community",
+  "actor": "critnos（洛谷社区）",
+  "model": "GPT（原文未披露具体版本）",
+  "summary": "作者基于 Harvey 的素数枚举路线，提出用 O(n/log n) 时间列出 [1,n] 中所有素数，并通过倍增调度转为 O(k) 时间输出前 k 个素数。文章明确提及参考 GPT 的结果；确定性版本将更快的任意域多项式乘法作为黑盒。",
+  "impact": "按文中的位打包和查表操作，应在字长 Θ(log n) 的 word-RAM 中解读复杂度；前 k 个素数的逐位输出本身需要 Ω(k log k) 时间。原文还主张预计算后 O(1) 最坏延迟输出下一素数，这比总时间界更强，需另核对调度。尚未提供可追溯的 GPT 会话、完整独立审阅或实现，本条保留为待审阅，不能直接认定筛素数的理论最优界已获确认。归算法界；社区出处不等于赛事成绩，不在竞赛栏重复计数。",
+  "before": "线性筛的 O(n) 字操作 / Harvey 的快速素数枚举路线",
+  "after": "O(n/log n) 字操作 / 前 k 个 O(k)（社区声明）",
+  "featured": true,
+  "sources": [
+    {
+      "title": "critnos：O(k) 时间复杂度输出前 k 个素数",
+      "url": "https://www.luogu.com.cn/article/wx9ugfn1",
+      "type": "社区原文 · 2026-11-28"
+    },
+    {
+      "title": "Harvey：Faster enumeration of primes",
+      "url": "https://arxiv.org/abs/2606.22851",
+      "type": "既有方法 · 区分图灵机与 RAM"
+    },
+    {
+      "title": "Harvey 正文：计算模型、输出格式与下界",
+      "url": "https://arxiv.org/html/2606.22851v1",
+      "type": "背景依据 · 非对新方案的独立验证"
+    }
+  ]
+},
+{
+  "id": "math-2026-kitaoka-universal-ternary",
+  "domain": "math",
+  "date": "2026-11-27",
+  "title": "Claude 与 GPT 辅助的 Kitaoka 猜想分类证明公开",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Vítězslav Kala / Scott Duke Kominers / Martí Oller / Pavlo Yatsyna",
+  "model": "Claude（版本未披露）/ GPT-6.2 Astra / Mira Dot",
+  "summary": "预印本声称：存在普适经典三元二次型的全实数域恰为 Q(√2)、Q(√3) 与 Q(√5)，将 Kitaoka 的有限性问题加强为明确分类。作者披露 Claude 在人类未发表思路基础上协助初始证明及草稿，GPT-6.2 Astra 探索改进，Mira Dot 协助行列式论证。",
+  "impact": "主定理针对经典三元二次型；不能直接推广到非经典形式或任意非自由三元格。后者只在论文另列条件下处理。AI 分工来自作者披露，并非无人指导的自主发现。本次核对首版与定理范围，未独立验证证明，未取得完整形式化；按预印本待审阅收录。日期采用 arXiv 11 月 27 日首投，区别于 30 日列表公告。",
+  "before": "Kitaoka：仅有限多个全实数域允许此类普适形式",
+  "after": "精确分类为三个实二次数域（预印本声明）",
+  "featured": true,
+  "sources": [
+    {
+      "title": "原始论文及首投历史：arXiv:2611.37744",
+      "url": "https://arxiv.org/abs/2611.37744",
+      "type": "作者预印本 · 2026-11-27"
+    },
+    {
+      "title": "主定理 1.2、格的限制与生成式 AI 披露",
+      "url": "https://arxiv.org/html/2611.37744v1",
+      "type": "论文原文 · 本站未独立验算"
+    }
+  ]
+},
+{
+  "id": "math-2026-su-p-equals-w-reductive",
+  "domain": "math",
+  "date": "2026-11-29",
+  "title": "Tao Su 发布 AI 辅助的一般约化群 P=W 证明预印本",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Tao Su / 北京雁栖湖应用数学研究院（BIMSA）",
+  "model": "AI 工具（作者未披露厂商与版本）",
+  "summary": "对连通复约化群及带非空穿孔集的紧 Riemann 曲面，论文在指定局部单值共轭类闭包、半单部分满足内蕴一般性条件时，声称 Hitchin 映射的 perverse 滤过与特征簇的 weight 滤过在指标加倍后对应。一般情形使用有理交叉上同调。",
+  "impact": "有理光滑等附加情形才得到普通有理上同调版本；不能省略穿孔与单值条件，也不指计算复杂性中的 P。作者明确人类提供主要思路、指导工作并独立检查和大幅修订，AI 用于可行性检查及技术论证发展；不能写成模型自主证明。未取得独立审阅或完整形式化，保持待审阅。日期采用 arXiv 11 月 29 日首投，12 月 1 日为列表公告。",
+  "before": "GL_n 等已知情形 / 更一般约化群与局部条件",
+  "after": "指定一般性条件下的 P=W（预印本声明）",
+  "featured": false,
+  "sources": [
+    {
+      "title": "原始论文与首投历史：arXiv:2611.39492",
+      "url": "https://arxiv.org/abs/2611.39492",
+      "type": "作者预印本 · 2026-11-29"
+    },
+    {
+      "title": "论文主结果及 Acknowledgments & AI disclosure",
+      "url": "https://arxiv.org/html/2611.39492v1",
+      "type": "适用条件与人类／AI 分工"
+    }
+  ]
+},
+{
+  "id": "biology-2026-cellgemma-car-t-sensitization",
+  "domain": "biology",
+  "date": "2026-12-01",
+  "title": "CellGemma 预测细胞药物响应，实验使耐受肿瘤细胞对 CAR T 敏感",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind / 学术合作实验室",
+  "model": "CellGemma（基于 Gemma 4 E4B）",
+  "summary": "团队发布细胞扰动响应模型，报告通过近 2 万个基因和 1.5 万种药物的虚拟筛选，寻找提高 GPNMB 抗原表达的候选。实验中，部分候选药使低表达或不表达 GPNMB 的甲状腺癌细胞提高抗原表达；药物预处理后，人类 GPNMB CAR T 细胞在共培养中清除了肿瘤细胞。",
+  "impact": "这是作者及合作实验室报告的细胞实验概念验证，尚不能推出动物或人体疗效。生成式模型预测治疗特异的基因表达变化；官方所述 32 项基准与实验结果分开理解。本次可读取官方研究说明，所链技术报告 PDF 未成功取得，未独立复做实验；按实质推进／机构发布收录。",
+  "before": "细胞响应预测与虚拟候选筛选",
+  "after": "虚拟筛选引导 CAR T 增敏的细胞实验",
+  "featured": true,
+  "sources": [
+    {
+      "title": "CellGemma：模型与 CAR T 共培养实验",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "type": "官方研究发布 · 2026-12-01"
+    },
+    {
+      "title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma",
+      "url": "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+      "type": "官方链接的技术报告 · 本站未取得全文"
+    }
+  ]
+},
 {
   "id": "physics-2026-chandrasekaran-null-cone-gravity",
   "domain": "physics",
@@ -159,13 +611,26 @@ const SEED_EVENTS = [
   "actor": "lsernau / Anthropic / Andrew Sutherland（MIT）",
   "model": "Claude（仓库未披露具体版本）",
   "summary": "基于 Alpöge／Claude 原证明，团队发布约 30 万行的可读版和约 7.6 万行的紧凑版，保留相同的 RH 与 Dirichlet L 函数五个命题。Sutherland 的 11 月 26 日核验页报告两版通过编译、命题比较、公理检查与多个内核验证。",
-  "impact": "这是原证明的缩简与验证进展，不是另一项独立 RH 证明，也未扩大为所有 L 函数的 GRH。核验针对仓库 commit 72fead10；紧凑版在两台机器完成 paranoid 全链检查，可读版全链在较大机器通过，较小机器因 lean4lean 内存需求中止该次检查。仓库仍称无人通读、没有配套论文；本站引用外部核验，未本地重建。",
+  "impact": "这是原证明的缩简与验证进展，不是另一项独立 RH 证明，也未扩大为所有 L 函数的 GRH。核验针对仓库 commit 72fead10；紧凑版在两台机器完成 paranoid 全链检查，可读版全链在较大机器通过，较小机器因 lean4lean 内存需求中止该次检查。仓库仍称无人通读、没有配套论文；本站引用外部核验，未本地重建。 另有 Baiying Liu 的书面证明：11 月 27 日首版讨论 RH，12 月 1 日 v2 扩展至 Dirichlet GRH，依照 Sernau 缩简结构、仅引用已有数学文献。该解释预印本尚待独立审阅；既有 Lean 的机检状态不自动验证新书面论证，不重复计为独立猜想解决。",
   "before": "原始约 1700 万行 Lean 证明",
   "after": "约 7.6 万行紧凑版 / 两版通过外部机检",
   "featured": true,
   "sources": [
-    { "title": "作者仓库：两种版本、来源与阅读状态", "url": "https://github.com/lsernau/grh-lean", "type": "原始缩简证明 · 2026-11-25" },
-    { "title": "MIT：两版完整核验记录及机器差异", "url": "https://math.mit.edu/~drew/shortgrh/", "type": "外部机检 · 更新于 2026-11-26" }
+    {
+      "title": "作者仓库：两种版本、来源与阅读状态",
+      "url": "https://github.com/lsernau/grh-lean",
+      "type": "原始缩简证明 · 2026-11-25"
+    },
+    {
+      "title": "MIT：两版完整核验记录及机器差异",
+      "url": "https://math.mit.edu/~drew/shortgrh/",
+      "type": "外部机检 · 更新于 2026-11-26"
+    },
+    {
+      "title": "Baiying Liu：RH／Dirichlet GRH 书面证明及修订历史",
+      "url": "https://arxiv.org/abs/2611.38136",
+      "type": "解释预印本 · 11-27 首投，12-01 v2"
+    }
   ]
 },
 {
@@ -557,7 +1022,7 @@ const SEED_EVENTS = [
   "actor": "Levent Alpöge / Lean 与 Mathlib 社区",
   "model": "Claude 内部研究模型（未公开具体版本）",
   "summary": "Alpöge 于 11 月 20 日公布与 Claude 合作得到的黎曼猜想及 Dirichlet L 函数广义黎曼猜想证明。11 月 21 日，Lean／Mathlib 社区联合声明确认黎曼猜想的命题与形式化证明正确；已检查 Mathlib 原有定义、编译、命题一致性及多个内核对导出证明的验证。",
-  "impact": "这已超出本站 8 月的 67.2% 比例下界和 10 月的准黎曼无零半平面记录。MIT 的核验页另列出 Dirichlet L 函数相关命题的检查状态；不能把 Dirichlet 范围扩写为所有自守 L 函数。11 月 25 日团队另发布约 30 万行可读版与 7.6 万行紧凑版，26 日 MIT 报告两版均完成外部机检；这是本证明的缩简，另有后续卡片记录，不代表数学家已通读。截至 11 月 22 日本站核对时，克雷页面仍列 Unsolved，未宣布授奖。本站引用外部机检结论，未在本地重建该大型证明。",
+  "impact": "这已超出本站此前的黎曼零点比例下界与准黎曼无零半平面记录。MIT 的核验范围须与所有自守 L 函数的 GRH 区分。11 月 25 日公开缩简版，26 日 MIT 报告完成外部机检；12 月 4 日 Clay 声明称这次已形式验证的证明公告具有重大历史意义，同时强调仍需建立严格的人类理解及遵循奖项评估程序，未宣布授奖。本站引用外部检查，未重建；12 月 8 日 abc 等新公告没有附证明，不能沿用本项的核验结论。",
   "before": "部分零点比例 / 较窄无零区域",
   "after": "RH 形式化获社区确认 / Dirichlet GRH",
   "featured": true,
@@ -586,6 +1051,11 @@ const SEED_EVENTS = [
       "title": "后续：较短证明两版的 MIT 核验",
       "url": "https://math.mit.edu/~drew/shortgrh/",
       "type": "外部机检 · 2026-11-26"
+    },
+    {
+      "title": "Clay：12 月 4 日千禧年问题更新，强调人类理解与评估程序",
+      "url": "https://www.claymath.org/news/millennium-prize-problems-update/",
+      "type": "官方后续声明 · 不等于已授奖"
     }
   ]
 },
@@ -956,32 +1426,42 @@ const SEED_EVENTS = [
     ]
   },
   {
-    "id": "physics-2026-openai-qcd-existence",
-    "domain": "physics",
-    "date": "2026-10-26",
-    "title": "OpenAI 公告 QCD 与 Yang–Mills 存在性进展，证明材料待公开",
-    "status": "review",
-    "evidenceLevel": "reported",
-    "actor": "OpenAI / David Gross 牵头的外部研究组",
-    "model": "OpenAI 内部模型（具体型号未公开）",
-    "summary": "OpenAI 宣布获得四维含规范场与费米子的相互作用量子场论存在性结果，涉及 QCD 和标准模型的一种统一完备化；纯 Yang–Mills 存在性作为子问题。外部研究组将负责理解与撰写。",
-    "impact": "本条记录重大研究公告，尚不是可公开阅读的完整论文。官方表示物理组暂缓公开 AI 产物，且只报告完成 Yang–Mills 存在性的 Lean 形式化；不能据此宣称 QCD 全部机检或 Yang–Mills 质量间隙千禧年问题已解决。Gross、Douglas、Jaffe、Klebanov、Nekrasov 参与组织研究不等于已经共同确认结论。日期采用官网 10 月 26 日公告日，内部发现与形式化日期另计。",
-    "before": "四维相互作用量子场论的严格构造",
-    "after": "存在性公告；公开材料与审阅待完成",
-    "featured": true,
-    "sources": [
-      {
-        "title": "OpenAI：QCD 与标准模型完备化的存在性公告",
-        "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
-        "type": "官方公告 · 材料暂未公开"
-      },
-      {
-        "title": "Clay：Yang–Mills 存在性与质量间隙问题",
-        "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
-        "type": "原问题范围"
-      }
-    ]
-  },
+  "id": "physics-2026-openai-qcd-existence",
+  "domain": "physics",
+  "date": "2026-10-26",
+  "title": "QCD／Yang–Mills 公告后，纯规范理论公开 Lean 与外部评估",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI / David Gross 牵头的外部研究组",
+  "model": "OpenAI 内部模型（具体型号未公开）",
+  "summary": "10 月 26 日 OpenAI 公告四维 QCD、标准模型完备化及纯 Yang–Mills 存在性结果。后续纯 Yang–Mills 研究组公开十月提交的 Lean 源码、复跑说明与 11 月 10 日评估，认为可从四维 Wilson 格点规范理论的缩放极限构造满足 Wightman 公理的相对论量子场论。",
+  "impact": "截至 12 月 3 日，旧条目“证明材料待公开”的描述已不适用于纯 Yang–Mills 提交。研究组列出所选标量关联函数的 OS 公理桥接等检查范围；这不等于全部场的独立规格核验，也不证明无限体积极限唯一、质量间隙或禁闭，不能外推成 QCD 与标准模型全结果已公开核验。研究组评估与本站独立重建不同，保持待审阅／机构或作者发布；原日期与 ID 保留。",
+  "before": "四维相互作用量子场论的严格构造",
+  "after": "纯 Yang–Mills 公开源码与有限范围外部评估 / 无质量间隙结论",
+  "featured": true,
+  "sources": [
+    {
+      "title": "OpenAI：QCD 与标准模型完备化的存在性公告",
+      "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
+      "type": "原始公告 · 2026-10-26"
+    },
+    {
+      "title": "Clay：Yang–Mills 存在性与质量间隙问题",
+      "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+      "type": "原问题范围"
+    },
+    {
+      "title": "纯 Yang–Mills 研究组：评估、原始提交与复跑入口",
+      "url": "https://github.com/yang-mills-group/YM",
+      "type": "外部评估 · 2026-11-10；目录更新 11-25"
+    },
+    {
+      "title": "研究组明确列出的形式检查范围与排除项",
+      "url": "https://github.com/yang-mills-group/YM/blob/main/submissions/openai-20261028/docs/checks.md",
+      "type": "原始范围说明 · 本站未重建"
+    }
+  ]
+},
   {
     "id": "biology-2026-claude-scorpion-binders",
     "domain": "biology",
@@ -4438,6 +4918,8 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  21: ["math-2026-alpoge-abc-vojta-announcement", "math-2026-deepmind-formal-papers-paperlib", "math-2026-claude-invariant-subspace-counterexample", "math-2026-openai-exotic-four-spheres", "math-2026-alpoge-claude-exotic-four-sphere", "math-2026-cogentic-cohen-lenstra-five-torsion", "math-2026-cogentic-three-torsion-second-moment", "math-2026-anonymous-resolution-singularities", "math-2026-hadwiger-three-dimensional-covering", "algorithms-2026-claude-lattice-research-papers", "physics-2026-generative-monte-carlo-transport", "biology-2026-postprot-protein-post-training"],
+  20: ["algorithms-2026-critnos-output-linear-primes", "math-2026-kitaoka-universal-ternary", "math-2026-su-p-equals-w-reductive", "biology-2026-cellgemma-car-t-sensitization"],
   19: ["physics-2026-chandrasekaran-null-cone-gravity", "algorithms-2026-cogentic-integer-factorization", "algorithms-2026-cogentic-deterministic-factoring", "algorithms-2026-cogentic-discrete-logarithm", "algorithms-2026-cogentic-one-fifth-nash", "algorithms-2026-cogentic-logrank-barrier", "math-2026-cogentic-linear-edge-reconstruction", "math-2026-riemann-shorter-proof-verified", "biology-2026-openai-gpt6-protein-binders", "algorithms-2026-gemini-verified-quantum-programs"],
   18: ["algorithms-2026-openai-matrix-exact-exponent", "algorithms-2026-openai-strongly-polynomial-lp", "math-2026-openai-polynomial-hirsch-counterexample", "math-2026-openai-fixed-petal-sunflower", "algorithms-2026-openai-valiant-strict-hierarchy", "algorithms-2026-openai-hamiltonian-permanent-lower-bounds", "algorithms-2026-openai-fourier-log-exponent", "algorithms-2026-openai-integer-log-exponent", "math-2026-openai-euclidean-tensor-geometry", "algorithms-2026-openai-vp-vnp-separation"],
   17: ["math-2026-alpoge-claude-riemann", "physics-2026-unforced-navier-stokes", "physics-2026-unforced-euler-torus", "biology-2026-alphagenome2", "algorithms-2026-alphaproof-code-signal", "physics-2026-claude-hawking-page", "physics-2026-claude-modular-bootstrap", "biology-2026-claude-vault-structure", "biology-2026-claude-drug-development", "algorithms-2026-anthropic-subexponential-sat", "physics-2026-craig-chiral-lattice", "math-2026-kls-dimension-free", "physics-2026-landreman-grad-equilibria"],
@@ -4472,6 +4954,106 @@ function migrateAlgorithmDomain(event) {
 
 // Apply factual corrections only to untouched seeds; preserve edits and deletions.
 const SEED_REVISIONS = {
+  21: [
+  {
+    "id": "math-2026-alpoge-claude-riemann",
+    "domain": "math",
+    "date": "2026-11-20",
+    "title": "Alpöge 与 Claude 公布黎曼猜想证明，Lean／Mathlib 社区确认机检",
+    "status": "formalized",
+    "evidenceLevel": "verified",
+    "actor": "Levent Alpöge / Lean 与 Mathlib 社区",
+    "model": "Claude 内部研究模型（未公开具体版本）",
+    "summary": "Alpöge 于 11 月 20 日公布与 Claude 合作得到的黎曼猜想及 Dirichlet L 函数广义黎曼猜想证明。11 月 21 日，Lean／Mathlib 社区联合声明确认黎曼猜想的命题与形式化证明正确；已检查 Mathlib 原有定义、编译、命题一致性及多个内核对导出证明的验证。",
+    "impact": "这已超出本站 8 月的 67.2% 比例下界和 10 月的准黎曼无零半平面记录。MIT 的核验页另列出 Dirichlet L 函数相关命题的检查状态；不能把 Dirichlet 范围扩写为所有自守 L 函数。11 月 25 日团队另发布约 30 万行可读版与 7.6 万行紧凑版，26 日 MIT 报告两版均完成外部机检；这是本证明的缩简，另有后续卡片记录，不代表数学家已通读。截至 11 月 22 日本站核对时，克雷页面仍列 Unsolved，未宣布授奖。本站引用外部机检结论，未在本地重建该大型证明。",
+    "before": "部分零点比例 / 较窄无零区域",
+    "after": "RH 形式化获社区确认 / Dirichlet GRH",
+    "featured": true,
+    "sources": [
+      {
+        "title": "作者四页公告与原始证明下载入口",
+        "url": "https://alpo.ge/remark.pdf",
+        "type": "作者公告 · 2026-11-20"
+      },
+      {
+        "title": "Lean／Mathlib 联合声明：四项检查及确认",
+        "url": "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+        "type": "独立社区核验 · 2026-11-21"
+      },
+      {
+        "title": "Andrew Sutherland（MIT）：五项命题的核验日志",
+        "url": "https://math.mit.edu/~drew/grh/",
+        "type": "独立检查记录 · 各工具状态分列"
+      },
+      {
+        "title": "克雷数学研究所：黎曼猜想页面",
+        "url": "https://www.claymath.org/millennium/riemann-hypothesis/",
+        "type": "官方问题与奖项状态"
+      },
+      {
+        "title": "后续：较短证明两版的 MIT 核验",
+        "url": "https://math.mit.edu/~drew/shortgrh/",
+        "type": "外部机检 · 2026-11-26"
+      }
+    ]
+  }
+],
+  20: [
+  {
+    "id": "physics-2026-openai-qcd-existence",
+    "domain": "physics",
+    "date": "2026-10-26",
+    "title": "OpenAI 公告 QCD 与 Yang–Mills 存在性进展，证明材料待公开",
+    "status": "review",
+    "evidenceLevel": "reported",
+    "actor": "OpenAI / David Gross 牵头的外部研究组",
+    "model": "OpenAI 内部模型（具体型号未公开）",
+    "summary": "OpenAI 宣布获得四维含规范场与费米子的相互作用量子场论存在性结果，涉及 QCD 和标准模型的一种统一完备化；纯 Yang–Mills 存在性作为子问题。外部研究组将负责理解与撰写。",
+    "impact": "本条记录重大研究公告，尚不是可公开阅读的完整论文。官方表示物理组暂缓公开 AI 产物，且只报告完成 Yang–Mills 存在性的 Lean 形式化；不能据此宣称 QCD 全部机检或 Yang–Mills 质量间隙千禧年问题已解决。Gross、Douglas、Jaffe、Klebanov、Nekrasov 参与组织研究不等于已经共同确认结论。日期采用官网 10 月 26 日公告日，内部发现与形式化日期另计。",
+    "before": "四维相互作用量子场论的严格构造",
+    "after": "存在性公告；公开材料与审阅待完成",
+    "featured": true,
+    "sources": [
+      {
+        "title": "OpenAI：QCD 与标准模型完备化的存在性公告",
+        "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/",
+        "type": "官方公告 · 材料暂未公开"
+      },
+      {
+        "title": "Clay：Yang–Mills 存在性与质量间隙问题",
+        "url": "https://www.claymath.org/millennium/yang-mills-the-maths-gap/",
+        "type": "原问题范围"
+      }
+    ]
+  },
+  {
+    "id": "math-2026-riemann-shorter-proof-verified",
+    "domain": "math",
+    "date": "2026-11-25",
+    "title": "RH／Dirichlet GRH 证明缩至约 7.6 万行，MIT 完成两版机检",
+    "status": "formalized",
+    "evidenceLevel": "verified",
+    "actor": "lsernau / Anthropic / Andrew Sutherland（MIT）",
+    "model": "Claude（仓库未披露具体版本）",
+    "summary": "基于 Alpöge／Claude 原证明，团队发布约 30 万行的可读版和约 7.6 万行的紧凑版，保留相同的 RH 与 Dirichlet L 函数五个命题。Sutherland 的 11 月 26 日核验页报告两版通过编译、命题比较、公理检查与多个内核验证。",
+    "impact": "这是原证明的缩简与验证进展，不是另一项独立 RH 证明，也未扩大为所有 L 函数的 GRH。核验针对仓库 commit 72fead10；紧凑版在两台机器完成 paranoid 全链检查，可读版全链在较大机器通过，较小机器因 lean4lean 内存需求中止该次检查。仓库仍称无人通读、没有配套论文；本站引用外部核验，未本地重建。",
+    "before": "原始约 1700 万行 Lean 证明",
+    "after": "约 7.6 万行紧凑版 / 两版通过外部机检",
+    "featured": true,
+    "sources": [
+      {
+        "title": "作者仓库：两种版本、来源与阅读状态",
+        "url": "https://github.com/lsernau/grh-lean",
+        "type": "原始缩简证明 · 2026-11-25"
+      },
+      {
+        "title": "MIT：两版完整核验记录及机器差异",
+        "url": "https://math.mit.edu/~drew/shortgrh/",
+        "type": "外部机检 · 更新于 2026-11-26"
+      }
+    ]
+  }
+],
   19: [
     {
       "id": "math-2026-alpoge-claude-riemann",
