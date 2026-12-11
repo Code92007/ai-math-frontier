@@ -14,8 +14,325 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 21;
+const SEED_VERSION = 22;
 const SEED_EVENTS = [
+{
+  "id": "biology-2026-alphafold-kinome",
+  "domain": "biology",
+  "date": "2026-12-10",
+  "title": "AlphaFold Kinome 发布逾 1.5 亿条激酶信号预测，并获酵母活细胞实验支持",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind / EMBL-EBI / Francis Crick Institute",
+  "model": "AlphaFold Kinome（基于 AlphaFold 3）",
+  "summary": "团队将激酶、完整底物蛋白及辅因子共同建模，预测哪些激酶修饰蛋白磷酸化位点，发布人类及五种模式生物的逾 1.5 亿条预测。在裂殖酵母中，与 Paul Nurse 实验室合作快速关闭 Ark1，发现新预测靶标在几分钟内失去磷酸标签，为部分新连接提供活细胞证据。",
+  "impact": "在所测人类位点的 372 个候选激酶中，已知激酶的典型排名由肽段筛选的约 33 提升至约 12。大规模数据库主要由带置信度的预测组成，活细胞验证仅覆盖所测目标；实际细胞作用还依赖表达、定位和时间。不能把 1.5 亿预测视为逐条实验确认或完整虚拟细胞。本站依据官方发布核对，未独立复做实验。",
+  "before": "短肽筛选与静态结构难以还原完整信号网络",
+  "after": "六物种信号预测 / 所选 Ark1 靶标活细胞支持",
+  "featured": true,
+  "sources": [
+    {
+      "title": "DeepMind：AlphaFold Kinome、评估与 Ark1 活细胞实验",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "type": "官方研究发布 · 2026-12-10"
+    }
+  ]
+},
+{
+  "id": "biology-2026-cryoanalysisbench",
+  "domain": "biology",
+  "date": "2026-12-10",
+  "title": "CryoAnalysisBench：GPT-6.2 Astra 自写软件，在部分冷冻电镜任务接近专家",
+  "status": "benchmark",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI / Ligo Biosciences",
+  "model": "GPT-6.2 Astra / GPT-6.2 Sol / Codex",
+  "summary": "新基准覆盖 100 项冷冻电镜任务：50 项密度图重建、30 项原子模型构建、10 项完整流程及 10 项局部分辨率改进。Astra 在断网环境中编写自己的分析代码；官方报告 apoferritin、β-galactosidase 和 20S proteasome 的校正 half-map 分辨率分别为 1.50、1.76、2.03 Å，与专家存档值相差不足 0.1 Å。",
+  "impact": "这是已有实验数据上的分析基准，不是从零完成湿实验。官方明确专家级表现主要见于较容易的复合物，早期错误会影响后续分析；部分成功案例不能推成所有 100 项任务均达专家水平。密度图重建、给定密度图建模和完整流程分别评价，不能混用成绩。本站核对官方说明，技术报告链接未成功读取，未独立重跑。",
+  "before": "冷冻电镜分析依赖专家反复调整专用软件",
+  "after": "通用代理自主分析 / 部分数据达专家分辨率",
+  "featured": true,
+  "sources": [
+    {
+      "title": "OpenAI：Reconstructing molecular structures with AI",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/",
+      "type": "官方基准与结果说明 · 2026-12-10"
+    },
+    {
+      "title": "CryoAnalysisBench 官方技术报告",
+      "url": "https://cdn.openai.com/pdf/cryoanalysisbench.pdf",
+      "type": "官方链接 · 本次未成功取得全文"
+    }
+  ]
+},
+{
+  "id": "physics-2026-ai-acemd-engine",
+  "domain": "physics",
+  "date": "2026-12-09",
+  "title": "AI 代理重写 ACEMD，在所测单 GPU 分子动力学中加速并保留物理检查",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Gianni De Fabritiis / Stefan Doerr / Acellera Labs",
+  "model": "Claude Opus 5.5 / GPT-6.2 Sol；Claude Fable 5.2 辅助包装与测试",
+  "summary": "作者从 2009 年 ACEMD 代码出发，以不可由代理修改的物理验证器约束优化，报告约 49 小时代理工作时段（含并行）产出开源 GPU 引擎。在所测恒体积溶剂化蛋白上，同一 GPU 比 OpenMM 快 3.8–4.4 倍，比启用 cuPotential 的 OpenMM 快 1.22–1.32 倍；检查力误差、温度和能量守恒。",
+  "impact": "速度范围属于论文指定体系、GPU、精度与时间步长。两轮优化曾因验证器过弱而放过错误方案，作者随后加强检查；商业 ACEMD 5 包装的 332 项保留测试通过 328 项，部分长程测试仍有失败。结合自由能比较由商业包装完成，不能直接视为开源引擎的独立实验。本站未重跑，不采用无条件“所有体系最快”表述；日期为 arXiv 12 月 9 日首投。",
+  "before": "手工维护的 GPU 分子动力学与固定算法优化",
+  "after": "物理验证约束下的代理重写 / 所测基准加速",
+  "featured": true,
+  "sources": [
+    {
+      "title": "AI agents write the fastest GPU molecular dynamics engine",
+      "url": "https://arxiv.org/abs/2612.15283",
+      "type": "作者预印本 · 2026-12-09"
+    },
+    {
+      "title": "正文：模型分工、保留测试与能量漂移边界",
+      "url": "https://arxiv.org/html/2612.15283v1",
+      "type": "原始结果与限制 · 本站未复跑"
+    },
+    {
+      "title": "ACEMD Engine 开源代码",
+      "url": "https://github.com/acellera/acemd-engine",
+      "type": "作者实现 · 区别商业 ACEMD 5"
+    }
+  ]
+},
+{
+  "id": "math-2026-noether-alternating-invariants",
+  "domain": "math",
+  "date": "2026-12-09",
+  "title": "Scavia、Tschinkel、Zhang 发布 AI 辅助的交错群 Noether 问题证明",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Federico Scavia / Yuri Tschinkel / Zhijia Zhang",
+  "model": "ChatGPT-6.2 Astra；Claude Fable 5.2 辅助表述和校对",
+  "summary": "预印本声称：对任意域 k 和正整数 n，交错群 A_n 自然置换作用下的不变有理函数域 k(x₁,…,x_n)^{A_n} 在 k 上为纯超越扩张。证明利用 Calogero–Moser 系统中的矩阵构造适配判别式扩张的坐标，统一处理包括特征二在内的情形。",
+  "impact": "解决范围是交错群这一系列及文中给出的推论，不推出任意有限群的 Noether 问题均成立。作者披露 Astra 协助发展构造，论文由人类撰写并负责正确性，Astra 与 Claude 另用于表述、校对；不归为无人指导的自主发现。本站核对主定理与分工，未独立验证证明，也未找到本项完整 Lean。日期为 12 月 9 日首投。",
+  "before": "A_n 自然置换不变域在一般 n 的有理性问题",
+  "after": "所有 n、任意底域的纯超越性声明",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Noether's problem for alternating groups",
+      "url": "https://arxiv.org/abs/2612.15264",
+      "type": "作者预印本 · 2026-12-09"
+    },
+    {
+      "title": "主定理、表示范围与 AI 致谢",
+      "url": "https://arxiv.org/html/2612.15264v1",
+      "type": "论文原文 · 待独立审阅"
+    }
+  ]
+},
+{
+  "id": "math-2026-oda-threefold-factorization",
+  "domain": "math",
+  "date": "2026-12-09",
+  "title": "Tschinkel、Zhang 发布三维 Oda 猜想与三维簇强分解证明预印本",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Yuri Tschinkel / Zhijia Zhang",
+  "model": "ChatGPT-6.2 Astra；Claude Fable 5.2 辅助表述和校对",
+  "summary": "论文声称证明三维环面几何中的 Oda 强分解猜想，再结合既有环面化结果，得到特征零代数闭域上的光滑射影三维簇强分解：任意双有理映射可由共同光滑射影模型向两端的光滑中心吹起复合表示。",
+  "impact": "强分解要求共同模型分别以吹起到达两端，范围与允许吹起、吹下交错的弱分解不同；本篇不宣称所有维数和正特征版本。作者披露 Astra 协助发展组合证明，人类撰写并承担正确性责任。本站核对主定理、特征与维数条件，未完成数学审阅或找到完整形式化，保持待审阅。日期采用 12 月 9 日首投。",
+  "before": "三维强分解 / Oda 扇细分问题",
+  "after": "三维环面强分解及特征零射影三维簇推论",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Oda's conjecture in dimension 3",
+      "url": "https://arxiv.org/abs/2612.15257",
+      "type": "作者预印本 · 2026-12-09"
+    },
+    {
+      "title": "主定理 2、3 与 AI disclosure",
+      "url": "https://arxiv.org/html/2612.15257v1",
+      "type": "条件与人机分工 · 本站未独立验算"
+    }
+  ]
+},
+{
+  "id": "math-2026-gowers-u4-polynomial",
+  "domain": "math",
+  "date": "2026-12-08",
+  "title": "Green、Peluse 将有限域 Gowers U⁴ 逆定理推进至多项式界",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Ben Green / Sarah Peluse",
+  "model": "ChatGPT-6.2 Astra",
+  "summary": "预印本证明：对固定素数 p，若 F_p^n 上模长至多 1 的函数 U⁴ 范数至少为 δ，则它与某个三次以下多项式相位的相关性至少为 c_p δ^{C_p}，把此前准多项式依赖加强为多项式。作者披露以熵方法为提示，由 Astra 生成初始证明，再由人类全面重组和重写。",
+  "impact": "相位取值于 R/Z，低特征特别是 p=2 时不能删去非经典多项式的范围；这也不是任意阶 U^s 的统一多项式逆定理。作者另致谢收到 Gemini 辅助的 p≥5 平行论证，本卡不将其重复计为独立结果。本站核对定理和披露，未独立审阅或获得完整 Lean。日期采用 12 月 8 日首投，12 月 10 日列表传播属于本轮查漏。",
+  "before": "U⁴ 逆定理的准多项式定量界",
+  "after": "固定 p 的相关性 c_p δ^{C_p}",
+  "featured": true,
+  "sources": [
+    {
+      "title": "A polynomial inverse theorem for the U⁴(F_p^n)-norm",
+      "url": "https://arxiv.org/abs/2612.13906",
+      "type": "12-08 首投 · 本轮查漏"
+    },
+    {
+      "title": "原文定理、低特征说明与 AI declaration",
+      "url": "https://arxiv.org/html/2612.13906v1",
+      "type": "作者全文 · 论文由人类撰写"
+    }
+  ]
+},
+{
+  "id": "math-2026-symmetric-q-stability",
+  "domain": "math",
+  "date": "2026-12-07",
+  "title": "Gemini 辅助对称 q-stability 证明公开，Lean 分块检查保留拼接边界",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Adel Javanmard / Vahab Mirrokni / David P. Woodruff / Google Research",
+  "model": "Google Gemini 模型与多代理工具（具体型号未逐项披露）",
+  "summary": "论文声称平衡布尔函数的对称 q-stability 在 q∈[1/2,9]、ρ∈[−1,1] 上由 dictator／anti-dictator 达到极值，q→1 恢复平衡 Courtade–Kumar 不等式。12 月 9 日发布源码与检查记录：作者报告重建 656,221 个 Lean 文件，并完成主干与 29 个中间区间的 30 轮检查。",
+  "impact": "q=9 最终全量单项拼接未在一个 Lean 进程中展开；作者分别检查组成定理，再以额外脚本匹配 29 个已展开假设与区间定理类型。不能写成完整最终项已经一次性机检，或一般非平衡 Courtade–Kumar 已解决。源码与日志属于作者报告，本站未下载巨大证书或复跑。日期保留 12 月 7 日预印本首投，形式化发布日另列。",
+  "before": "平衡布尔函数噪声稳定性的端点与区间猜想",
+  "after": "[1/2,9] 证明声明 / 分块 Lean 与拼接检查",
+  "featured": true,
+  "sources": [
+    {
+      "title": "A Proof of the Symmetric q-Stability Conjecture for Boolean Functions on [1/2,9]",
+      "url": "https://arxiv.org/abs/2612.11578",
+      "type": "作者预印本 · 2026-12-07"
+    },
+    {
+      "title": "官方仓库：Verification status 与 single-term assembly 限制",
+      "url": "https://github.com/google-research/symmetric-q-stability-lean",
+      "type": "源码及验证说明 · 12-09 发布"
+    },
+    {
+      "title": "30 轮干净重建与检查记录",
+      "url": "https://github.com/google-research/symmetric-q-stability-lean/blob/main/final/VERIFICATION_RECORD.md",
+      "type": "作者日志汇总 · 本站未复跑"
+    }
+  ]
+},
+{
+  "id": "math-2026-pisot-paperlib-integration",
+  "domain": "math",
+  "date": "2026-12-09",
+  "title": "PaperLib 纳入不可约 Pisot 替换的纯离散谱证明，并移除一项背景公理",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Chunqing Liu / Chuyu Liu / Google DeepMind Formal Papers 维护者",
+  "model": "ChatGPT（具体版本未披露）",
+  "summary": "12 月 9 日 PaperLib 合并不可约 Pisot 替换的形式化纯离散谱证明，覆盖有限字母表上的双边移位及正 Perron 瓦片长度对应的悬挂流，并用它替代此前作为 megatheorem 的两字母 Barge–Diamond 背景结果。维护者报告标准公理审计和六个内核重放通过。",
+  "impact": "本条日期是库集成与背景公理消除，原作者手稿标 8 月 19 日，英文版 12 月 8 日公开；不能把原数学发现改写为 12 月 9 日。维护者审计的新库声明为 1,711 项，原投稿工程为 1,747 项，二者范围不同。本站读取提交及审阅记录，没有独立重建或确认全体专业审阅完成，保留机构／作者发布标签。",
+  "before": "PaperLib 两字母背景定理作为额外假设",
+  "after": "一般不可约 Pisot 形式化接入 / 该假设被消除",
+  "featured": false,
+  "sources": [
+    {
+      "title": "PaperLib 集成提交与检查记录",
+      "url": "https://github.com/google-deepmind/formal-papers/commit/c563da3cfb34c6d5f92a43ef54308b0029b3ff4e",
+      "type": "2026-12-09 · 标准公理及六内核报告"
+    },
+    {
+      "title": "原作者投稿：命题对应、工具归属与核验范围",
+      "url": "https://github.com/google-deepmind/formal-papers-2026/pull/25",
+      "type": "作者及维护者报告 · 本站未重建"
+    },
+    {
+      "title": "原作者英文手稿及日期",
+      "url": "https://github.com/smilexiaoyu/pisot-substitution-paper",
+      "type": "稿面 8 月 19 日 · 英文版 12 月 8 日公开"
+    }
+  ]
+},
+{
+  "id": "math-2026-turing-equivalence-nonuniversal",
+  "domain": "math",
+  "date": "2026-12-08",
+  "title": "Steifer 发布 Astra 辅助的图灵等价非普适性证明预印本",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Tomasz Steifer",
+  "model": "GPT-6.2 Astra",
+  "summary": "论文在 ZF 加依赖选择公理中声称：保持图灵等价的任意可数对一 Borel 映射，其值域与每个图灵锥相交；由此推出两份图灵等价的不交并不能 Borel 归约到一份，回答 Kechris 关于图灵等价是否为普适可数 Borel 等价关系的问题。",
+  "impact": "这是描述集合论与可计算性中的 Borel 归约结构结论，不提供判定停机的新算法。作者披露以 Astra 获得证明并起草，再由人类引导重写；Hexagon 的全篇理解标签是作者自述，本站没有取得独立专家审阅或完整形式化。日期采用 arXiv 12 月 8 日 20:46 UTC 首投，Hexagon 于 12 月 9 日公开存档。",
+  "before": "Kechris 的图灵等价普适性问题",
+  "after": "ZF+DC 中非普适性的公开证明声明",
+  "featured": false,
+  "sources": [
+    {
+      "title": "On the nonuniversality of Turing equivalence：提交历史",
+      "url": "https://arxiv.org/abs/2612.13960",
+      "type": "作者预印本 · 2026-12-08 UTC"
+    },
+    {
+      "title": "原文主定理与 AI statement",
+      "url": "https://arxiv.org/html/2612.13960v1",
+      "type": "证明与人类引导的改写披露"
+    },
+    {
+      "title": "作者 Hexagon 存档与工具披露",
+      "url": "https://hexagonmath.org/2612.00938v1",
+      "type": "2026-12-09 · 自述理解范围"
+    }
+  ]
+},
+{
+  "id": "math-2026-ai-exotic-symplectic-manifolds",
+  "domain": "math",
+  "date": "2026-12-10",
+  "title": "Kronheimer、Szabó 将 Alpöge–Claude 拼接用于两类 exotic 辛四维流形",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Peter Kronheimer / Zoltán Szabó（两篇独立预印本）",
+  "model": "ChatGPT-6.2 Astra / Claude Fable 5.2；另一篇标 ChatGPT / Claude Fable",
+  "summary": "两篇新预印本在此前 Alpöge–Claude 四维球面的拼接构造上发展辛几何应用：Kronheimer 声称构造 exotic S²×S²，并经环面手术得到无穷多个光滑结构；Szabó 修改拼接并使用 Luttinger 手术，声称得到与 CP²#CP̄² 同胚但不微分同胚的极小辛流形。",
+  "impact": "原四维球面材料的 Lean 检查不能自动认证这些新的辛结论。Kronheimer 的发布自述为主要 AI 生成、仅部分人类理解；Szabó 自述全篇理解并将计算归给 ChatGPT，两者不能混称同等独立核验。本站核对原始摘要、归属与版本记录，未验证完整证明；两篇相关后续按一个应用集合记录，日期为 12 月 10 日首次存档。",
+  "before": "Alpöge–Claude 的四维球面拼接构造",
+  "after": "两类 exotic 辛流形的应用证明声明",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Kronheimer：A symplectic homotopy S²×S² and surgeries on its fixed torus",
+      "url": "https://hexagonmath.org/2612.00992v1",
+      "type": "首版 · 2026-12-10 · 含 provenance"
+    },
+    {
+      "title": "Szabó：An exotic symplectic CP²#CP̄²",
+      "url": "https://hexagonmath.org/2612.01009v1",
+      "type": "首版及版本历史 · 2026-12-10"
+    },
+    {
+      "title": "Szabó 第二版：摘要与工具清单",
+      "url": "https://hexagonmath.org/2612.01009v2",
+      "type": "页面与历史日期不一致 · 本轮核对摘要"
+    }
+  ]
+},
+{
+  "id": "physics-2026-vibemaquis-quantum-chemistry",
+  "domain": "physics",
+  "date": "2026-12-06",
+  "title": "VibeMaquis：AI 代理编写多 GPU 量子化学 DMRG 软件，专家引导并报告基准加速",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Kalman Szenes / Markus Reiher（ETH Zürich）",
+  "model": "GPT 系列 / Claude Opus 5.5；Pi、Codex 与 Claude Code",
+  "summary": "作者公开由 AI 代理编写的自旋适配、多 GPU 密度矩阵重整化群程序 VibeMaquis，称在专家指导下历时数月从零开发。在标准量子化学体系、单节点四块 GH200 GPU 上，相比所测其他开源多 GPU DMRG 程序获得数倍速度，另与 1024 CPU 核的实现作对比。",
+  "impact": "本条记录科学软件实现与计算能力进展，不是新的量子力学定律。GPU 与 CPU 对比同时改变硬件，不能把全部加速归因于 AI 编码；多 GPU 程序间的比较也限论文所测配置、精度和体系。作者承担研究设计与专业引导，不能写成全程无人参与。本站未复跑；日期保留 12 月 6 日首投，属于本轮补漏。",
+  "before": "复杂 DMRG 软件通常需专家长期开发与优化",
+  "after": "专家引导的 AI 软件实现 / 所测多 GPU 基准加速",
+  "featured": false,
+  "sources": [
+    {
+      "title": "When the Code Writes Itself: AI Agents Are Reshaping the Development of Complex Software in Quantum Chemistry",
+      "url": "https://arxiv.org/abs/2612.15591",
+      "type": "作者预印本 · 2026-12-06 首投 · 本轮补漏"
+    },
+    {
+      "title": "正文：硬件、基准、开发过程与 AI 披露",
+      "url": "https://arxiv.org/html/2612.15591v1",
+      "type": "原始研究材料 · 本站未独立复跑"
+    }
+  ]
+},
 {
   "id": "math-2026-alpoge-abc-vojta-announcement",
   "domain": "math",
@@ -26,7 +343,7 @@ const SEED_EVENTS = [
   "actor": "Levent Alpöge / 暂未具名的合作者",
   "model": "Claude（具体版本未披露）",
   "summary": "Alpöge 公告与合作者大量使用 Claude 获得数体上的统一 abc、有效 Roth、有效 Mordell、Vojta、有效 Zilber–Pink 等结果。作者网站目前提供 statements_only.tar.gz；本站读取到 41 个 Lean 文件、7,424 行，每个最终命题均以 sorry 代替证明。",
-  "impact": "这是一组重大结果的作者公告，尚不能认定 abc 已解决或已经机检。公开包给出主张供比较，没有完整证明或新理论的定义；不能将此前 RH 的外部核验沿用到本批。暂按一组公告收录，不将 41 个声明计为 41 项已解决问题。日期采用北京时间 12 月 8 日，原帖为 12 月 7 日 23:21 UTC；核对截至 12 月 9 日。",
+  "impact": "截至 12 月 12 日本站再次下载作者公开包，SHA-256 与上轮相同，仍为 41 个以 sorry 代替证明的命题。尚不能认定 abc 已解决或已经机检，不能将此前 RH 的外部核验沿用到本批。暂按一组公告收录，不将 41 个声明计为 41 项已解决问题。日期采用北京时间 12 月 8 日，原帖为 12 月 7 日 23:21 UTC。",
   "before": "abc 与一系列有效丢番图问题的公开证明缺口",
   "after": "作者公告 + 41 个命题文件 / 证明待公开",
   "featured": true,
@@ -47,13 +364,13 @@ const SEED_EVENTS = [
   "id": "math-2026-deepmind-formal-papers-paperlib",
   "domain": "math",
   "date": "2026-12-04",
-  "title": "Google 发布“约 2.8 万篇”论文形式化资料库，当前目录列 25,024 篇",
+  "title": "Google 论文形式化目录更新：当前开放快照列 24,807 篇",
   "status": "formalized",
   "evidenceLevel": "reported",
   "actor": "Google DeepMind / Formal Papers / PaperLib",
   "model": "AI 自动形式化系统；所查样例标注 Gemini 4",
-  "summary": "Formal Papers 将既有数学与计算机科学文献转为 Lean 4 工程，并共享 PaperLib 背景库。传播中的规模为约 28,000 篇；本站读取的官方目录 12 月 8 日 12:04:54 UTC 快照实际列出 25,024 篇已开放条目，应与全仓库或其他快照口径分开。",
-  "impact": "这是既有论文的规模化形式化资料发布，不能计为新解 2.8 万个开放问题。官方明确：无 sorry 的内核检查仍不能保证命题忠实于原论文；部分结果依赖作为额外公理的 megatheorem。差异说明可能来自隐含约定或 AI 翻译错误，不能据此宣称大量人类论文被推翻。所查样例为 agent-reviewed，作者未被联系；本站未批量重建。日期采用主仓库创建日。",
+  "summary": "Formal Papers 将既有数学与计算机科学文献转为 Lean 4 工程，并共享 PaperLib。传播中的规模约 28,000 篇；本站此前读取的 12 月 8 日目录快照列 25,024 篇，本轮读取的 12 月 10 日 13:24:16 UTC 快照列 24,807 篇已开放条目。目录会变化，需保留快照与开放口径。",
+  "impact": "两个已开放目录快照相差 217 篇，本站未核实删减原因，不能据此断言这些论文被撤回或证明错误。该项目是既有文献的实验性形式化，不是新解数万问题；无 sorry 的检查仍需核对命题翻译和 megatheorem 额外公理。样例标注 agent-reviewed，作者未被联系；本站未批量重建。原事件日期与主仓库创建日保留。",
   "before": "研究论文逐篇形式化 / 背景理论重复建设",
   "after": "数万篇实验性形式化 + 共享 PaperLib",
   "featured": true,
@@ -64,9 +381,9 @@ const SEED_EVENTS = [
       "type": "一手资料 · 实验性 AI 形式化"
     },
     {
-      "title": "官方目录统计快照：paper_count = 25024",
+      "title": "官方目录统计快照：paper_count = 24807",
       "url": "https://google-deepmind.github.io/formal-papers/data/manifest.json",
-      "type": "本站读取 · built_at 2026-12-08T12:04:54Z"
+      "type": "本轮读取 · built_at 2026-12-10T13:24:16Z；上轮 25024"
     },
     {
       "title": "样例元数据：模型、标准公理及 agent-reviewed",
@@ -4918,6 +5235,7 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  22: ["biology-2026-alphafold-kinome", "biology-2026-cryoanalysisbench", "physics-2026-ai-acemd-engine", "math-2026-noether-alternating-invariants", "math-2026-oda-threefold-factorization", "math-2026-gowers-u4-polynomial", "math-2026-symmetric-q-stability", "math-2026-pisot-paperlib-integration", "math-2026-turing-equivalence-nonuniversal", "math-2026-ai-exotic-symplectic-manifolds", "physics-2026-vibemaquis-quantum-chemistry"],
   21: ["math-2026-alpoge-abc-vojta-announcement", "math-2026-deepmind-formal-papers-paperlib", "math-2026-claude-invariant-subspace-counterexample", "math-2026-openai-exotic-four-spheres", "math-2026-alpoge-claude-exotic-four-sphere", "math-2026-cogentic-cohen-lenstra-five-torsion", "math-2026-cogentic-three-torsion-second-moment", "math-2026-anonymous-resolution-singularities", "math-2026-hadwiger-three-dimensional-covering", "algorithms-2026-claude-lattice-research-papers", "physics-2026-generative-monte-carlo-transport", "biology-2026-postprot-protein-post-training"],
   20: ["algorithms-2026-critnos-output-linear-primes", "math-2026-kitaoka-universal-ternary", "math-2026-su-p-equals-w-reductive", "biology-2026-cellgemma-car-t-sensitization"],
   19: ["physics-2026-chandrasekaran-null-cone-gravity", "algorithms-2026-cogentic-integer-factorization", "algorithms-2026-cogentic-deterministic-factoring", "algorithms-2026-cogentic-discrete-logarithm", "algorithms-2026-cogentic-one-fifth-nash", "algorithms-2026-cogentic-logrank-barrier", "math-2026-cogentic-linear-edge-reconstruction", "math-2026-riemann-shorter-proof-verified", "biology-2026-openai-gpt6-protein-binders", "algorithms-2026-gemini-verified-quantum-programs"],
@@ -4954,6 +5272,67 @@ function migrateAlgorithmDomain(event) {
 
 // Apply factual corrections only to untouched seeds; preserve edits and deletions.
 const SEED_REVISIONS = {
+  22: [
+  {
+    "id": "math-2026-alpoge-abc-vojta-announcement",
+    "domain": "math",
+    "date": "2026-12-08",
+    "title": "Alpöge 公告 Claude 辅助的 abc、Vojta 等结果，目前仅公开命题",
+    "status": "review",
+    "evidenceLevel": "reported",
+    "actor": "Levent Alpöge / 暂未具名的合作者",
+    "model": "Claude（具体版本未披露）",
+    "summary": "Alpöge 公告与合作者大量使用 Claude 获得数体上的统一 abc、有效 Roth、有效 Mordell、Vojta、有效 Zilber–Pink 等结果。作者网站目前提供 statements_only.tar.gz；本站读取到 41 个 Lean 文件、7,424 行，每个最终命题均以 sorry 代替证明。",
+    "impact": "这是一组重大结果的作者公告，尚不能认定 abc 已解决或已经机检。公开包给出主张供比较，没有完整证明或新理论的定义；不能将此前 RH 的外部核验沿用到本批。暂按一组公告收录，不将 41 个声明计为 41 项已解决问题。日期采用北京时间 12 月 8 日，原帖为 12 月 7 日 23:21 UTC；核对截至 12 月 9 日。",
+    "before": "abc 与一系列有效丢番图问题的公开证明缺口",
+    "after": "作者公告 + 41 个命题文件 / 证明待公开",
+    "featured": true,
+    "sources": [
+      {
+        "title": "Alpöge 原始公告：结果清单与 Claude 分工",
+        "url": "https://x.com/__alpoge__/status/2130080183470411888",
+        "type": "作者公告 · 北京时间 2026-12-08"
+      },
+      {
+        "title": "作者公开包：statements_only.tar.gz",
+        "url": "https://alpo.ge/statements_only.tar.gz",
+        "type": "本站读取：41 文件、41 个 sorry，非完整证明"
+      }
+    ]
+  },
+  {
+    "id": "math-2026-deepmind-formal-papers-paperlib",
+    "domain": "math",
+    "date": "2026-12-04",
+    "title": "Google 发布“约 2.8 万篇”论文形式化资料库，当前目录列 25,024 篇",
+    "status": "formalized",
+    "evidenceLevel": "reported",
+    "actor": "Google DeepMind / Formal Papers / PaperLib",
+    "model": "AI 自动形式化系统；所查样例标注 Gemini 4",
+    "summary": "Formal Papers 将既有数学与计算机科学文献转为 Lean 4 工程，并共享 PaperLib 背景库。传播中的规模为约 28,000 篇；本站读取的官方目录 12 月 8 日 12:04:54 UTC 快照实际列出 25,024 篇已开放条目，应与全仓库或其他快照口径分开。",
+    "impact": "这是既有论文的规模化形式化资料发布，不能计为新解 2.8 万个开放问题。官方明确：无 sorry 的内核检查仍不能保证命题忠实于原论文；部分结果依赖作为额外公理的 megatheorem。差异说明可能来自隐含约定或 AI 翻译错误，不能据此宣称大量人类论文被推翻。所查样例为 agent-reviewed，作者未被联系；本站未批量重建。日期采用主仓库创建日。",
+    "before": "研究论文逐篇形式化 / 背景理论重复建设",
+    "after": "数万篇实验性形式化 + 共享 PaperLib",
+    "featured": true,
+    "sources": [
+      {
+        "title": "官方仓库：项目范围、megatheorem 与准确性说明",
+        "url": "https://github.com/google-deepmind/formal-papers",
+        "type": "一手资料 · 实验性 AI 形式化"
+      },
+      {
+        "title": "官方目录统计快照：paper_count = 25024",
+        "url": "https://google-deepmind.github.io/formal-papers/data/manifest.json",
+        "type": "本站读取 · built_at 2026-12-08T12:04:54Z"
+      },
+      {
+        "title": "样例元数据：模型、标准公理及 agent-reviewed",
+        "url": "https://github.com/google-deepmind/formal-papers-2024/blob/main/arxiv/2407.14091/formalization.yaml",
+        "type": "单篇样例 · 不代表全库均无额外公理"
+      }
+    ]
+  }
+],
   21: [
   {
     "id": "math-2026-alpoge-claude-riemann",
