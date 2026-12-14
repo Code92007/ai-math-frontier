@@ -14,8 +14,360 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 22;
+const SEED_VERSION = 23;
 const SEED_EVENTS = [
+{
+  "id": "math-2026-openai-abc-conjecture",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布 abc 猜想证明，经典版与显式界通过独立 Lean 检查",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 383 族。对互素正整数 a+b=c，手稿给出每个 ε>0 对应的显式常数 Kε，使 c≤Kε·rad(abc)^(1+ε)。rad(abc) 是互异素因子之积。Lean 范围还列出数体上的推广及有理 ε 时最优常数的计算。",
+  "impact": "MIT 的 Andrew Sutherland 报告 ClassicalABC、EffectiveABC、SharpHigherABC 三组通过所列检查。四项和式的例外集在两个 Comparator 检查遇到辅助证明项不一致，其余所列检查通过。这里的证据等级对应所列 Lean 检查，手稿的同行评议仍待跟进。OpenAI 手稿记载 Alpöge 团队较早公布的命题，并明确未主张优先权。",
+  "before": "经典 abc 猜想与显式常数问题",
+  "after": "公开手稿与 Lean / 经典及有效 abc 独立机检",
+  "featured": true,
+  "sources": [
+    {
+      "title": "The abc conjecture",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 383 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：经典、有效和高阶 abc 的复跑",
+      "url": "https://math.mit.edu/~drew/abc/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-schanuel-conjecture",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布复 Schanuel 猜想证明，π+e 与 πe 的超越性获独立 Lean 检查",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 382 族。复 Schanuel 猜想给有理线性无关的复数及其指数生成的域一个超越次数下界。发布材料给出 e 与 π 的代数独立性，由此推出 π+e 与 πe 都是超越数。Lean 还列出 e^e 与 2^e 的超越性。",
+  "impact": "Sutherland 的逐项表中，Schanuel、AlgebraicIndependenceEPi、AlgebraicIndependenceExpPi 等九组通过所列检查。报告中另有一次完整依赖闭包的 Lean 重放仍在运行。核验针对公开 Lean 命题，手稿的同行评议仍待跟进。",
+  "before": "π 与 e 各自已知超越，两者的代数关系长期未决",
+  "after": "复 Schanuel 和 π+e、πe 等推论 / 独立机检",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Schanuel’s conjecture",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 382 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：复 Schanuel 及其推论的复跑",
+      "url": "https://math.mit.edu/~drew/schanuel/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-extended-riemann-dedekind",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 扩展黎曼猜想手稿覆盖所有数体，Lean 获两组独立复跑",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 384 族。任意数体 K 的 Dedekind ζ_K 在开临界带内的零点实部为 1/2。K=ℚ 时给出经典 RH。发布的 Lean 也陈述本原 Dirichlet 特征和有限阶 Hecke 特征的对应结论，以及 Artin L 函数在带内的零点与极点位置。",
+  "impact": "Andrew Sutherland（MIT）和 Michael Rubinstein（滑铁卢大学）分别报告两个 Comparator 命题组通过所列复跑。作为经典 RH 的推广收录。Artin 部分给出亚纯延拓及带内零极点的位置，允许临界线上的极点。手稿的同行评议仍待跟进。",
+  "before": "经典 RH、Dirichlet GRH 及先前公布的部分数体结论",
+  "after": "所有数体的 Dedekind ζ / 两组独立机检",
+  "featured": true,
+  "sources": [
+    {
+      "title": "The extended Riemann hypothesis for Dedekind zeta functions",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 384 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/384.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：Dedekind ζ、Hecke 与 Artin 命题复跑",
+      "url": "https://math.mit.edu/~drew/erh/",
+      "type": "Andrew Sutherland 独立机检记录"
+    },
+    {
+      "title": "Michael Rubinstein：独立复跑与阅读指南",
+      "url": "https://www.math.uwaterloo.ca/~mrubinst/openai_erh/",
+      "type": "滑铁卢大学 · 独立检查"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-arithmetic-tensor-geometry",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布算术张量几何及周期关系的三篇基础手稿",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 382 族的三篇基础稿从 11 月公开的张量欧氏几何出发，提出算术张量几何、张量与 Hodge 滤过的阿代尔比较，以及周期代数关系的单值化定理，供同批超越数论结果使用。",
+  "impact": "公开 Comparator 选取了若干周期逼近和子空间结论。一般张量界、Hodge 滤过的阿代尔比较和周期关系的单值化定理在此次 Comparator 之外，三篇基础稿整体待审阅。",
+  "before": "张量的欧氏几何及其复杂度应用",
+  "after": "数论框架与周期关系手稿",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Arithmetic tensor geometry",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "Adelic comparison for tensors and Hodge filtrations",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "Monodromy and algebraic relations among periods",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 382 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+      "type": "作者形式化说明"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-mumford-tate-abelian-varieties",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布阿贝尔簇 Mumford–Tate 猜想证明声明",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 382 族。手稿声称对数体上的阿贝尔簇及每个素数 ℓ，ℓ 进 Galois 像的 Zariski 闭包的单位连通分支等于 Mumford–Tate 群基变换到 ℚℓ 后所得的群，并讨论 1-motive 的推广。",
+  "impact": "本批公开的 Comparator 命题未覆盖阿贝尔簇的 Mumford–Tate 猜想。卡片依据手稿和官方覆盖说明，待进一步核验。",
+  "before": "阿贝尔簇的 Hodge 与 ℓ 进比较猜想",
+  "after": "公开手稿 / 待审阅",
+  "featured": false,
+  "sources": [
+    {
+      "title": "The Mumford–Tate conjecture for abelian varieties",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-Mumford-Tate-conjecture-for-abelian-varieties-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 382 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+      "type": "作者形式化说明"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-odd-zeta-independence",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布 π 与 ζ(3)、ζ(5)、ζ(7) 等的联合代数独立性证明",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 382 族。正式命题给出 π 与 ζ(3)、ζ(5)、ζ(7) 等全族在有理数域上的联合代数独立性，指任一有限子集都没有非零有理系数多项式关系。材料另列 Hoffman 基与 Zagier 维数公式。",
+  "impact": "Sutherland 的 HoffmanBasis、ZagierMZV、RiemannZetaValues 三组逐项检查通过。该报告的完整依赖闭包重放仍在进行。",
+  "before": "奇整数 ζ 值逐项的超越性与相互关系长期未决",
+  "after": "全族联合代数独立性 / 所列命题独立机检",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Algebraic independence of odd zeta values",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Algebraic-independence-of-odd-zeta-values-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 382 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：奇 ζ 值与多重 ζ 值相关检查",
+      "url": "https://math.mit.edu/~drew/leopoldt/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-leopoldt-gross-kuzmin",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布 Leopoldt 与 Gross–Kuz’min 猜想证明",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 382 族。官方范围说明列出任意数体、任意素数的 Leopoldt 调节子秩公式，以及 Gross–Kuz’min 的 p 单位局部范数对数张成公式。",
+  "impact": "Sutherland 的 PadicLogarithms 命题组通过所列检查，完整依赖闭包重放仍在进行。Gross 的首项公式在本批 Comparator 覆盖之外。",
+  "before": "p 进单位调节子的秩与局部范数的张成问题",
+  "after": "所列 p 进秩公式 / 独立机检",
+  "featured": false,
+  "sources": [
+    {
+      "title": "The conjectures of Leopoldt and Gross–Kuz’min",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 382 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：p 进对数和单位秩公式检查",
+      "url": "https://math.mit.edu/~drew/leopoldt/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-padic-schanuel",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布 p 进 Schanuel 猜想证明",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 382 族。在每个素数 p 对应的 p 进指数开收敛圆盘内，有限元组及其指数生成的域，其超越次数至少是原元组的有理秩。",
+  "impact": "Sutherland 的 PadicSchanuel 命题组通过所列检查，完整依赖闭包重放仍在进行。p 进指数图的局部维数公式在本批 Comparator 覆盖之外。",
+  "before": "p 进指数与代数关系的超越次数问题",
+  "after": "收敛圆盘内的 p 进 Schanuel 界 / 独立机检",
+  "featured": false,
+  "sources": [
+    {
+      "title": "The p-adic Schanuel conjecture",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-p-adic-Schanuel-conjecture-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 382 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/382.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：p 进 Schanuel 命题复跑",
+      "url": "https://math.mit.edu/~drew/leopoldt/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-effective-vojta-bombieri-lang",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布有效截断 Vojta 不等式及强 Bombieri–Lang 应用",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 383 族。手稿针对数体上光滑、恰当、带正规交叉边界的簇，给出有界次数点的截断高度不等式，并列出特征零有限生成域上强 Bombieri–Lang 的有限性应用。公开材料描述如何计算例外闭集与加性常数。",
+  "impact": "MIT 报告三个 Vojta 命题组均在 lake comparator 遇到辅助类型类证明项不一致，其他所列检查通过。有限性陈述未给出只由亏格与数体决定的曲线点数上界。",
+  "before": "截断高度的不等式及其有效性问题",
+  "after": "公开证明与 Lean / 外部检查有未通过项",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Vojta’s conjecture and strong Bombieri–Lang",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 383 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：Vojta 复跑及 Comparator 差异",
+      "url": "https://math.mit.edu/~drew/vojta/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
+  ]
+},
+{
+  "id": "math-2026-openai-effective-zilber-pink",
+  "domain": "math",
+  "date": "2026-12-13",
+  "title": "OpenAI 发布混合 Shimura 簇的有效 Zilber–Pink 手稿",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI",
+  "model": "OpenAI 未具名内部模型",
+  "summary": "第 383 族。固定射影嵌入后，手稿给出所有最优子簇总次数的可计算上界。对带有在代数数域上定义的射影嵌入的连通典范模型，手稿给出枚举最优子簇、亏量（defect）与特殊闭包的算法。",
+  "impact": "Sutherland 报告构建与若干比较通过，lake comparator 在辅助证明项遇到不匹配，部分导出检查和整闭包重放未完成。结论的适用对象为混合 Shimura 簇。",
+  "before": "混合 Shimura 簇中异常交会的有效控制",
+  "after": "可计算上界与枚举的手稿和 Lean / 外部检查部分完成",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Effective Zilber–Pink for mixed Shimura varieties",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 383 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT：有效 Zilber–Pink 的部分复跑",
+      "url": "https://math.mit.edu/~drew/zilber-pink/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
+  ]
+},
+{
+  "id": "physics-2026-claude-tess-tno-2",
+  "domain": "physics",
+  "date": "2026-12-08",
+  "title": "Claude 从望远镜档案找到矮行星候选体 TESS TNO-2",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Nolan Koblischke（多伦多大学） / Te Han 等（MIT 团队）",
+  "model": "Claude Fable 5.2（Koblischke 的搜索）",
+  "summary": "Claude 编写移位叠加搜索程序，在 TESS 档案找到候选体，并在其他年份和巡天资料中追踪。MIT 团队平行搜索也找到同一天体。Subaru 存档图像随后命中轨道预测位置，合并观测后团队报告轨道拟合精度约为原来的四倍。",
+  "impact": "候选体直径约 700–900 公里，估值取决于反照率，矮行星分类仍待确认。MIT 团队以人工设计的搜索流程寻找天体，AI 辅助分析代码和制图。日期采用 12 月 8 日关于 Claude 搜索的公开报告，MIT 论文的首版早在 11 月公开。",
+  "before": "银河恒星密集区域的暗天体难以在单帧辨认",
+  "after": "多巡天报告同一候选体 / 追加观测改进轨道拟合",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Koblischke：Claude 搜索、Subaru 观测与平行发现",
+      "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "type": "参与者原始报告 · 2026-12-08"
+    },
+    {
+      "title": "Eleven Trans-Neptunian Objects and Eight Candidates Discovered by TESS",
+      "url": "https://arxiv.org/abs/2611.18452",
+      "type": "Han 等观测论文"
+    }
+  ]
+},
 {
   "id": "biology-2026-alphafold-kinome",
   "domain": "biology",
@@ -343,7 +695,7 @@ const SEED_EVENTS = [
   "actor": "Levent Alpöge / 暂未具名的合作者",
   "model": "Claude（具体版本未披露）",
   "summary": "Alpöge 公告与合作者大量使用 Claude 获得数体上的统一 abc、有效 Roth、有效 Mordell、Vojta、有效 Zilber–Pink 等结果。作者网站目前提供 statements_only.tar.gz；本站读取到 41 个 Lean 文件、7,424 行，每个最终命题均以 sorry 代替证明。",
-  "impact": "截至 12 月 12 日本站再次下载作者公开包，SHA-256 与上轮相同，仍为 41 个以 sorry 代替证明的命题。尚不能认定 abc 已解决或已经机检，不能将此前 RH 的外部核验沿用到本批。暂按一组公告收录，不将 41 个声明计为 41 项已解决问题。日期采用北京时间 12 月 8 日，原帖为 12 月 7 日 23:21 UTC。",
+  "impact": "北京时间 12 月 8 日（12 月 7 日 23:21 UTC）的公告早于 OpenAI 在北京时间 12 月 13 日的公开批次。本站此前核对的 41 个命题占位仍是此路线的证据。MIT 的 abc 复跑针对 OpenAI 另发的手稿与 Lean 解答。OpenAI 在 abc 手稿中明确未主张优先权。",
   "before": "abc 与一系列有效丢番图问题的公开证明缺口",
   "after": "作者公告 + 41 个命题文件 / 证明待公开",
   "featured": true,
@@ -357,6 +709,11 @@ const SEED_EVENTS = [
       "title": "作者公开包：statements_only.tar.gz",
       "url": "https://alpo.ge/statements_only.tar.gz",
       "type": "本站读取：41 文件、41 个 sorry，非完整证明"
+    },
+    {
+      "title": "OpenAI 后续发布与对 Alpöge 公告的引用",
+      "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+      "type": "另一份公开手稿及 Lean"
     }
   ]
 },
@@ -5235,6 +5592,19 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  23: [
+    "math-2026-openai-abc-conjecture",
+    "math-2026-openai-schanuel-conjecture",
+    "math-2026-openai-extended-riemann-dedekind",
+    "math-2026-openai-arithmetic-tensor-geometry",
+    "math-2026-openai-mumford-tate-abelian-varieties",
+    "math-2026-openai-odd-zeta-independence",
+    "math-2026-openai-leopoldt-gross-kuzmin",
+    "math-2026-openai-padic-schanuel",
+    "math-2026-openai-effective-vojta-bombieri-lang",
+    "math-2026-openai-effective-zilber-pink",
+    "physics-2026-claude-tess-tno-2",
+  ],
   22: ["biology-2026-alphafold-kinome", "biology-2026-cryoanalysisbench", "physics-2026-ai-acemd-engine", "math-2026-noether-alternating-invariants", "math-2026-oda-threefold-factorization", "math-2026-gowers-u4-polynomial", "math-2026-symmetric-q-stability", "math-2026-pisot-paperlib-integration", "math-2026-turing-equivalence-nonuniversal", "math-2026-ai-exotic-symplectic-manifolds", "physics-2026-vibemaquis-quantum-chemistry"],
   21: ["math-2026-alpoge-abc-vojta-announcement", "math-2026-deepmind-formal-papers-paperlib", "math-2026-claude-invariant-subspace-counterexample", "math-2026-openai-exotic-four-spheres", "math-2026-alpoge-claude-exotic-four-sphere", "math-2026-cogentic-cohen-lenstra-five-torsion", "math-2026-cogentic-three-torsion-second-moment", "math-2026-anonymous-resolution-singularities", "math-2026-hadwiger-three-dimensional-covering", "algorithms-2026-claude-lattice-research-papers", "physics-2026-generative-monte-carlo-transport", "biology-2026-postprot-protein-post-training"],
   20: ["algorithms-2026-critnos-output-linear-primes", "math-2026-kitaoka-universal-ternary", "math-2026-su-p-equals-w-reductive", "biology-2026-cellgemma-car-t-sensitization"],
@@ -5272,6 +5642,35 @@ function migrateAlgorithmDomain(event) {
 
 // Apply factual corrections only to untouched seeds; preserve edits and deletions.
 const SEED_REVISIONS = {
+  23: [
+    {
+      "id": "math-2026-alpoge-abc-vojta-announcement",
+      "domain": "math",
+      "date": "2026-12-08",
+      "title": "Alpöge 公告 Claude 辅助的 abc、Vojta 等结果，目前仅公开命题",
+      "status": "review",
+      "evidenceLevel": "reported",
+      "actor": "Levent Alpöge / 暂未具名的合作者",
+      "model": "Claude（具体版本未披露）",
+      "summary": "Alpöge 公告与合作者大量使用 Claude 获得数体上的统一 abc、有效 Roth、有效 Mordell、Vojta、有效 Zilber–Pink 等结果。作者网站目前提供 statements_only.tar.gz；本站读取到 41 个 Lean 文件、7,424 行，每个最终命题均以 sorry 代替证明。",
+      "impact": "截至 12 月 12 日本站再次下载作者公开包，SHA-256 与上轮相同，仍为 41 个以 sorry 代替证明的命题。尚不能认定 abc 已解决或已经机检，不能将此前 RH 的外部核验沿用到本批。暂按一组公告收录，不将 41 个声明计为 41 项已解决问题。日期采用北京时间 12 月 8 日，原帖为 12 月 7 日 23:21 UTC。",
+      "before": "abc 与一系列有效丢番图问题的公开证明缺口",
+      "after": "作者公告 + 41 个命题文件 / 证明待公开",
+      "featured": true,
+      "sources": [
+        {
+          "title": "Alpöge 原始公告：结果清单与 Claude 分工",
+          "url": "https://x.com/__alpoge__/status/2130080183470411888",
+          "type": "作者公告 · 北京时间 2026-12-08"
+        },
+        {
+          "title": "作者公开包：statements_only.tar.gz",
+          "url": "https://alpo.ge/statements_only.tar.gz",
+          "type": "本站读取：41 文件、41 个 sorry，非完整证明"
+        }
+      ]
+    },
+  ],
   22: [
   {
     "id": "math-2026-alpoge-abc-vojta-announcement",
