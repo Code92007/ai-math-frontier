@@ -14,8 +14,29 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 23;
+const SEED_VERSION = 24;
 const SEED_EVENTS = [
+{
+  "id": "cp-2026-chatgpt-linear-decomposition-tree",
+  "domain": "cp",
+  "date": "2026-12-13",
+  "title": "ChatGPT 给出子树异或标号与线性点分树构造：竞赛模板及适用边界",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "yuugureyuu（发布与提交）；ChatGPT（算法、证明、代码与正文，按作者声明）",
+  "model": "OpenAI ChatGPT（具体模型未披露）",
+  "summary": "洛谷《点分治结束了》用 a[u]=s[u] XOR 各儿子子树大小、h[u]=floor(log₂ a[u]) 一次确定分治优先级。任意连通块的最高层唯一，父链归并可在 O(n) 时间和空间构造高度 O(log n) 的点分树；标号本身也只需 O(n)。",
+  "impact": "线性仅覆盖标号和父亲数组构造；常数代价的逐点路径统计仍为 O(n log n)。适合按唯一中心分配路径贡献、同军衔隔离及最近红点维护。P3806 直接枚举 m 次询问为 O(mn log n+K)；CF342E 距离表预处理 O(n log n)、单次 O(log n)；P6329 预处理 O(n log n)、单次 O(log² n)。中心不保证为重心，不能直接替换依赖规模减半的算法。原文披露 ChatGPT 创作贡献，列出两题 AC 与枚举测试；本站未独立复跑完整实现。顶点排名及线性构造已有相关工作，不主张首次发现或最优层数。",
+  "before": "常用重心模板反复找中心；已有顶点排名与浅分解研究",
+  "after": "显式异或标号 / O(n) 构造对数高度点分树 / 统计另计",
+  "featured": true,
+  "sources": [
+    { "title": "点分治结束了：算法、证明、完整代码及 AI 贡献声明", "url": "https://www.luogu.com.cn/article/2mnmg3kj", "type": "作者原文 · 2026-12-13 23:26" },
+    { "title": "P3806 R315375090（原文列为 AC）", "url": "https://www.luogu.com.cn/record/315375090", "type": "原文引用的评测记录" },
+    { "title": "P6329 R315375629（原文列为 AC）", "url": "https://www.luogu.com.cn/record/315375629", "type": "原文引用的评测记录" },
+    { "title": "本站解读：原理、应用范围与复杂度边界", "url": "https://code92007.github.io/ai-math-frontier/LINEAR_DECOMPOSITION_2026-12-14.md", "type": "技术解读与收录判断" }
+  ]
+},
 {
   "id": "math-2026-openai-abc-conjecture",
   "domain": "math",
