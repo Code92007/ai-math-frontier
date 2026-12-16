@@ -14,8 +14,205 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 24;
+const SEED_VERSION = 26;
 const SEED_EVENTS = [
+{
+  "id": "algorithms-2026-mikan-negative-weight-shortest-paths",
+  "domain": "algorithms",
+  "date": "2026-12-15",
+  "title": "Mikan 改进确定性负权单源最短路上界，公开 Isabelle 证明",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Yu-Hsun Chiang 与四个 AI 模型",
+  "model": "GPT-6.2 Astra、Gemini 4 Neon、Claude Opus 5.5、Claude Fable 5.2",
+  "summary": "给定 n 个顶点、m 条边、整数边权至少为 −W 的有向多重图，Mikan 在 word RAM 上计算精确单源距离的最坏时间为 O(n + m (log n)^(3/2) log(nW) / √(log log n))。若存在可达负环，算法可在同一时间界内返回所有可达环中平均边权最小的环。",
+  "impact": "日期沿用 12 月 15 日稿。16 日修订稿详列协作分工，Claude Code 参与分解和合并，Codex 提出对齐队列等改进，Gemini 提出共享余量与缩短网格。Isabelle/HOL 证明覆盖 word RAM 和计时 LLVM 模型的正确性、步数及字宽。代码导出、原生编译、接口和手写 C++ 在证明范围外。本站核对了定理与源码，未独立重放。",
+  "before": "Duong 的确定性时间上界",
+  "after": "m = Θ(n) 时节省 √(log n) · (log log n)^(3/2) 因子",
+  "featured": true,
+  "sources": [
+    {"title":"Mikan 论文全文 · 12 月 16 日修订稿","url":"https://github.com/oToToT/mikan-sssp/blob/394e524dd341b6291d9cfdc78c8049e5637efced/paper/paper.pdf","type":"论文 PDF"},
+    {"title":"12 月 15 日稿件及原始署名","url":"https://github.com/oToToT/mikan-sssp/blob/d082605cd9a112e52d71e2c7f845450ab0f9d4b6/paper/paper.pdf","type":"截图对应日期的论文 PDF"},
+    {"title":"算法各步骤的来源与模型分工","url":"https://github.com/oToToT/mikan-sssp/blob/394e524dd341b6291d9cfdc78c8049e5637efced/paper/paper.tex#L6491-L6530","type":"作者贡献表"},
+    {"title":"mikan_word_ram 与 mikan_llvm","url":"https://github.com/oToToT/mikan-sssp/blob/394e524dd341b6291d9cfdc78c8049e5637efced/proof/main/Mikan_Theorems.thy","type":"Isabelle 主定理"},
+    {"title":"Duong 的确定性算法","url":"https://arxiv.org/abs/2609.05590","type":"对比基线"},
+    {"title":"两版原文、截图与算法解读","url":"https://github.com/Code92007/ai-math-frontier/blob/main/MIKAN_2026-12-16.md","type":"本站整理"}
+  ]
+},
+{
+  "id": "math-2026-openai-beal",
+  "domain": "math",
+  "date": "2026-12-15",
+  "title": "Beal 猜想与费马大定理推论通过 MIT 独立 Lean 检查",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI · Andrew Sutherland（MIT）",
+  "model": "OpenAI 内部模型，具体版本未列出",
+  "summary": "若正整数满足 xⁱ + yʲ = zᵏ 且三个整数指数都至少为 3，Beal 猜想断言 x、y、z 具有公共素因子。指数相等时，约去公因子就推出费马大定理。",
+  "impact": "MIT 报告两个命题的所列检查全部通过。Lean 证明与论文中的证明路线不同。费马大定理在本项目中是直接推论。官方版本标注 12 月 14 日，按仓库合并时间记为北京时间 15 日。",
+  "before": "允许三个指数互不相同的幂和问题",
+  "after": "Beal 与等指数推论两项通过机检",
+  "featured": true,
+  "sources": [
+    {"title":"Beal’s conjecture and primes of order three","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf","type":"原始手稿"},
+    {"title":"第 385 族的 Lean 覆盖范围与证明入口","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md","type":"OpenAI 形式化说明"},
+    {"title":"两个命题的复跑和日志","url":"https://math.mit.edu/~drew/beal/","type":"MIT 独立检查 · 12 月 15 日"}
+  ]
+},
+{
+  "id": "math-2026-openai-powerful-progressions",
+  "domain": "math",
+  "date": "2026-12-15",
+  "title": "OpenAI 手稿主张排除三个连续强数，并给出等差数列公差下界",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "OpenAI",
+  "model": "OpenAI 内部模型，具体版本未列出",
+  "summary": "若每个整除正整数 N 的素数 p 都满足 p² 也整除 N，就称 N 为强数。手稿主张不存在三个连续强数，即 Erdős–Mollin–Walsh 猜想的结论，并进一步排除公差为 2 的三项强数等差数列。",
+  "impact": "作者另给出依赖中间项的公差下界，发布两次格搜索的表格与素数证书。同批两篇基础手稿涉及同时阿代尔比较与射影直线上的高度不等式。这三篇的主结果均在第 385 族 Lean 检查范围之外。本站未复跑搜索。",
+  "before": "三个连续正整数能否都是强数",
+  "after": "手稿排除公差 1 和 2，待审阅",
+  "featured": false,
+  "sources": [
+    {"title":"强数等差数列手稿与计算附件","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/README.md","type":"原始手稿及附件入口"},
+    {"title":"同批四篇论文的发布记录","url":"https://github.com/openai/math/pull/9","type":"发布与合并时间"},
+    {"title":"第 385 族的 Lean 覆盖范围与证明入口","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/385.md","type":"OpenAI 形式化说明"}
+  ]
+},
+{
+  "id": "physics-2026-hayden-passive-memory",
+  "domain": "physics",
+  "date": "2026-12-15",
+  "title": "三维被动量子存储在热噪声与弱扰动下的稳定性有了 Lean 证明",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Patrick Hayden · Stanford / Google DeepMind",
+  "model": "Gemini 4 Argon、Gemini 4 Carbon",
+  "summary": "Hayden 给出一族三维局域量子模型。第一部分分别研究无扰动时的热稳定性与零温下的抗扰性。第二部分给出弱有限程扰动下，在指定正温区间及对数降温条件下的失效概率和存储寿命界。",
+  "impact": "作者设定研究方向和证明策略，Argon 完成大部分推导及 Lean 形式化，Carbon 参与写作。公开证明针对两项存在性命题，尚不能据此推断实际器件寿命。日期取 Google 发布协作报告之日，第一篇预印本于 11 月 16 日首投。本站未独立编译。",
+  "before": "无扰动时的低温自纠错",
+  "after": "弱扰动与热噪声并存时的理论保证",
+  "featured": true,
+  "sources": [
+    {"title":"两项挑战命题、解答与复跑说明","url":"https://github.com/pmhayden/passive-quantum-memory","type":"作者 Lean 4 仓库"},
+    {"title":"第一部分的模型与稳定性条件","url":"https://arxiv.org/abs/2611.21749","type":"作者预印本"},
+    {"title":"Google DeepMind 科研案例总览","url":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/","type":"机构报告 · 12 月 15 日"}
+  ]
+},
+{
+  "id": "physics-2026-openphysics-bench",
+  "domain": "physics",
+  "date": "2026-12-11",
+  "title": "OpenPhysics-Bench 上，AI 在 41 个开放任务中的 30 个超越参考结果",
+  "status": "benchmark",
+  "evidenceLevel": "reported",
+  "actor": "Yixiong Chen 等",
+  "model": "GPT-6.2 Astra、GPT-6.2 Sol、Claude Fable 5.2 等",
+  "summary": "团队用 50 项物理任务评估 20 种模型与工具组合，共运行 1,200 次，每次限时 6 小时。汇总全部组合后，41 个开放任务中有 30 个至少有一次超过参考结果。GPT-6.2 Astra 的综合得分最高，为 50.9。",
+  "impact": "任务以文献或经核验的结果为参照，使用程序检查候选答案。实例包括量子纠错码距离和周期三体轨道的存在性。超过基线仍可能离最优解有距离，30 项也不能归给单个模型。",
+  "before": "已有文献或经验证的参考结果",
+  "after": "30 / 41 项取得可检验改进",
+  "featured": false,
+  "sources": [
+    {"title":"OpenPhysics-Bench 预印本","url":"https://arxiv.org/abs/2612.18501","type":"12 月 11 日首投"},
+    {"title":"评测设计与各模型成绩","url":"https://arxiv.org/html/2612.18501v1","type":"实验与图 5"}
+  ]
+},
+{
+  "id": "physics-2026-gemini-simulation-engines",
+  "domain": "physics",
+  "date": "2026-12-15",
+  "title": "Gemini 协助优化科学模拟软件，八个软件家族已合并 63 个补丁",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind 与开源项目维护者",
+  "model": "Gemini 4 · Google Antigravity",
+  "summary": "团队报告在量子化学、分子动力学和气候等模拟软件中已有 63 个合并请求获采纳。以 xTB 为例，减少重复矩阵变换和静电项计算等改动，让所测标准工作流平均用时缩短 44%。",
+  "impact": "xTB #1466 已在 10 月合并，12 月 15 日是汇总报告日期。加速数字来自各项目的指定算例及多项改动，实际收益随输入及硬件变化。报告中的全年算力节省属于推广估算。",
+  "before": "xTB 所测标准工作流",
+  "after": "平均用时减少 44%",
+  "featured": false,
+  "sources": [
+    {"title":"各软件的对照测试与补丁清单","url":"https://antigravity.google/blog/accelerating-simulation-engines-with-gemini/","type":"Google 技术报告"},
+    {"title":"xTB 自洽电荷循环的矩阵运算优化","url":"https://github.com/grimme-lab/xtb/pull/1466","type":"上游合并记录"}
+  ]
+},
+{
+  "id": "biology-2026-gemini-casp17",
+  "domain": "biology",
+  "date": "2026-12-15",
+  "title": "Gemini 辅助 AlphaFold 3 预测，15 个 CASP17 靶标平均 TM-score 从 0.66 升至 0.84",
+  "status": "benchmark",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind",
+  "model": "Gemini 4 · AlphaFold 3",
+  "summary": "Gemini 为不同靶标寻找远缘序列并改进多序列比对，再交由 AlphaFold 3 预测结构。在已公开实验坐标的 15 个靶标中，TM-score 至少为 0.90 的样本由 5 个增至 10 个。",
+  "impact": "团队在 CASP17 正式提交窗口关闭后、实验结构公布前进行预测。对照组采用官方基线 Model 1。这组结果只覆盖截至 11 月 29 日可供比较的选定靶标，团队没有正式参赛。",
+  "before": "5 / 15 达到 TM-score 0.90",
+  "after": "10 / 15 达到该阈值",
+  "featured": true,
+  "sources": [
+    {"title":"15 个靶标逐项比较与提交时间说明","url":"https://antigravity.google/blog/gemini-extends-protein-structure-prediction/","type":"方法和图 1"},
+    {"title":"Google DeepMind 科研案例总览","url":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/","type":"机构报告 · 12 月 15 日"}
+  ]
+},
+{
+  "id": "biology-2026-gemini-enzyme-rubisco",
+  "domain": "biology",
+  "date": "2026-12-15",
+  "title": "Gemini 参与逾 800 个酶设计的实验测试，细菌 Rubisco 最快达到野生型的 1.37 倍",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Google DeepMind",
+  "model": "Gemini 4 与蛋白质专用模型",
+  "summary": "研究团队在三类酶上测试超过 800 个设计。细菌 R. rubrum 的 Rubisco 首轮 224 个设计中约 89% 有活性，最高周转速率为野生型的 1.37 倍。第二轮 180 个设计中有 152 个有活性，最高为 1.24 倍。",
+  "impact": "1.37 倍是首轮最佳值。110 个设计的初步特异性测量仍受实验精度限制。结果限于细菌酶的体外实验，尚无植物光合作用效率或作物增产数据。",
+  "before": "R. rubrum 野生型 Rubisco",
+  "after": "最佳周转速率提升 37%",
+  "featured": false,
+  "sources": [
+    {"title":"三类酶的实验结果与测量限制","url":"https://antigravity.google/blog/exploring-enzyme-sequence-structure-space-with-gemini/","type":"Google 技术报告"},
+    {"title":"Google DeepMind 科研案例总览","url":"https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/","type":"机构报告 · 12 月 15 日"}
+  ]
+},
+{
+  "id": "cp-2026-astra-monuments",
+  "domain": "cp",
+  "date": "2026-12-12",
+  "title": "IOI 2026 Monuments 赛后题解用桶和指针实现线性时间",
+  "status": "community",
+  "evidenceLevel": "community",
+  "actor": "QOJ 匿名题解",
+  "model": "Astra（按题解署名）",
+  "summary": "题目给出排好序的坐标。题解从两端扫描，把对称摆放的移动费用化为各层计数差，再用桶和一个指针维护斜率变化。指针向右移动的总量可由新扫到的纪念碑数控制，向左移动的总量也为 O(N)。",
+  "impact": "题解报告 O(N) 时间和空间，并称与暴力解对拍 217,902 组。线性扫描利用了原题输入有序的条件。日期取题解发布日，本站未独立复跑，记录仅反映赛后解法。",
+  "before": "O(N log N)",
+  "after": "O(N)",
+  "featured": true,
+  "sources": [
+    {"title":"Monuments 的线性算法与均摊证明","url":"https://qoj.ac/problem/19102/discussion/5149","type":"QOJ 题解 #5149"},
+    {"title":"Tasks surpassed by LLMs","url":"https://qoj.ac/blog/qingyu/blog/4412","type":"QOJ 社区对照表"}
+  ]
+},
+{
+  "id": "cp-2026-astra-branch-manager",
+  "domain": "cp",
+  "date": "2026-12-12",
+  "title": "NWERC 2026 Branch Manager 赛后题解把树形 DP 降至 O(nk)",
+  "status": "community",
+  "evidenceLevel": "community",
+  "actor": "QOJ 匿名题解",
+  "model": "Astra（按题解署名）",
+  "summary": "题解用凸性说明操作可集中到一个子分支，再将每条边上分配操作次数的转移写成全单调矩阵。预算不足的位置自然得不到最优值，SMAWK 可在 O(k) 时间内求出一条边的全部转移。",
+  "impact": "复杂度按题目规定的定精度浮点运算计算，空间 O(nk)。原文另讨论浮点舍入与比较。本站核对题解，未独立复跑评测。",
+  "before": "O(nk²)",
+  "after": "O(nk)",
+  "featured": false,
+  "sources": [
+    {"title":"Branch Manager 的转移与精度分析","url":"https://qoj.ac/problem/29051/discussion/5456","type":"QOJ 题解 #5456"},
+    {"title":"Tasks surpassed by LLMs","url":"https://qoj.ac/blog/qingyu/blog/4412","type":"QOJ 社区对照表"}
+  ]
+},
 {
   "id": "cp-2026-chatgpt-linear-decomposition-tree",
   "domain": "cp",
@@ -41,32 +238,20 @@ const SEED_EVENTS = [
   "id": "math-2026-openai-abc-conjecture",
   "domain": "math",
   "date": "2026-12-13",
-  "title": "OpenAI 发布 abc 猜想证明，经典版与显式界通过独立 Lean 检查",
+  "title": "OpenAI 的 abc 猜想与四项和式例外集通过 MIT 独立 Lean 检查",
   "status": "formalized",
   "evidenceLevel": "verified",
   "actor": "OpenAI",
   "model": "OpenAI 未具名内部模型",
   "summary": "第 383 族。对互素正整数 a+b=c，手稿给出每个 ε>0 对应的显式常数 Kε，使 c≤Kε·rad(abc)^(1+ε)。rad(abc) 是互异素因子之积。Lean 范围还列出数体上的推广及有理 ε 时最优常数的计算。",
-  "impact": "MIT 的 Andrew Sutherland 报告 ClassicalABC、EffectiveABC、SharpHigherABC 三组通过所列检查。四项和式的例外集在两个 Comparator 检查遇到辅助证明项不一致，其余所列检查通过。这里的证据等级对应所列 Lean 检查，手稿的同行评议仍待跟进。OpenAI 手稿记载 Alpöge 团队较早公布的命题，并明确未主张优先权。",
+  "impact": "12 月 15 日，Andrew Sutherland 报告经典、有效、尖锐高阶 abc 与四项和式例外集四组检查全部通过。OpenAI 调整了例外集挑战文件中的辅助实例，四组证明导出均与上次相同。机检覆盖所列 Lean 命题。手稿引用 Alpöge 团队先前的公告，未主张优先权。",
   "before": "经典 abc 猜想与显式常数问题",
-  "after": "公开手稿与 Lean / 经典及有效 abc 独立机检",
+  "after": "四组 Lean 命题通过独立检查",
   "featured": true,
   "sources": [
-    {
-      "title": "The abc conjecture",
-      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
-      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
-    },
-    {
-      "title": "OpenAI 第 383 族 Lean 范围说明",
-      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md",
-      "type": "作者形式化说明"
-    },
-    {
-      "title": "MIT：经典、有效和高阶 abc 的复跑",
-      "url": "https://math.mit.edu/~drew/abc/",
-      "type": "Andrew Sutherland 独立机检记录"
-    }
+    {"title":"The abc conjecture","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf","type":"OpenAI 原始手稿 · 12 月 12 日公开"},
+    {"title":"OpenAI 第 383 族 Lean 范围说明","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md","type":"作者形式化说明"},
+    {"title":"MIT 独立检查与 12 月 15 日更新日志","url":"https://math.mit.edu/~drew/abc/","type":"Andrew Sutherland 独立机检记录"}
   ]
 },
 {
@@ -304,30 +489,18 @@ const SEED_EVENTS = [
   "date": "2026-12-13",
   "title": "OpenAI 发布有效截断 Vojta 不等式及强 Bombieri–Lang 应用",
   "status": "formalized",
-  "evidenceLevel": "reported",
+  "evidenceLevel": "verified",
   "actor": "OpenAI",
   "model": "OpenAI 未具名内部模型",
   "summary": "第 383 族。手稿针对数体上光滑、恰当、带正规交叉边界的簇，给出有界次数点的截断高度不等式，并列出特征零有限生成域上强 Bombieri–Lang 的有限性应用。公开材料描述如何计算例外闭集与加性常数。",
-  "impact": "MIT 报告三个 Vojta 命题组均在 lake comparator 遇到辅助类型类证明项不一致，其他所列检查通过。有限性陈述未给出只由亏格与数体决定的曲线点数上界。",
+  "impact": "12 月 15 日，MIT 报告 TruncatedVojta、EffectiveVojta、UnboundedVojta 的检查全部通过。三个挑战文件调整实例优先级，证明导出保持不变。有限性陈述未给出只由亏格与数体决定的曲线点数上界。",
   "before": "截断高度的不等式及其有效性问题",
-  "after": "公开证明与 Lean / 外部检查有未通过项",
+  "after": "三个 Vojta 命题组通过独立 Lean 检查",
   "featured": false,
   "sources": [
-    {
-      "title": "Vojta’s conjecture and strong Bombieri–Lang",
-      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf",
-      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
-    },
-    {
-      "title": "OpenAI 第 383 族 Lean 范围说明",
-      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md",
-      "type": "作者形式化说明"
-    },
-    {
-      "title": "MIT：Vojta 复跑及 Comparator 差异",
-      "url": "https://math.mit.edu/~drew/vojta/",
-      "type": "Andrew Sutherland 独立机检记录"
-    }
+    {"title":"Vojta’s conjecture and strong Bombieri–Lang","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf","type":"OpenAI 原始手稿 · 12 月 12 日公开"},
+    {"title":"OpenAI 第 383 族 Lean 范围说明","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md","type":"作者形式化说明"},
+    {"title":"MIT 独立检查与 12 月 15 日更新日志","url":"https://math.mit.edu/~drew/vojta/","type":"Andrew Sutherland 独立机检记录"}
   ]
 },
 {
@@ -340,26 +513,14 @@ const SEED_EVENTS = [
   "actor": "OpenAI",
   "model": "OpenAI 未具名内部模型",
   "summary": "第 383 族。固定射影嵌入后，手稿给出所有最优子簇总次数的可计算上界。对带有在代数数域上定义的射影嵌入的连通典范模型，手稿给出枚举最优子簇、亏量（defect）与特殊闭包的算法。",
-  "impact": "Sutherland 报告构建与若干比较通过，lake comparator 在辅助证明项遇到不匹配，部分导出检查和整闭包重放未完成。结论的适用对象为混合 Shimura 簇。",
+  "impact": "截至 12 月 15 日 19:56 UTC，MIT 报告 EffectiveZilberPink 命题的各项检查通过，此前的 Comparator 差异已消除。另有一次从头重放完整依赖闭包的检查仍在运行。",
   "before": "混合 Shimura 簇中异常交会的有效控制",
-  "after": "可计算上界与枚举的手稿和 Lean / 外部检查部分完成",
+  "after": "命题检查通过，另有一次完整重放进行中",
   "featured": false,
   "sources": [
-    {
-      "title": "Effective Zilber–Pink for mixed Shimura varieties",
-      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
-      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
-    },
-    {
-      "title": "OpenAI 第 383 族 Lean 范围说明",
-      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md",
-      "type": "作者形式化说明"
-    },
-    {
-      "title": "MIT：有效 Zilber–Pink 的部分复跑",
-      "url": "https://math.mit.edu/~drew/zilber-pink/",
-      "type": "Andrew Sutherland 独立机检记录"
-    }
+    {"title":"Effective Zilber–Pink for mixed Shimura varieties","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf","type":"OpenAI 原始手稿 · 12 月 12 日公开"},
+    {"title":"OpenAI 第 383 族 Lean 范围说明","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md","type":"作者形式化说明"},
+    {"title":"MIT 独立检查与 12 月 15 日更新日志","url":"https://math.mit.edu/~drew/zilber-pink/","type":"Andrew Sutherland 独立机检记录"}
   ]
 },
 {
@@ -710,32 +871,21 @@ const SEED_EVENTS = [
   "id": "math-2026-alpoge-abc-vojta-announcement",
   "domain": "math",
   "date": "2026-12-08",
-  "title": "Alpöge 公告 Claude 辅助的 abc、Vojta 等结果，目前仅公开命题",
-  "status": "review",
-  "evidenceLevel": "reported",
+  "title": "Alpöge 与合作者借助 Claude 公布 abc、Vojta 等成果，41 项命题均获 Lean 内核确认",
+  "status": "formalized",
+  "evidenceLevel": "verified",
   "actor": "Levent Alpöge / 暂未具名的合作者",
   "model": "Claude（具体版本未披露）",
-  "summary": "Alpöge 公告与合作者大量使用 Claude 获得数体上的统一 abc、有效 Roth、有效 Mordell、Vojta、有效 Zilber–Pink 等结果。作者网站目前提供 statements_only.tar.gz；本站读取到 41 个 Lean 文件、7,424 行，每个最终命题均以 sorry 代替证明。",
-  "impact": "北京时间 12 月 8 日（12 月 7 日 23:21 UTC）的公告早于 OpenAI 在北京时间 12 月 13 日的公开批次。本站此前核对的 41 个命题占位仍是此路线的证据。MIT 的 abc 复跑针对 OpenAI 另发的手稿与 Lean 解答。OpenAI 在 abc 手稿中明确未主张优先权。",
-  "before": "abc 与一系列有效丢番图问题的公开证明缺口",
-  "after": "作者公告 + 41 个命题文件 / 证明待公开",
+  "summary": "北京时间 12 月 8 日公告的首批材料只列出 41 个命题。MIT 的 Andrew Sutherland 于 12 月 12 日收到 15 个 Lean 工程，14 日报告全部 41 项都有对应证明，均通过命题比对与 Lean 内核检查，其中 15 项按具名子命题核对。",
+  "impact": "部分附加检查器在个别命题上达到资源上限。检查确认形式命题与证明的对应关系，数学表述是否充分反映原问题仍须审阅。这组证明与 OpenAI 另行公开的手稿和 Lean 工程独立记录。",
+  "before": "12 月 8 日公告及命题包",
+  "after": "15 个工程覆盖 41 项原始命题",
   "featured": true,
   "sources": [
-    {
-      "title": "Alpöge 原始公告：结果清单与 Claude 分工",
-      "url": "https://x.com/__alpoge__/status/2130080183470411888",
-      "type": "作者公告 · 北京时间 2026-12-08"
-    },
-    {
-      "title": "作者公开包：statements_only.tar.gz",
-      "url": "https://alpo.ge/statements_only.tar.gz",
-      "type": "本站读取：41 文件、41 个 sorry，非完整证明"
-    },
-    {
-      "title": "OpenAI 后续发布与对 Alpöge 公告的引用",
-      "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
-      "type": "另一份公开手稿及 Lean"
-    }
+    {"title":"41 项命题的检查、源码与日志","url":"https://math.mit.edu/~drew/alpoge-anon-claude/","type":"MIT 独立机检 · 12 月 14 日"},
+    {"title":"Alpöge 原始公告：结果清单与 Claude 分工","url":"https://x.com/__alpoge__/status/2130080183470411888","type":"作者公告 · 北京时间 2026-12-08"},
+    {"title":"作者公开包：statements_only.tar.gz","url":"https://alpo.ge/statements_only.tar.gz","type":"原始命题包 · 仅含占位证明"},
+    {"title":"OpenAI 后续发布与对 Alpöge 公告的引用","url":"https://github.com/openai/math/blob/main/history.md#december-12-2026","type":"另一份公开手稿及 Lean"}
   ]
 },
 {
@@ -2654,25 +2804,25 @@ const SEED_EVENTS = [
       { title: "Gemini achieves gold-medal level at the ICPC World Finals", url: "https://deepmind.google/blog/gemini-achieves-gold-medal-level-at-the-international-collegiate-programming-contest-world-finals/", type: "官方发布 + 赛事监督" },
     ],
   },
-  {
-    id: "cp-2026-qoj-list",
-    domain: "cp",
-    date: "2026-09-12",
-    title: "QOJ 建立“被 LLM 超越的题目”公开清单",
-    status: "community",
-    evidenceLevel: "community",
-    actor: "QOJ / Qingyu / 竞赛社区",
-    model: "主要为 GPT-6 Pro",
-    summary: "QOJ 汇总 37 道模型找到显著快于命题人标准解的题目，覆盖 ICPC、IOI、NOI、CCPC、Open Cup 与 Universal Cup；部分条目还指出原题解错误。",
-    impact: "衡量标准从“模型能否 AC”升级为“模型能否提出比出题人更好的算法”，社区开始建设持续更新的公开证据库。",
-    before: "单次比赛得分",
-    after: "37 项复杂度改进",
-    featured: true,
-    sources: [
-      { title: "GPT 話你知：Tasks surpassed by LLMs", url: "https://qoj.ac/blog/qingyu/blog/4412", type: "社区清单" },
-      { title: "用户提供的知乎参考长文", url: "https://zhuanlan.zhihu.com/p/2084065887942976363", type: "社区观察" },
-    ],
-  },
+{
+  "id": "cp-2026-qoj-list",
+  "domain": "cp",
+  "date": "2026-09-12",
+  "title": "QOJ 的大模型改进题解清单已收录 473 项",
+  "status": "community",
+  "evidenceLevel": "community",
+  "actor": "QOJ / Qingyu / 竞赛社区",
+  "model": "GPT-6 Pro、Astra 等（按社区标注）",
+  "summary": "站内早期快照记录了 37 项。12 月 16 日重新统计 QOJ 主表，共 473 行题目与题解对照，其中 437 行标注为 Astra。清单跨越 ICPC、IOI、NOI 等赛事，列出原题解和新题解的复杂度与适用条件。",
+  "impact": "保留原帖创建日期。表格会继续更新，行数仅反映本次快照。本站选读 Monuments 和 Branch Manager 等题解，未逐条复跑。赛后解法与正式比赛成绩分开记录。",
+  "before": "早期快照 37 项",
+  "after": "12 月 16 日快照 473 项",
+  "featured": true,
+  "sources": [
+    {"title":"GPT 話你知：Tasks surpassed by LLMs","url":"https://qoj.ac/blog/qingyu/blog/4412","type":"社区清单"},
+    {"title":"用户提供的知乎参考长文","url":"https://zhuanlan.zhihu.com/p/2084065887942976363","type":"社区观察"}
+  ]
+},
   {
     id: "cp-2026-luogu-list",
     domain: "cp",
@@ -5613,6 +5763,19 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  26: [
+    "math-2026-openai-beal",
+    "math-2026-openai-powerful-progressions",
+    "physics-2026-hayden-passive-memory",
+    "physics-2026-openphysics-bench",
+    "physics-2026-gemini-simulation-engines",
+    "biology-2026-gemini-casp17",
+    "biology-2026-gemini-enzyme-rubisco",
+    "cp-2026-astra-monuments",
+    "cp-2026-astra-branch-manager",
+  ],
+  25: ["algorithms-2026-mikan-negative-weight-shortest-paths"],
+  24: ["cp-2026-chatgpt-linear-decomposition-tree"],
   23: [
     "math-2026-openai-abc-conjecture",
     "math-2026-openai-schanuel-conjecture",
@@ -5663,6 +5826,127 @@ function migrateAlgorithmDomain(event) {
 
 // Apply factual corrections only to untouched seeds; preserve edits and deletions.
 const SEED_REVISIONS = {
+  26: [
+    {
+      "id": "algorithms-2026-mikan-negative-weight-shortest-paths",
+      "domain": "algorithms",
+      "date": "2026-12-15",
+      "title": "Mikan：确定性负权单源最短路的新时间上界（摘要声明）",
+      "status": "review",
+      "evidenceLevel": "reported",
+      "actor": "Yu-Hsun Chiang（截图署名）",
+      "model": "未披露 AI 参与情况",
+      "summary": "用户提供的论文首页截图声明：对 n 个顶点、m 条边、整数边权至少为 −W 的有向图，Mikan 在 O(n + m log^(3/2)n · log(nW) / √(log log n)) 时间内返回源点距离或一个可达负环；同一界内，返回的负环可取为所有可达环中平均权重最小者。",
+      "impact": "摘要以薄皮与厚皮两重边界组织递归分解和合并，称相对 Duong 的确定性界节省 √(log n · log log n) 因子，稀疏图再省 log log n。适用范围是整数负权有向图的单源问题，不外推至实数权或全源最短路。当前仅核对用户截图及 Duong 的公开摘要，未取得 Mikan 全文、正式发布地址、代码或形式化材料，未独立验证证明；截图未披露 AI 贡献。日期采用首页稿件日期，不代表已核实首次公开日。",
+      "before": "Duong：O((m+n log log n) log²n · log(nW))",
+      "after": "声明 O(n + m log^(3/2)n · log(nW) / √(log log n))",
+      "featured": true,
+      "sources": [
+        {"title":"Mikan 首页与摘要截图（用户提供）","url":"https://code92007.github.io/ai-math-frontier/assets/sources/mikan-2026-12-15-title-abstract.jpg","type":"截图材料 · 稿件标注 2026-12-15；公开地址待核实"},
+        {"title":"本站整理：范围、复杂度与证据边界","url":"https://code92007.github.io/ai-math-frontier/MIKAN_2026-12-16.md","type":"截图收录说明"},
+        {"title":"Duong：Size-Sensitive Padded Decompositions for Faster Deterministic Negative-Weight Shortest Paths","url":"https://arxiv.org/abs/2609.05590","type":"对比基线 · 非 Mikan 全文"}
+      ]
+    },
+    {
+      "id": "math-2026-openai-abc-conjecture",
+      "domain": "math",
+      "date": "2026-12-13",
+      "title": "OpenAI 发布 abc 猜想证明，经典版与显式界通过独立 Lean 检查",
+      "status": "formalized",
+      "evidenceLevel": "verified",
+      "actor": "OpenAI",
+      "model": "OpenAI 未具名内部模型",
+      "summary": "第 383 族。对互素正整数 a+b=c，手稿给出每个 ε>0 对应的显式常数 Kε，使 c≤Kε·rad(abc)^(1+ε)。rad(abc) 是互异素因子之积。Lean 范围还列出数体上的推广及有理 ε 时最优常数的计算。",
+      "impact": "MIT 的 Andrew Sutherland 报告 ClassicalABC、EffectiveABC、SharpHigherABC 三组通过所列检查。四项和式的例外集在两个 Comparator 检查遇到辅助证明项不一致，其余所列检查通过。这里的证据等级对应所列 Lean 检查，手稿的同行评议仍待跟进。OpenAI 手稿记载 Alpöge 团队较早公布的命题，并明确未主张优先权。",
+      "before": "经典 abc 猜想与显式常数问题",
+      "after": "公开手稿与 Lean / 经典及有效 abc 独立机检",
+      "featured": true,
+      "sources": [
+        {"title":"The abc conjecture","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026/paper.pdf","type":"OpenAI 原始手稿 · 12 月 12 日公开"},
+        {"title":"OpenAI 第 383 族 Lean 范围说明","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md","type":"作者形式化说明"},
+        {"title":"MIT：经典、有效和高阶 abc 的复跑","url":"https://math.mit.edu/~drew/abc/","type":"Andrew Sutherland 独立机检记录"}
+      ]
+    },
+    {
+      "id": "math-2026-openai-effective-vojta-bombieri-lang",
+      "domain": "math",
+      "date": "2026-12-13",
+      "title": "OpenAI 发布有效截断 Vojta 不等式及强 Bombieri–Lang 应用",
+      "status": "formalized",
+      "evidenceLevel": "reported",
+      "actor": "OpenAI",
+      "model": "OpenAI 未具名内部模型",
+      "summary": "第 383 族。手稿针对数体上光滑、恰当、带正规交叉边界的簇，给出有界次数点的截断高度不等式，并列出特征零有限生成域上强 Bombieri–Lang 的有限性应用。公开材料描述如何计算例外闭集与加性常数。",
+      "impact": "MIT 报告三个 Vojta 命题组均在 lake comparator 遇到辅助类型类证明项不一致，其他所列检查通过。有限性陈述未给出只由亏格与数体决定的曲线点数上界。",
+      "before": "截断高度的不等式及其有效性问题",
+      "after": "公开证明与 Lean / 外部检查有未通过项",
+      "featured": false,
+      "sources": [
+        {"title":"Vojta’s conjecture and strong Bombieri–Lang","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf","type":"OpenAI 原始手稿 · 12 月 12 日公开"},
+        {"title":"OpenAI 第 383 族 Lean 范围说明","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md","type":"作者形式化说明"},
+        {"title":"MIT：Vojta 复跑及 Comparator 差异","url":"https://math.mit.edu/~drew/vojta/","type":"Andrew Sutherland 独立机检记录"}
+      ]
+    },
+    {
+      "id": "math-2026-openai-effective-zilber-pink",
+      "domain": "math",
+      "date": "2026-12-13",
+      "title": "OpenAI 发布混合 Shimura 簇的有效 Zilber–Pink 手稿",
+      "status": "formalized",
+      "evidenceLevel": "reported",
+      "actor": "OpenAI",
+      "model": "OpenAI 未具名内部模型",
+      "summary": "第 383 族。固定射影嵌入后，手稿给出所有最优子簇总次数的可计算上界。对带有在代数数域上定义的射影嵌入的连通典范模型，手稿给出枚举最优子簇、亏量（defect）与特殊闭包的算法。",
+      "impact": "Sutherland 报告构建与若干比较通过，lake comparator 在辅助证明项遇到不匹配，部分导出检查和整闭包重放未完成。结论的适用对象为混合 Shimura 簇。",
+      "before": "混合 Shimura 簇中异常交会的有效控制",
+      "after": "可计算上界与枚举的手稿和 Lean / 外部检查部分完成",
+      "featured": false,
+      "sources": [
+        {"title":"Effective Zilber–Pink for mixed Shimura varieties","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf","type":"OpenAI 原始手稿 · 12 月 12 日公开"},
+        {"title":"OpenAI 第 383 族 Lean 范围说明","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md","type":"作者形式化说明"},
+        {"title":"MIT：有效 Zilber–Pink 的部分复跑","url":"https://math.mit.edu/~drew/zilber-pink/","type":"Andrew Sutherland 独立机检记录"}
+      ]
+    },
+    {
+      "id": "math-2026-alpoge-abc-vojta-announcement",
+      "domain": "math",
+      "date": "2026-12-08",
+      "title": "Alpöge 公告 Claude 辅助的 abc、Vojta 等结果，目前仅公开命题",
+      "status": "review",
+      "evidenceLevel": "reported",
+      "actor": "Levent Alpöge / 暂未具名的合作者",
+      "model": "Claude（具体版本未披露）",
+      "summary": "Alpöge 公告与合作者大量使用 Claude 获得数体上的统一 abc、有效 Roth、有效 Mordell、Vojta、有效 Zilber–Pink 等结果。作者网站目前提供 statements_only.tar.gz；本站读取到 41 个 Lean 文件、7,424 行，每个最终命题均以 sorry 代替证明。",
+      "impact": "北京时间 12 月 8 日（12 月 7 日 23:21 UTC）的公告早于 OpenAI 在北京时间 12 月 13 日的公开批次。本站此前核对的 41 个命题占位仍是此路线的证据。MIT 的 abc 复跑针对 OpenAI 另发的手稿与 Lean 解答。OpenAI 在 abc 手稿中明确未主张优先权。",
+      "before": "abc 与一系列有效丢番图问题的公开证明缺口",
+      "after": "作者公告 + 41 个命题文件 / 证明待公开",
+      "featured": true,
+      "sources": [
+        {"title":"Alpöge 原始公告：结果清单与 Claude 分工","url":"https://x.com/__alpoge__/status/2130080183470411888","type":"作者公告 · 北京时间 2026-12-08"},
+        {"title":"作者公开包：statements_only.tar.gz","url":"https://alpo.ge/statements_only.tar.gz","type":"本站读取：41 文件、41 个 sorry，非完整证明"},
+        {"title":"OpenAI 后续发布与对 Alpöge 公告的引用","url":"https://github.com/openai/math/blob/main/history.md#december-12-2026","type":"另一份公开手稿及 Lean"}
+      ]
+    },
+    {
+      "id": "cp-2026-qoj-list",
+      "domain": "cp",
+      "date": "2026-09-12",
+      "title": "QOJ 建立“被 LLM 超越的题目”公开清单",
+      "status": "community",
+      "evidenceLevel": "community",
+      "actor": "QOJ / Qingyu / 竞赛社区",
+      "model": "主要为 GPT-6 Pro",
+      "summary": "QOJ 汇总 37 道模型找到显著快于命题人标准解的题目，覆盖 ICPC、IOI、NOI、CCPC、Open Cup 与 Universal Cup；部分条目还指出原题解错误。",
+      "impact": "衡量标准从“模型能否 AC”升级为“模型能否提出比出题人更好的算法”，社区开始建设持续更新的公开证据库。",
+      "before": "单次比赛得分",
+      "after": "37 项复杂度改进",
+      "featured": true,
+      "sources": [
+        {"title":"GPT 話你知：Tasks surpassed by LLMs","url":"https://qoj.ac/blog/qingyu/blog/4412","type":"社区清单"},
+        {"title":"用户提供的知乎参考长文","url":"https://zhuanlan.zhihu.com/p/2084065887942976363","type":"社区观察"}
+      ]
+    }
+  ],
   23: [
     {
       "id": "math-2026-alpoge-abc-vojta-announcement",
