@@ -14,8 +14,249 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 26;
+const SEED_VERSION = 27;
 const SEED_EVENTS = [
+{
+  "id": "biology-2026-claude-conjectures",
+  "domain": "biology",
+  "date": "2026-12-17",
+  "title": "Claude Conjectures 发布数百项生物候选，并报告四项初步实验",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Anthropic 分子生物学团队",
+  "model": "Claude 研究模型与代理团队（未逐项披露版本）",
+  "summary": "团队从公开基因组与蛋白数据中筛选数百项候选，发布可追溯证据的开放目录。官方同时报告四项初步实验支持，涉及 RNA 引导 DNA 切割酶 FRIDGE、细菌酶功能、珊瑚核酸酶和动物蛋白自剪接。",
+  "impact": "目录多数条目尚未经实验确认；遗传密码、脑部新基因等候选不能直接当作发现。四项初步结果仅支持各自所测现象，尚不意味着临床用途。本站读取官方说明；所链 bioRxiv 全文未成功取得，未复做实验。",
+  "before": "从公开序列提出可检验线索",
+  "after": "开放候选目录 / 四项所报初步实验",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Claude Conjectures：候选性质、搜索方法与实验范围",
+      "url": "https://www.anthropic.com/conjectures",
+      "type": "官方发布 · 2026-12-17"
+    },
+    {
+      "title": "开放候选目录",
+      "url": "https://conjectures.claude.com/",
+      "type": "逐项证据与后续研究方向"
+    },
+    {
+      "title": "官方所链生物预印本",
+      "url": "https://www.biorxiv.org/content/10.64898/2026.12.17.774882v1",
+      "type": "本次未成功取得全文"
+    }
+  ]
+},
+{
+  "id": "math-2026-brocard-ramanujan-lean",
+  "domain": "math",
+  "date": "2026-12-16",
+  "title": "Brocard–Ramanujan 问题公开 Lean 证明，并获第三方源码重建",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Florent Tariolle；Erdős Problem a Day 复核团队",
+  "model": "OpenAI GPT-6.3 Astra 代理（复核页披露）",
+  "summary": "公开证明将 n!+1=m² 的自然数解分类为 n=4、5、7。借用 OpenAI 库中的六次循环谱高度不等式，把范围压至 n<10⁶，再由 Lean 内核检查有限模证书。第三方报告源码重建及与 Formal Conjectures 命题比对通过。",
+  "impact": "复核团队还独立计算了有限证书；从空环境重放使用同一 Lean 内核，不能称为异构内核复核。上游高度不等式尚无所知的人类审稿。日期取 12 月 16 日 arXiv 首投；作者仓库记录 15 日已有完整证明。本站未重跑。",
+  "before": "阶乘加一何时为平方的长期开放问题",
+  "after": "{4,5,7} 分类 / 第三方重建与证书检查",
+  "featured": true,
+  "sources": [
+    {
+      "title": "A Lean Proof of the Brocard-Ramanujan Conjecture",
+      "url": "https://arxiv.org/abs/2612.26449",
+      "type": "作者首投 · 2026-12-16"
+    },
+    {
+      "title": "证明、依赖与复跑说明",
+      "url": "https://github.com/Tariolle/brocard-ramanujan",
+      "type": "作者源码及核验范围"
+    },
+    {
+      "title": "第三方 AI 辅助重建和命题比对",
+      "url": "https://erdosproblemaday.com/day/398-brocard-factorial-plus-one-square-lean-rebuilt",
+      "type": "2026-12-17 · 复核者报告"
+    }
+  ]
+},
+{
+  "id": "math-2026-aftd-open-formal-research",
+  "domain": "math",
+  "date": "2026-12-16",
+  "title": "AFTD 公布持续研究的 Lean 资料库与开放问题报告",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Xinrun Wang / Chang Yang / Shiji Xing / Runsheng Yu / Bo Li",
+  "model": "Codex / Claude Code；12 月 12 日起 Codex 长任务使用 GPT-6.3 Astra",
+  "summary": "作者报告 10 月 4 日至 12 月 15 日接受 10,754 项新陈述的 Lean 定理，并公布证明、来源和依赖。报告列出 Shukla 超立方体 Vietoris–Rips 复形塌缩猜想、split system 二次界等应用。",
+  "impact": "定理数含辅助引理，不等于解决同样多的开放问题。作者对五项重点结果报告干净重建与命题人工对照，领域专家盲审尚未进行；Shukla 条目按论文覆盖所有 n>r≥1。长任务比较同时更换判据、目标要求和模型，不能单独归因为 Lean 反馈。本站未重建。",
+  "before": "长期代理研究的进度与正确性主要靠自评",
+  "after": "Lean 约束的持续研究 / 公开来源和失败记录",
+  "featured": true,
+  "sources": [
+    {
+      "title": "AFTD 初步报告与提交日期",
+      "url": "https://arxiv.org/abs/2612.25922",
+      "type": "作者首投 · 2026-12-16"
+    },
+    {
+      "title": "重点结果、审计与限制：§7.4、§8",
+      "url": "https://arxiv.org/html/2612.25922v1",
+      "type": "作者完整报告"
+    },
+    {
+      "title": "公开 Lean 库和来源记录",
+      "url": "https://github.com/rainwangphy/aftd-platform",
+      "type": "源码 · 本站未重建"
+    }
+  ]
+},
+{
+  "id": "math-2026-rocq4all-checker",
+  "domain": "math",
+  "date": "2026-12-16",
+  "title": "Rocq4All 发布跨 Lean／Rocq 检查器，报告大型库重放",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Nicolas Tabareau 协调的 Rocq4All / MetaRocq 团队",
+  "model": "Rocq 开发、导出 OCaml 的证明检查器",
+  "summary": "团队公开共同类型论、检查器及相对规格的正确性证明，并报告 Mathlib、CSLib 和 GRH 工程导出的检查。12 月 17 日 fast 运行使用默认 Lean 结构递归 guard；直接提取的 safe 版已完成 CSLib，Mathlib 与 GRH 的 safe 测试仍在进行。",
+  "impact": "可靠性使用当前假设的单射性，完备性与终止另用正规化假设。fast 版额外缓存等优化的正确性尚在证明，不能把 fast 成绩等同于完整认证 safe 程序；Rocq 自检还使用 unsafe guard。本站依据项目记录，未运行检查器。",
+  "before": "由不同实现复核大型形式化证明的可信基础",
+  "after": "跨系统规格与检查实现 / 分配置公开核验",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Rocq Prover 首次发布公告",
+      "url": "https://discourse.rocq-prover.org/t/rocq4all-a-verified-type-checker-for-the-type-theories-of-lean-and-rocq/3315",
+      "type": "作者公告 · 2026-12-16"
+    },
+    {
+      "title": "源码、safe / fast 区别、假设与基准表",
+      "url": "https://github.com/MetaRocq/Rocq4All",
+      "type": "项目状态 · 核对至 2026-12-19"
+    }
+  ]
+},
+{
+  "id": "algorithms-2026-ecdlp-lhalf-claims",
+  "domain": "algorithms",
+  "date": "2026-12-16",
+  "title": "椭圆曲线离散对数出现 L[1/2] 新界声明，需区分纸面常数与 Lean",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Kaiyi Zhang；Eike Kiltz（两篇独立预印本）",
+  "model": "OpenAI Codex / GPT-6.3 Astra",
+  "summary": "Zhang 声称任意有限域椭圆曲线的确定性单带算法达到 L_q[1/2,√12]。Kiltz 另声称 L_q[1/2,2] 位时间：给定基点阶，或群阶的素因子分解时为确定性最坏界；无阶信息时为 Las Vegas 期望界。",
+  "impact": "Zhang 的完整 Lean 声明覆盖另一算法的某个未指定常数 c，√12 的端到端界未形式化。Kiltz 稿未提供同等完整机检。作者披露主要由 AI 生成、缺少完整人类理解；未取得独立确认。渐近改进未给出现有密码参数上的实用破解。日期采用 Zhang 发布北京时间 16 日，Kiltz 存档标 16 日。",
+  "before": "此前一般椭圆曲线离散对数的次指数路线",
+  "after": "L[1/2] 新常数主张 / 理论与形式化分别记录",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Zhang：摘要、AI 归属与证明范围",
+      "url": "https://hexagonmath.org/2612.02490v1",
+      "type": "稿面 12-16 / 存档标 12-15"
+    },
+    {
+      "title": "Zhang 发布包及完整与补充 Lean 的区别",
+      "url": "https://github.com/kzoacn/math/releases/tag/ec-dlog-sqrt12-v1",
+      "type": "2026-12-15 20:18 UTC 发布"
+    },
+    {
+      "title": "Kiltz：阶信息条件与实用限制",
+      "url": "https://hexagonmath.org/2612.03048v1",
+      "type": "独立预印本 · 存档标 2026-12-16"
+    }
+  ]
+},
+{
+  "id": "algorithms-2026-binary-field-dlog-polynomial",
+  "domain": "algorithms",
+  "date": "2026-12-14",
+  "title": "Zhang 发布二元域离散对数多项式时间声明及 Lean 材料",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Kaiyi Zhang（清华大学）",
+  "model": "OpenAI Codex（作者披露主要贡献研究与写作）",
+  "summary": "作者声称在 F_(2^n) 乘法群中，输入幂基表示及非零 g、h，可确定性求出 g 的精确阶，并返回最小离散对数或非成员证据。发布包报告完整多项式时间 Lean 结果；另分析 Õ(n¹⁴) 位操作和 Õ(n⁹) 工作位。",
+  "impact": "数值时间与空间指数另作分析，不能全部归给同一 Lean 定理。二元有限域乘法群与椭圆曲线群不同；该结果不自动给出任意素域或所有密码系统的多项式算法。作者称尚无部分同时被人类核对并理解，等待外部审阅。作为 14 日漏项补入，本站未独立编译。",
+  "before": "二元有限域离散对数的次指数算法",
+  "after": "多项式界公开声明 / 作者 Lean 与数值分析分列",
+  "featured": true,
+  "sources": [
+    {
+      "title": "v1.1 发布、复杂度与验证范围",
+      "url": "https://github.com/kzoacn/math/releases/tag/binary-dlog-v1.1",
+      "type": "2026-12-14 · 作者材料"
+    },
+    {
+      "title": "作者证明导读",
+      "url": "https://github.com/kzoacn/math/blob/binary-dlog-v1.1/preprints/A-deterministic-polynomial-time-algorithm-for-discrete-logarithms-in-binary-fields-December-14-2026/short-proof.md",
+      "type": "证明结构 · 本站未复跑"
+    }
+  ]
+},
+{
+  "id": "math-2026-granville-carmichael-prose",
+  "domain": "math",
+  "date": "2026-12-15",
+  "title": "Granville 与 Claude 将 Carmichael 计数的 Lean 路线转为纸面证明",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Andrew Granville；此前 Kohlmeyer / Kruer / Howe / Huffman",
+  "model": "Claude（具体型号未披露）",
+  "summary": "新稿重组此前 Lean 路线，给出 Carmichael 数计数 C(x)=x^(1−o(1)) 的纸面证明，并将 Pomerance 更精细渐近式归结为更强的光滑素数分布下界。作者称多数新想法由自己提出，Claude 协助改写与补全细节。",
+  "impact": "这是一项既有形式结果的人类理解与再证明进展。更精细的 Pomerance 渐近式仍依赖文中额外假设，不能标为无条件解决。日期保留 arXiv 15 日 UTC 首投，稿面为 11 日、列表于 17 日出现。本站未独立审稿或编译此第二证明。",
+  "before": "Carmichael 数近线性计数的形式化证明路线",
+  "after": "更可读的第二证明 / 更精细渐近式的条件归约",
+  "featured": false,
+  "sources": [
+    {
+      "title": "The number of Carmichael numbers up to x：首投历史",
+      "url": "https://arxiv.org/abs/2612.25606",
+      "type": "2026-12-15 UTC 首投"
+    },
+    {
+      "title": "主定理、条件性结果与 Claude 分工",
+      "url": "https://arxiv.org/html/2612.25606v1",
+      "type": "作者正文与致谢"
+    }
+  ]
+},
+{
+  "id": "physics-2026-discoverphysics-worlds",
+  "domain": "physics",
+  "date": "2026-12-10",
+  "title": "DiscoverPhysics 用 22 个模拟世界检验 AI 设计实验与修正物理假设",
+  "status": "benchmark",
+  "evidenceLevel": "reported",
+  "actor": "Wiemann / Smith / Melchior / Mishra-Sharma / Wilson / Izmailov / Cuesta-Lázaro",
+  "model": "Claude Fable 5、Opus 5.5 等；各版本榜单分开比较",
+  "summary": "12 月 10 日 v3 报告让代理在 22 个非标准物理世界中主动安排实验，再提交运动定律与代码，最强代理通过约 73% 世界。预测按留出轨迹误差评价，解释另由模型按专家量表评分；潜在粒子及隐藏维度仍困难。",
+  "impact": "本条为历史补录：首稿 5 月 25 日，当前结果来自 12 月 10 日修订，机构报道在 15 日。通过比例属于模拟任务，不能当成发现真实暗物质或新物理定律；较准预测也未必给出正确解释。榜单后续模型与初稿样本数不混用，本站未重跑。",
+  "before": "固定数据上的物理问答和公式拟合",
+  "after": "主动实验的模拟评测 / 发现隐藏结构仍有限",
+  "featured": false,
+  "sources": [
+    {
+      "title": "论文版本历史",
+      "url": "https://arxiv.org/abs/2605.26087",
+      "type": "v1 2026-05-25 / v3 2026-12-10"
+    },
+    {
+      "title": "v3 实验方法与局限",
+      "url": "https://arxiv.org/html/2605.26087v3",
+      "type": "作者基准报告"
+    },
+    {
+      "title": "Simons Foundation 研究组介绍",
+      "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
+      "type": "2026-12-15 · 新旧模型结果分开"
+    }
+  ]
+},
 {
   "id": "algorithms-2026-mikan-negative-weight-shortest-paths",
   "domain": "algorithms",
@@ -507,20 +748,32 @@ const SEED_EVENTS = [
   "id": "math-2026-openai-effective-zilber-pink",
   "domain": "math",
   "date": "2026-12-13",
-  "title": "OpenAI 发布混合 Shimura 簇的有效 Zilber–Pink 手稿",
+  "title": "OpenAI 有效 Zilber–Pink 的独立检查完成，完整闭包经 lean4lean 重放",
   "status": "formalized",
   "evidenceLevel": "reported",
   "actor": "OpenAI",
   "model": "OpenAI 未具名内部模型",
   "summary": "第 383 族。固定射影嵌入后，手稿给出所有最优子簇总次数的可计算上界。对带有在代数数域上定义的射影嵌入的连通典范模型，手稿给出枚举最优子簇、亏量（defect）与特殊闭包的算法。",
-  "impact": "截至 12 月 15 日 19:56 UTC，MIT 报告 EffectiveZilberPink 命题的各项检查通过，此前的 Comparator 差异已消除。另有一次从头重放完整依赖闭包的检查仍在运行。",
+  "impact": "MIT 12 月 16 日 02:15 UTC 更新：所列命题比对、导出多内核检查及 lean4lean 完整闭包重放通过，仅三项标准公理。此前运行中的 Lean 自身内核完整闭包重放因机器中断而结束，未报告完成；不能把它写成也已通过。挑战文件及三项证明模块有小改动。机检确认所给 Lean 陈述，不自动确认与论文全部定义一致；本站未复跑。",
   "before": "混合 Shimura 簇中异常交会的有效控制",
-  "after": "命题检查通过，另有一次完整重放进行中",
+  "after": "所列检查通过 / lean4lean 完整闭包重放完成",
   "featured": false,
   "sources": [
-    {"title":"Effective Zilber–Pink for mixed Shimura varieties","url":"https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf","type":"OpenAI 原始手稿 · 12 月 12 日公开"},
-    {"title":"OpenAI 第 383 族 Lean 范围说明","url":"https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md","type":"作者形式化说明"},
-    {"title":"MIT 独立检查与 12 月 15 日更新日志","url":"https://math.mit.edu/~drew/zilber-pink/","type":"Andrew Sutherland 独立机检记录"}
+    {
+      "title": "Effective Zilber–Pink for mixed Shimura varieties",
+      "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+      "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+    },
+    {
+      "title": "OpenAI 第 383 族 Lean 范围说明",
+      "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md",
+      "type": "作者形式化说明"
+    },
+    {
+      "title": "MIT 独立检查完成报告 · 12 月 16 日更新",
+      "url": "https://math.mit.edu/~drew/zilber-pink/",
+      "type": "Andrew Sutherland 独立机检记录"
+    }
   ]
 },
 {
@@ -871,21 +1124,37 @@ const SEED_EVENTS = [
   "id": "math-2026-alpoge-abc-vojta-announcement",
   "domain": "math",
   "date": "2026-12-08",
-  "title": "Alpöge 与合作者借助 Claude 公布 abc、Vojta 等成果，41 项命题均获 Lean 内核确认",
+  "title": "Alpöge／合作者／Claude 的 41 项命题完成全部所列独立机检",
   "status": "formalized",
   "evidenceLevel": "verified",
   "actor": "Levent Alpöge / 暂未具名的合作者",
   "model": "Claude（具体版本未披露）",
   "summary": "北京时间 12 月 8 日公告的首批材料只列出 41 个命题。MIT 的 Andrew Sutherland 于 12 月 12 日收到 15 个 Lean 工程，14 日报告全部 41 项都有对应证明，均通过命题比对与 Lean 内核检查，其中 15 项按具名子命题核对。",
-  "impact": "部分附加检查器在个别命题上达到资源上限。检查确认形式命题与证明的对应关系，数学表述是否充分反映原问题仍须审阅。这组证明与 OpenAI 另行公开的手稿和 Lean 工程独立记录。",
+  "impact": "MIT 12 月 16 日 16:08 UTC 完成报告：41 项原始命题对应的 448 项检查与 50 次完整闭包重放均通过，没有检查器停机或超限，目标只依赖三项标准公理。另有 60 项附加定理的 480 项检查通过，须与原始 41 项分开计数。可读版有 12 处编辑以便各检查器完成。形式陈述是否充分对应原数学问题仍须审阅，本站未复跑。",
   "before": "12 月 8 日公告及命题包",
-  "after": "15 个工程覆盖 41 项原始命题",
+  "after": "原 41 项：448 项检查及 50 次完整重放通过",
   "featured": true,
   "sources": [
-    {"title":"41 项命题的检查、源码与日志","url":"https://math.mit.edu/~drew/alpoge-anon-claude/","type":"MIT 独立机检 · 12 月 14 日"},
-    {"title":"Alpöge 原始公告：结果清单与 Claude 分工","url":"https://x.com/__alpoge__/status/2130080183470411888","type":"作者公告 · 北京时间 2026-12-08"},
-    {"title":"作者公开包：statements_only.tar.gz","url":"https://alpo.ge/statements_only.tar.gz","type":"原始命题包 · 仅含占位证明"},
-    {"title":"OpenAI 后续发布与对 Alpöge 公告的引用","url":"https://github.com/openai/math/blob/main/history.md#december-12-2026","type":"另一份公开手稿及 Lean"}
+    {
+      "title": "MIT 全部检查完成、可读源码与日志",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/",
+      "type": "Andrew Sutherland · 2026-12-16 16:08 UTC 更新"
+    },
+    {
+      "title": "Alpöge 原始公告：结果清单与 Claude 分工",
+      "url": "https://x.com/__alpoge__/status/2130080183470411888",
+      "type": "作者公告 · 北京时间 2026-12-08"
+    },
+    {
+      "title": "作者公开包：statements_only.tar.gz",
+      "url": "https://alpo.ge/statements_only.tar.gz",
+      "type": "原始命题包 · 仅含占位证明"
+    },
+    {
+      "title": "OpenAI 后续发布与对 Alpöge 公告的引用",
+      "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+      "type": "另一份公开手稿及 Lean"
+    }
   ]
 },
 {
@@ -5763,6 +6032,7 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  27: ["biology-2026-claude-conjectures", "math-2026-brocard-ramanujan-lean", "math-2026-aftd-open-formal-research", "math-2026-rocq4all-checker", "algorithms-2026-ecdlp-lhalf-claims", "algorithms-2026-binary-field-dlog-polynomial", "math-2026-granville-carmichael-prose", "physics-2026-discoverphysics-worlds"],
   26: [
     "math-2026-openai-beal",
     "math-2026-openai-powerful-progressions",
@@ -5826,6 +6096,77 @@ function migrateAlgorithmDomain(event) {
 
 // Apply factual corrections only to untouched seeds; preserve edits and deletions.
 const SEED_REVISIONS = {
+  27: [
+  {
+    "id": "math-2026-openai-effective-zilber-pink",
+    "domain": "math",
+    "date": "2026-12-13",
+    "title": "OpenAI 发布混合 Shimura 簇的有效 Zilber–Pink 手稿",
+    "status": "formalized",
+    "evidenceLevel": "reported",
+    "actor": "OpenAI",
+    "model": "OpenAI 未具名内部模型",
+    "summary": "第 383 族。固定射影嵌入后，手稿给出所有最优子簇总次数的可计算上界。对带有在代数数域上定义的射影嵌入的连通典范模型，手稿给出枚举最优子簇、亏量（defect）与特殊闭包的算法。",
+    "impact": "截至 12 月 15 日 19:56 UTC，MIT 报告 EffectiveZilberPink 命题的各项检查通过，此前的 Comparator 差异已消除。另有一次从头重放完整依赖闭包的检查仍在运行。",
+    "before": "混合 Shimura 簇中异常交会的有效控制",
+    "after": "命题检查通过，另有一次完整重放进行中",
+    "featured": false,
+    "sources": [
+      {
+        "title": "Effective Zilber–Pink for mixed Shimura varieties",
+        "url": "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/paper.pdf",
+        "type": "OpenAI 原始手稿 · 12 月 12 日公开"
+      },
+      {
+        "title": "OpenAI 第 383 族 Lean 范围说明",
+        "url": "https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/383.md",
+        "type": "作者形式化说明"
+      },
+      {
+        "title": "MIT 独立检查与 12 月 15 日更新日志",
+        "url": "https://math.mit.edu/~drew/zilber-pink/",
+        "type": "Andrew Sutherland 独立机检记录"
+      }
+    ]
+  },
+  {
+    "id": "math-2026-alpoge-abc-vojta-announcement",
+    "domain": "math",
+    "date": "2026-12-08",
+    "title": "Alpöge 与合作者借助 Claude 公布 abc、Vojta 等成果，41 项命题均获 Lean 内核确认",
+    "status": "formalized",
+    "evidenceLevel": "verified",
+    "actor": "Levent Alpöge / 暂未具名的合作者",
+    "model": "Claude（具体版本未披露）",
+    "summary": "北京时间 12 月 8 日公告的首批材料只列出 41 个命题。MIT 的 Andrew Sutherland 于 12 月 12 日收到 15 个 Lean 工程，14 日报告全部 41 项都有对应证明，均通过命题比对与 Lean 内核检查，其中 15 项按具名子命题核对。",
+    "impact": "部分附加检查器在个别命题上达到资源上限。检查确认形式命题与证明的对应关系，数学表述是否充分反映原问题仍须审阅。这组证明与 OpenAI 另行公开的手稿和 Lean 工程独立记录。",
+    "before": "12 月 8 日公告及命题包",
+    "after": "15 个工程覆盖 41 项原始命题",
+    "featured": true,
+    "sources": [
+      {
+        "title": "41 项命题的检查、源码与日志",
+        "url": "https://math.mit.edu/~drew/alpoge-anon-claude/",
+        "type": "MIT 独立机检 · 12 月 14 日"
+      },
+      {
+        "title": "Alpöge 原始公告：结果清单与 Claude 分工",
+        "url": "https://x.com/__alpoge__/status/2130080183470411888",
+        "type": "作者公告 · 北京时间 2026-12-08"
+      },
+      {
+        "title": "作者公开包：statements_only.tar.gz",
+        "url": "https://alpo.ge/statements_only.tar.gz",
+        "type": "原始命题包 · 仅含占位证明"
+      },
+      {
+        "title": "OpenAI 后续发布与对 Alpöge 公告的引用",
+        "url": "https://github.com/openai/math/blob/main/history.md#december-12-2026",
+        "type": "另一份公开手稿及 Lean"
+      }
+    ]
+  }
+],
   26: [
     {
       "id": "algorithms-2026-mikan-negative-weight-shortest-paths",
