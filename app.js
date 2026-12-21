@@ -14,8 +14,84 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 27;
+const SEED_VERSION = 28;
 const SEED_EVENTS = [
+{
+  "id": "math-2026-openai-weak-bsd",
+  "domain": "math",
+  "date": "2026-12-19",
+  "title": "弱 BSD 猜想覆盖所有有理数域椭圆曲线，Lean 证明通过独立检查",
+  "status": "formalized",
+  "evidenceLevel": "verified",
+  "actor": "OpenAI · Andrew Sutherland（MIT）独立检查",
+  "model": "OpenAI 研究模型 · Claude Code 辅助复核",
+  "summary": "OpenAI 第 386 族给出 Birch–Swinnerton-Dyer 秩猜想的形式化证明。对每条 E/ℚ，L(E,s) 在 s=1 的零点阶数等于有理点群 E(ℚ) 的秩，涵盖任意高秩。Sutherland 报告该命题与 Formal Conjectures 的 weakBSD 陈述一致，8 项检查全部通过。",
+  "impact": "同批检查还包括数域上阿贝尔簇的 Tate–Shafarevich 群有限性和全局函数域上的完整 BSD。对 ℚ 上的一般椭圆曲线，首个非零项的系数仍待确定。Clay 页面仍列为未解决。",
+  "before": "10 月结果要求低 Selmer 余秩",
+  "after": "任意秩的秩等式 · 一般首项公式仍开放",
+  "featured": true,
+  "sources": [
+    {
+      "title": "OpenAI 第 386 族及四篇论文",
+      "url": "https://github.com/openai/math/blob/main/history.md#december-19-2026",
+      "type": "作者发布 · 12 月 19 日"
+    },
+    {
+      "title": "Sutherland 的六组检查与命题对照",
+      "url": "https://math.mit.edu/~drew/openai-bsd/",
+      "type": "独立机检 · 12 月 20 日 UTC"
+    },
+    {
+      "title": "Clay 千禧年问题与官方说明",
+      "url": "https://www.claymath.org/millennium/birch-and-swinnerton-dyer-conjecture/",
+      "type": "状态核对 · 12 月 21 日"
+    }
+  ]
+},
+{
+  "id": "algorithms-2026-refit-mapf",
+  "domain": "algorithms",
+  "date": "2026-12-16",
+  "title": "Refit 用大模型为不同形状的仓储机器人调整路径规划算法",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Eyal Weiss 等",
+  "model": "大语言模型与进化搜索",
+  "summary": "研究者固定多智能体路径规划算法的主体，留出一个决策函数让模型反复改写。函数可以利用机器人尺寸、占用格子和转弯扫过的区域，测试包含开发时未见的一种机器人模型。",
+  "impact": "作者报告，按成功率挑出的最佳方案通常追平或超过已有方案。小规模车队中，作者手调的 MAPF-LNS2 仍占优。实验没有给出一般最优性保证。",
+  "before": "逐种机器人手工改写算法",
+  "after": "在固定框架内搜索决策函数",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Refit 的测试设置与例外",
+      "url": "https://arxiv.org/abs/2612.27557",
+      "type": "作者预印本"
+    }
+  ]
+},
+{
+  "id": "physics-2026-cosmological-wavefunction",
+  "domain": "physics",
+  "date": "2026-12-16",
+  "title": "AI 团队参与推导 Born–Infeld 电动力学的宇宙学波函数",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Jiajie Mei",
+  "model": "多智能体研究系统",
+  "summary": "作者报告得到适用于任意外腿数、恰有两个负螺旋度的 Born–Infeld 波函数，并在后续宇宙学 BCFW 递推研究中记录主代理如何结合与研究者的讨论修正失败路线。",
+  "impact": "任意外腿数限于指定螺旋度构型。论文记录了人机协作过程，本站未独立复算推导。",
+  "before": "特定螺旋度下寻找通式",
+  "after": "两个负螺旋度、任意外腿数",
+  "featured": false,
+  "sources": [
+    {
+      "title": "宇宙学波函数与研究过程",
+      "url": "https://arxiv.org/abs/2612.27063",
+      "type": "作者预印本"
+    }
+  ]
+},
 {
   "id": "biology-2026-claude-conjectures",
   "domain": "biology",
@@ -6032,6 +6108,7 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  28: ["math-2026-openai-weak-bsd", "algorithms-2026-refit-mapf", "physics-2026-cosmological-wavefunction"],
   27: ["biology-2026-claude-conjectures", "math-2026-brocard-ramanujan-lean", "math-2026-aftd-open-formal-research", "math-2026-rocq4all-checker", "algorithms-2026-ecdlp-lhalf-claims", "algorithms-2026-binary-field-dlog-polynomial", "math-2026-granville-carmichael-prose", "physics-2026-discoverphysics-worlds"],
   26: [
     "math-2026-openai-beal",

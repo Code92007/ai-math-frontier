@@ -165,3 +165,7 @@ Alpöge 原卡片补上作者公告、OpenAI 后续发布和独立机检的先�
 新增 8 条（数学 4、算法 2、物理 1、生物 1）：Brocard–Ramanujan、AFTD、Rocq4All、Carmichael 数纸面证明、两类离散对数材料、Claude Conjectures 及 DiscoverPhysics。区分作者声明、第三方重建、论文常数与实际形式化、候选目录与初步实验；历史漏项保留原日期。详见[本期来源与核验范围](RECENT_RESEARCH_2026-12-19.md)。
 
 更新有效 Zilber–Pink 和 Alpöge／Claude 41 项命题的 MIT 完成报告，准确记录完整重放通过、中断及各项计数。种子版本 27：209 → 217 条；两个后续按旧快照迁移，保护浏览器本地修改和删除，同步首页与缓存标记。
+
+## 2026-12-21 弱 BSD 专题
+
+[五领域更新与独立检查明细](RECENT_RESEARCH_2026-12-21.md)区分任意秩的弱 BSD、低 Selmer 余秩下的完整公式与全局函数域结果。补录 Refit 和宇宙学波函数研究，复查 QOJ 与 Claude Conjectures。种子版本 28，共 220 条。
