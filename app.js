@@ -15,6 +15,7 @@ const EVIDENCE = {
 };
 
 const SEED_VERSION = 28;
+// Begin bundled data
 const SEED_EVENTS = [
 {
   "id": "math-2026-openai-weak-bsd",
@@ -6158,19 +6159,6 @@ const SEED_MIGRATIONS = {
   4: ["math-2026-frontiermath-erdos", "math-2026-erdos-sos", "math-2026-amp-low-degree", "math-2026-planar-universal-points", "math-2026-erdos-sos-digraphs", "math-2026-liouville-goldbach", "math-2026-poincare-formalization", "math-2026-openai-hundred-problems", "physics-2026-nine-loop-amplitude", "biology-2026-art-enzyme"],
 };
 
-// Stable IDs retain compatibility with existing browser records and backups.
-const LEGACY_ALGORITHM_DOMAINS = new Map(
-  SEED_EVENTS.filter((event) => event.domain === "algorithms")
-    .map((event) => [event.id, event.id.startsWith("cp-") ? "cp" : "math"])
-);
-
-function migrateAlgorithmDomain(event) {
-  const previousDomain = LEGACY_ALGORITHM_DOMAINS.get(event.id);
-  return previousDomain && event.domain === previousDomain
-    ? { ...event, domain: "algorithms" }
-    : event;
-}
-
 // Apply factual corrections only to untouched seeds; preserve edits and deletions.
 const SEED_REVISIONS = {
   27: [
@@ -6816,12 +6804,46 @@ const SEED_REVISIONS = {
   ],
 };
 
-function reviseSeedEvent(event, previous) {
+// Stable IDs retain compatibility with existing browser records and backups.
+const LEGACY_ALGORITHM_DOMAINS = new Map(
+  SEED_EVENTS.filter((event) => event.domain === "algorithms")
+    .map((event) => [event.id, event.id.startsWith("cp-") ? "cp" : "math"])
+);
+
+const SEED_BUNDLE = { events: SEED_EVENTS, migrations: SEED_MIGRATIONS, revisions: SEED_REVISIONS };
+// End bundled data
+
+function migrateAlgorithmDomain(event) {
+  const previousDomain = LEGACY_ALGORITHM_DOMAINS.get(event.id);
+  return previousDomain && event.domain === previousDomain
+    ? { ...event, domain: "algorithms" }
+    : event;
+}
+
+function reviseSeedEvent(event, previous, seeds = SEED_BUNDLE.events) {
   if (!event || event.origin !== "seed" || event.editedAt) return event;
   if (!Object.keys(previous).every((key) =>
     JSON.stringify(event[key]) === JSON.stringify(previous[key]))) return event;
-  const replacement = SEED_EVENTS.find((seed) => seed.id === previous.id);
+  const replacement = seeds.find((seed) => seed.id === previous.id);
   return replacement ? { ...event, ...replacement } : event;
+}
+
+function archiveStats(events) {
+  const counts = Object.fromEntries(Object.keys(DOMAIN).map((domain) => [domain, 0]));
+  const hosts = new Set();
+  for (const event of events) {
+    counts[event.domain]++;
+    for (const source of event.sources || []) {
+      try { hosts.add(new URL(source.url).hostname.replace(/^www\./, "")); } catch { /* Ignore invalid local URLs. */ }
+    }
+  }
+  return { total: events.length, ...counts, sources: hosts.size };
+}
+
+const titleOrder = new Intl.Collator("zh-CN");
+
+function byNewest(a, b) {
+  return b.date.localeCompare(a.date) || titleOrder.compare(a.title, b.title);
 }
 
 const state = {
@@ -6835,6 +6857,7 @@ const state = {
 
 const elements = {
   list: document.querySelector("#timeline-list"),
+  loading: document.querySelector("#archive-loading"),
   empty: document.querySelector("#empty-state"),
   visibleCount: document.querySelector("#visible-count"),
   detailDialog: document.querySelector("#detail-dialog"),
@@ -6862,8 +6885,11 @@ function safeURL(value) {
   }
 }
 
-function formatDate(value, options = { year: "numeric", month: "2-digit", day: "2-digit" }) {
-  return new Intl.DateTimeFormat("zh-CN", options).format(new Date(`${value}T00:00:00`));
+const dateFormat = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "2-digit", day: "2-digit" });
+const monthFormat = new Intl.DateTimeFormat("zh-CN", { year: "numeric", month: "long" });
+
+function formatDate(value) {
+  return dateFormat.format(new Date(`${value}T00:00:00`));
 }
 
 function monthKey(value) {
@@ -6871,7 +6897,7 @@ function monthKey(value) {
 }
 
 function monthLabel(value) {
-  return formatDate(`${value}-01`, { year: "numeric", month: "long" });
+  return monthFormat.format(new Date(`${value}-01T00:00:00`));
 }
 
 function uniqueId() {
@@ -6913,21 +6939,39 @@ function transactionPromise(transaction) {
   });
 }
 
-async function ensureSeedData() {
+async function storedVersion() {
   const readTransaction = database.transaction("meta", "readonly");
   const marker = await requestPromise(readTransaction.objectStore("meta").get("seed-version"));
+  return Number(marker?.value || 0);
+}
+
+async function loadSeeds(currentVersion) {
+  // The local checkout works from file://. Pages only fetches data for new or outdated archives.
+  if (SEED_BUNDLE.events) return SEED_BUNDLE;
+  const name = !currentVersion ? "archive" : currentVersion === SEED_VERSION - 1 ? "update" : "history";
+  const response = await fetch(`${name}.json?v=${SEED_VERSION}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const data = await response.json();
+  if (data.version !== SEED_VERSION || data.from > currentVersion || !Array.isArray(data.events)) {
+    throw new Error("档案版本不匹配");
+  }
+  return data;
+}
+
+async function ensureSeedData({ events, migrations, revisions }) {
+  const transaction = database.transaction(["milestones", "meta"], "readwrite");
+  // Another tab may have finished updating while the download was in progress.
+  const marker = await requestPromise(transaction.objectStore("meta").get("seed-version"));
   const currentVersion = Number(marker?.value || 0);
   if (currentVersion >= SEED_VERSION) return;
-
-  const transaction = database.transaction(["milestones", "meta"], "readwrite");
   const store = transaction.objectStore("milestones");
   if (currentVersion === 0) {
-    SEED_EVENTS.forEach((event) => store.put({ ...event, origin: "seed" }));
+    events.forEach((event) => store.put({ ...event, origin: "seed" }));
   } else {
-    const migrationIds = new Set(Object.entries(SEED_MIGRATIONS)
+    const migrationIds = new Set(Object.entries(migrations)
       .filter(([version]) => Number(version) > currentVersion && Number(version) <= SEED_VERSION)
       .flatMap(([, ids]) => ids));
-    SEED_EVENTS.filter((event) => migrationIds.has(event.id)).forEach((event) => {
+    events.filter((event) => migrationIds.has(event.id)).forEach((event) => {
       const request = store.get(event.id);
       request.onsuccess = () => {
         if (!request.result) store.put({ ...event, origin: "seed" });
@@ -6945,13 +6989,13 @@ async function ensureSeedData() {
     }
   }
   if (currentVersion > 0) {
-    Object.entries(SEED_REVISIONS)
+    Object.entries(revisions)
       .filter(([version]) => Number(version) > currentVersion && Number(version) <= SEED_VERSION)
       .flatMap(([, previousSeeds]) => previousSeeds)
       .forEach((previous) => {
         const request = store.get(previous.id);
         request.onsuccess = () => {
-          const revised = reviseSeedEvent(request.result, previous);
+          const revised = reviseSeedEvent(request.result, previous, events);
           if (revised !== request.result) store.put(revised);
         };
       });
@@ -6986,20 +7030,37 @@ async function replaceEvents(events) {
   await transactionPromise(transaction);
 }
 
-function filteredEvents() {
-  const query = state.search.trim().toLocaleLowerCase("zh-CN");
-  return state.events
-    .filter((event) => state.domain === "all" || event.domain === state.domain)
-    .filter((event) => state.status === "all" || event.status === state.status)
-    .filter((event) => {
-      if (!query) return true;
-      const sourceTitles = (event.sources || []).map((source) => source.title).join(" ");
-      return [event.title, event.summary, event.impact, event.actor, event.model, sourceTitles]
-        .join(" ")
-        .toLocaleLowerCase("zh-CN")
-        .includes(query);
-    })
-    .sort((a, b) => (state.descending ? b.date.localeCompare(a.date) : a.date.localeCompare(b.date)) || a.title.localeCompare(b.title, "zh-CN"));
+// Keep the cards mounted while typing. A new record object invalidates its search text.
+const searchIndex = new WeakMap();
+let timelineGroups = [];
+
+function searchText(event) {
+  if (!searchIndex.has(event)) {
+    const titles = (event.sources || []).map((source) => source.title);
+    searchIndex.set(event, [event.title, event.summary, event.impact, event.actor, event.model, ...titles]
+      .join(" ").toLowerCase());
+  }
+  return searchIndex.get(event);
+}
+
+function filterTimeline() {
+  const query = state.search.trim().toLowerCase();
+  let count = 0;
+  for (const { section, cards } of timelineGroups) {
+    let shown = 0;
+    for (const { event, card } of cards) {
+      const match = (state.domain === "all" || event.domain === state.domain)
+        && (state.status === "all" || event.status === state.status)
+        && (!query || searchText(event).includes(query));
+      if (card.hidden === match) card.hidden = !match;
+      if (match) shown++;
+    }
+    section.hidden = shown === 0;
+    count += shown;
+  }
+  elements.visibleCount.textContent = count;
+  elements.empty.hidden = count !== 0 || state.events === SEED_BUNDLE.preview;
+  elements.list.hidden = count === 0;
 }
 
 function evidenceClass(level) {
@@ -7038,7 +7099,8 @@ function renderEvent(event) {
 }
 
 function render() {
-  const events = filteredEvents();
+  const events = state.events.slice().sort(state.descending ? byNewest :
+    (a, b) => a.date.localeCompare(b.date) || titleOrder.compare(a.title, b.title));
   const groups = new Map();
   events.forEach((event) => {
     const key = monthKey(event.date);
@@ -7052,21 +7114,17 @@ function render() {
       <div class="month-events">${monthEvents.map(renderEvent).join("")}</div>
     </section>`).join("");
 
-  elements.visibleCount.textContent = events.length;
-  elements.empty.hidden = events.length !== 0;
-  elements.list.hidden = events.length === 0;
-
-  const hosts = new Set();
-  state.events.forEach((event) => (event.sources || []).forEach((source) => {
-    try { hosts.add(new URL(source.url).hostname.replace(/^www\./, "")); } catch { /* Ignore invalid local entries. */ }
-  }));
-  document.querySelector("#stat-total").textContent = state.events.length;
-  document.querySelector("#stat-math").textContent = state.events.filter((event) => event.domain === "math").length;
-  document.querySelector("#stat-cp").textContent = state.events.filter((event) => event.domain === "cp").length;
-  for (const domain of ["algorithms", "physics", "biology"]) {
-    document.querySelector(`#stat-${domain}`).textContent = state.events.filter((event) => event.domain === domain).length;
+  timelineGroups = [...groups.values()].map((items, index) => {
+    const section = elements.list.children[index];
+    const nodes = section.querySelectorAll(".event-card");
+    return { section, cards: items.map((event, i) => ({ event, card: nodes[i] })) };
+  });
+  filterTimeline();
+  if (state.events !== SEED_BUNDLE.preview) {
+    for (const [key, value] of Object.entries(archiveStats(state.events))) {
+      document.querySelector(`#stat-${key}`).textContent = value;
+    }
   }
-  document.querySelector("#stat-sources").textContent = hosts.size;
 }
 
 function showDetail(id) {
@@ -7176,24 +7234,24 @@ function clearFilters() {
   document.querySelectorAll("[data-domain]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.domain === "all")));
   document.querySelector("#status-filter").value = "all";
   document.querySelector("#search-input").value = "";
-  render();
+  filterTimeline();
 }
 
 function bindEvents() {
   document.querySelectorAll("[data-domain]").forEach((button) => button.addEventListener("click", () => {
     state.domain = button.dataset.domain;
     document.querySelectorAll("[data-domain]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-    render();
+    filterTimeline();
   }));
 
   document.querySelector("#status-filter").addEventListener("change", (event) => {
     state.status = event.target.value;
-    render();
+    filterTimeline();
   });
 
   document.querySelector("#search-input").addEventListener("input", (event) => {
     state.search = event.target.value;
-    render();
+    filterTimeline();
   });
 
   document.querySelector("#sort-button").addEventListener("click", (event) => {
@@ -7245,17 +7303,46 @@ function bindEvents() {
   }));
 }
 
+function setArchiveReady(ready) {
+  for (const id of ["add-button", "export-button", "import-input", "edit-event", "delete-event"]) {
+    document.getElementById(id).disabled = !ready;
+  }
+}
+
 async function init() {
   bindEvents();
+  setArchiveReady(false);
+  let currentVersion = 0;
   try {
     database = await openDatabase();
-    await ensureSeedData();
-    state.events = await getEvents();
-    render();
+    currentVersion = await storedVersion();
   } catch (error) {
     console.error(error);
-    elements.list.innerHTML = '<div class="empty-state"><p>本地数据库初始化失败，请使用现代浏览器重试。</p></div>';
-    showToast("本地数据库初始化失败");
+    database = null;
+  }
+  try {
+    if (currentVersion < SEED_VERSION) {
+      if (!currentVersion && SEED_BUNDLE.preview) {
+        state.events = SEED_BUNDLE.preview;
+        render();
+      } else if (currentVersion) {
+        elements.loading.textContent = "正在更新档案，仍可浏览本地记录。";
+        state.events = await getEvents();
+        render();
+      }
+      const seeds = await loadSeeds(currentVersion);
+      if (database) await ensureSeedData(seeds);
+      else state.events = seeds.events;
+    }
+    if (database) state.events = await getEvents();
+    elements.loading.hidden = Boolean(database);
+    if (!database) elements.loading.textContent = "无法访问本地存储，当前仅展示公开档案。";
+    render();
+    setArchiveReady(Boolean(database));
+  } catch (error) {
+    console.error(error);
+    elements.loading.hidden = false;
+    elements.loading.innerHTML = '完整档案暂时无法加载。<a href="">重新加载</a>';
   }
 }
 

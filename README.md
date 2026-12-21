@@ -38,6 +38,10 @@ python3 -m http.server 4173
 
 仓库包含 GitHub Pages 工作流。推送到 GitHub 后，在仓库 Settings → Pages 中将 Source 设为 `GitHub Actions`，后续推送会自动部署。
 
+发布前运行 `node --test tests/*.cjs` 和 `node scripts/build-pages.cjs`。用 `python3 -m http.server 4173 --directory _site` 可在本地预览发布版。构建脚本从 `app.js` 提取种子数据，生成内含样式、交互脚本、统计和最近四条记录的首页。请保留种子区的两行边界注释。
+
+首次访问会另取 `archive.json` 并写入 IndexedDB。同版本回访直接读取本地记录。相邻版本使用 `update.json`，跨版本使用含历史修订的 `history.json`。更新内容时请同步提高 `SEED_VERSION` 并登记新增 ID 和修订前的快照。无需清除浏览器数据。
+
 ## 许可
 
 代码使用 MIT License。站内引用资料仍遵循各原始来源的许可与署名要求。

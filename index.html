@@ -6,8 +6,8 @@
   <meta name="description" content="记录生成式 AI 改变数学、算法、物理、生物研究与算法竞赛的关键里程碑。">
   <meta name="theme-color" content="#151716">
   <title>边界迁移 | AI 科学、算法与竞赛里程碑</title>
-  <link rel="stylesheet" href="styles.css?v=20261122-update">
-  <script src="app.js?v=20261221-research28" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261221-fast28">
+  <script src="app.js?v=20261221-fast28" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#timeline">跳到事件流</a>
@@ -28,13 +28,13 @@
 
     <div class="stat-strip">
       <div class="shell stats" aria-label="档案统计">
-        <div><strong id="stat-total">0</strong><span>条里程碑</span></div>
-        <div><strong id="stat-math">0</strong><span>数学研究</span></div>
-        <div><strong id="stat-algorithms">0</strong><span>算法研究</span></div>
-        <div><strong id="stat-cp">0</strong><span>算法竞赛</span></div>
-        <div><strong id="stat-physics">0</strong><span>物理研究</span></div>
-        <div><strong id="stat-biology">0</strong><span>生物研究</span></div>
-        <div><strong id="stat-sources">0</strong><span>独立来源</span></div>
+        <div><strong id="stat-total">—</strong><span>条里程碑</span></div>
+        <div><strong id="stat-math">—</strong><span>数学研究</span></div>
+        <div><strong id="stat-algorithms">—</strong><span>算法研究</span></div>
+        <div><strong id="stat-cp">—</strong><span>算法竞赛</span></div>
+        <div><strong id="stat-physics">—</strong><span>物理研究</span></div>
+        <div><strong id="stat-biology">—</strong><span>生物研究</span></div>
+        <div><strong id="stat-sources">—</strong><span>独立来源</span></div>
       </div>
     </div>
   </header>
@@ -86,7 +86,7 @@
           <p class="section-index">01 / CHRONICLE</p>
           <h2 id="archive-title">里程碑事件流</h2>
         </div>
-        <p><strong id="visible-count">0</strong> 条符合条件</p>
+        <p><strong id="visible-count">—</strong> 条符合条件</p>
       </div>
 
       <div class="legend" aria-label="证据状态说明">
@@ -95,6 +95,7 @@
         <span><i class="legend-dot community"></i>社区整理 / 复现</span>
       </div>
 
+      <p id="archive-loading" role="status">正在加载完整档案…</p>
       <div class="timeline-list" id="timeline-list" aria-live="polite"></div>
       <div class="empty-state" id="empty-state" hidden>
         <p>没有匹配的里程碑。</p>
