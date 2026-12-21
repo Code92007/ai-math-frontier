@@ -6,8 +6,8 @@
   <meta name="description" content="记录生成式 AI 改变数学、算法、物理、生物研究与算法竞赛的关键里程碑。">
   <meta name="theme-color" content="#151716">
   <title>边界迁移 | AI 科学、算法与竞赛里程碑</title>
-  <link rel="stylesheet" href="styles.css?v=20261221-fast28">
-  <script src="app.js?v=20261221-fast28" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261221-repair28">
+  <script src="app.js?v=20261221-repair28" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#timeline">跳到事件流</a>
@@ -65,18 +65,20 @@
           <span aria-hidden="true">⌕</span>
           <input id="search-input" type="search" placeholder="搜索问题、模型或机构">
         </label>
-        <label class="select-field">
-          <span>类型</span>
-          <select id="status-filter">
-            <option value="all">全部</option>
-            <option value="solved">已解决</option>
-            <option value="progress">实质推进</option>
-            <option value="formalized">形式化</option>
-            <option value="benchmark">基准跨越</option>
-            <option value="community">社区复现</option>
-            <option value="review">待审阅</option>
-          </select>
-        </label>
+        <div class="status-filter">
+          <button class="select-field" id="status-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="status-options">
+            <span>类型</span><span id="status-value">全部</span><span aria-hidden="true">⌄</span>
+          </button>
+          <div class="status-options" id="status-options" role="listbox" aria-label="类型" hidden>
+            <button type="button" role="option" data-status="all" aria-selected="true" tabindex="0">全部</button>
+            <button type="button" role="option" data-status="solved" aria-selected="false" tabindex="-1">已解决</button>
+            <button type="button" role="option" data-status="progress" aria-selected="false" tabindex="-1">实质推进</button>
+            <button type="button" role="option" data-status="formalized" aria-selected="false" tabindex="-1">形式化</button>
+            <button type="button" role="option" data-status="benchmark" aria-selected="false" tabindex="-1">基准跨越</button>
+            <button type="button" role="option" data-status="community" aria-selected="false" tabindex="-1">社区复现</button>
+            <button type="button" role="option" data-status="review" aria-selected="false" tabindex="-1">待审阅</button>
+          </div>
+        </div>
         <button class="sort-button" id="sort-button" type="button" aria-label="切换时间排序" title="切换时间排序">最新优先 ↓</button>
       </div>
     </section>

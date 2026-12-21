@@ -55,3 +55,21 @@ test("data, explicit refresh URLs and other projects bypass the homepage cache",
     assert.equal(visit(() => assert.fail("unexpected request"), url).response, undefined);
   }
 });
+
+test("installing the complete archive retires only this site's preview cache", async () => {
+  const handlers = {}, calls = [], messages = [];
+  const cache = { put: async (key, value) => { assert.equal(await value.text(), 'complete'); calls.push(key); } };
+  const clients = { claim: async () => calls.push('claim'), matchAll: async () => [{postMessage: m => messages.push(m)}] };
+  vm.runInNewContext(worker, {
+    self: { registration: {scope: home}, addEventListener: (name, fn) => handlers[name] = fn,
+      skipWaiting: async () => calls.push('activate'), clients },
+    caches: {open: async name => {assert.equal(name, 'frontier-home:complete:' + home); return cache;},
+      delete: async name => {calls.push(name); return true;}},
+    fetch: async (url, options) => {assert.equal(url, home); assert.equal(options.cache, 'reload');return page('complete');}
+  });
+  let done;
+  handlers.install({waitUntil: p => {done = p;}}); await done;
+  handlers.activate({waitUntil: p => {done = p;}}); await done;
+  assert.deepEqual(calls, [home, 'activate', 'frontier-home:' + home, 'claim']);
+  assert.deepEqual(messages, ['frontier-update']);
+});

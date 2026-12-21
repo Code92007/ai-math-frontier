@@ -1,10 +1,28 @@
 // Only the public, self-contained homepage is cached. Other projects on the
 // same GitHub Pages origin and the user's IndexedDB records are out of scope.
 const home = self.registration.scope;
-const cacheName = "frontier-home:" + home;
+const cacheName = "frontier-home:complete:" + home;
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.add(home)));
+  event.waitUntil((async () => {
+    const response = await fetch(home, { cache: "reload" });
+    if (!response.ok) throw new Error("Homepage unavailable");
+    const cache = await caches.open(cacheName);
+    await cache.put(home, response);
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    // Retire only this site's old preview-only homepage, never browser records.
+    const retired = await caches.delete("frontier-home:" + home);
+    await self.clients.claim();
+    if (retired) {
+      const clients = await self.clients.matchAll({ type: "window" });
+      for (const client of clients) client.postMessage("frontier-update");
+    }
+  })());
 });
 
 self.addEventListener("fetch", event => {

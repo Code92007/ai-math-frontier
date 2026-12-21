@@ -9,13 +9,12 @@ const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 
 function buildPages() {
   const js = read("app.js");
-  const { version, events, migrations, revisions, legacy, stats, preview } = vm.runInNewContext(
+  const { version, events, migrations, revisions, legacy, stats } = vm.runInNewContext(
     js.split("const state =")[0] + `
       ({
         version: SEED_VERSION, events: SEED_EVENTS, migrations: SEED_MIGRATIONS,
         revisions: SEED_REVISIONS, legacy: [...LEGACY_ALGORITHM_DOMAINS],
-        stats: archiveStats(SEED_EVENTS),
-        preview: SEED_EVENTS.slice().sort(byNewest).slice(0, 4)
+        stats: archiveStats(SEED_EVENTS)
       })`, { URL });
   const ids = new Set([...(migrations[version] || []), ...(revisions[version] || []).map(e => e.id)]);
   const changes = events.filter(e => ids.has(e.id));
@@ -23,7 +22,7 @@ function buildPages() {
   assert.equal(new Set(events.map(e => e.id)).size, events.length);
 
   const runtime = js.replace(/\/\/ Begin bundled data[\s\S]*?\/\/ End bundled data/, () =>
-    `const SEED_BUNDLE = ${JSON.stringify({ preview })};\n` +
+    `const SEED_BUNDLE = ${JSON.stringify({ events, migrations, revisions, published: true })};\n` +
     `const LEGACY_ALGORITHM_DOMAINS = new Map(${JSON.stringify(legacy)});`);
   assert.notEqual(runtime, js);
   new vm.Script(runtime);

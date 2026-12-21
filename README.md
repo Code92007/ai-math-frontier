@@ -38,9 +38,9 @@ python3 -m http.server 4173
 
 仓库包含 GitHub Pages 工作流。推送到 GitHub 后，在仓库 Settings → Pages 中将 Source 设为 `GitHub Actions`，后续推送会自动部署。
 
-发布前运行 `node --test tests/*.cjs` 和 `node scripts/build-pages.cjs`。用 `python3 -m http.server 4173 --directory _site` 可在本地预览发布版。构建脚本从 `app.js` 提取种子数据，生成内含样式、交互脚本、统计和最近四条记录的首页。请保留种子区的两行边界注释。
+发布前运行 `node --test tests/*.cjs` 和 `node scripts/build-pages.cjs`。用 `python3 -m http.server 4173 --directory _site` 可在本地预览发布版。构建脚本从 `app.js` 提取种子数据，生成内含样式、交互脚本、统计、完整公开档案和历史迁移数据的首页。请保留种子区的两行边界注释。
 
-首次访问会另取 `archive.json` 并写入 IndexedDB。同版本回访直接读取本地记录。相邻版本使用 `update.json`，跨版本使用含历史修订的 `history.json`。更新内容时请同步提高 `SEED_VERSION` 并登记新增 ID 和修订前的快照。无需清除浏览器数据。
+完整档案随首页一起提供，筛选所有领域和历史年份无需额外请求 JSON。浏览器本地记录按原迁移规则更新，保留编辑、自建记录和删除状态。即使本地存储不可用，完整公开档案仍可浏览。JSON 文件继续发布，兼容旧缓存页面。更新内容时请同步提高 `SEED_VERSION` 并登记新增 ID 和修订前的快照。
 
 发布版会缓存本站公开首页。再次打开时优先显示缓存，后台检查新版并提示「查看更新」。如需直接获取线上页面，可访问带查询参数的首页（例如 `./?latest`）。
 

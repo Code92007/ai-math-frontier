@@ -6913,14 +6913,33 @@ function showToast(message) {
 
 function openDatabase() {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open("boundary-migration", 1);
+    let expired = false;
+    const timeout = setTimeout(() => {
+      expired = true;
+      reject(new Error("本地存储响应超时"));
+    }, 2500);
+    let request;
+    try {
+      request = indexedDB.open("boundary-migration", 1);
+    } catch (error) {
+      clearTimeout(timeout);
+      reject(error);
+      return;
+    }
     request.onupgradeneeded = () => {
       const db = request.result;
       if (!db.objectStoreNames.contains("milestones")) db.createObjectStore("milestones", { keyPath: "id" });
       if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "key" });
     };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      clearTimeout(timeout);
+      if (expired) request.result.close();
+      else resolve(request.result);
+    };
+    request.onerror = () => {
+      clearTimeout(timeout);
+      reject(request.error);
+    };
   });
 }
 
@@ -6946,16 +6965,8 @@ async function storedVersion() {
 }
 
 async function loadSeeds(currentVersion) {
-  // The local checkout works from file://. Pages only fetches data for new or outdated archives.
-  if (SEED_BUNDLE.events) return SEED_BUNDLE;
-  const name = !currentVersion ? "archive" : currentVersion === SEED_VERSION - 1 ? "update" : "history";
-  const response = await fetch(`${name}.json?v=${SEED_VERSION}`);
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  const data = await response.json();
-  if (data.version !== SEED_VERSION || data.from > currentVersion || !Array.isArray(data.events)) {
-    throw new Error("档案版本不匹配");
-  }
-  return data;
+  // The page and its complete archive always come from the same release.
+  return SEED_BUNDLE;
 }
 
 async function ensureSeedData({ events, migrations, revisions }) {
@@ -7059,7 +7070,7 @@ function filterTimeline() {
     count += shown;
   }
   elements.visibleCount.textContent = count;
-  elements.empty.hidden = count !== 0 || state.events === SEED_BUNDLE.preview;
+  elements.empty.hidden = count !== 0;
   elements.list.hidden = count === 0;
 }
 
@@ -7120,10 +7131,8 @@ function render() {
     return { section, cards: items.map((event, i) => ({ event, card: nodes[i] })) };
   });
   filterTimeline();
-  if (state.events !== SEED_BUNDLE.preview) {
-    for (const [key, value] of Object.entries(archiveStats(state.events))) {
-      document.querySelector(`#stat-${key}`).textContent = value;
-    }
+  for (const [key, value] of Object.entries(archiveStats(state.events))) {
+    document.querySelector(`#stat-${key}`).textContent = value;
   }
 }
 
@@ -7232,22 +7241,73 @@ function clearFilters() {
   state.status = "all";
   state.search = "";
   document.querySelectorAll("[data-domain]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.domain === "all")));
-  document.querySelector("#status-filter").value = "all";
+  syncStatusFilter();
   document.querySelector("#search-input").value = "";
   filterTimeline();
 }
 
+function syncStatusFilter() {
+  document.querySelector("#status-value").textContent = STATUS[state.status] || "全部";
+  document.querySelectorAll("[data-status]").forEach(option => {
+    const selected = option.dataset.status === state.status;
+    option.setAttribute("aria-selected", String(selected));
+    option.tabIndex = selected ? 0 : -1;
+  });
+}
+
+function bindStatusFilter() {
+  const toggle = document.querySelector("#status-toggle");
+  const menu = document.querySelector("#status-options");
+  const options = [...menu.querySelectorAll("[data-status]")];
+  const close = (focus = false) => {
+    menu.hidden = true;
+    toggle.setAttribute("aria-expanded", "false");
+    if (focus) toggle.focus({ preventScroll: true });
+  };
+  const open = () => {
+    menu.hidden = false;
+    toggle.setAttribute("aria-expanded", "true");
+    options.find(option => option.dataset.status === state.status).focus({ preventScroll: true });
+  };
+  toggle.addEventListener("click", () => menu.hidden ? open() : close());
+  toggle.addEventListener("keydown", event => {
+    if (["ArrowDown", "ArrowUp"].includes(event.key)) {
+      event.preventDefault();
+      open();
+    }
+  });
+  menu.addEventListener("click", event => {
+    const option = event.target.closest("[data-status]");
+    if (!option) return;
+    state.status = option.dataset.status;
+    syncStatusFilter();
+    close(true);
+    filterTimeline();
+  });
+  menu.addEventListener("keydown", event => {
+    const current = options.indexOf(document.activeElement);
+    const moves = { ArrowDown: (current + 1) % options.length,
+      ArrowUp: (current + options.length - 1) % options.length, Home: 0, End: options.length - 1 };
+    if (Object.hasOwn(moves, event.key)) {
+      event.preventDefault();
+      options[moves[event.key]].focus({ preventScroll: true });
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      close(true);
+    } else if (event.key === "Tab") close();
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".status-filter")) close();
+  });
+}
+
 function bindEvents() {
+  bindStatusFilter();
   document.querySelectorAll("[data-domain]").forEach((button) => button.addEventListener("click", () => {
     state.domain = button.dataset.domain;
     document.querySelectorAll("[data-domain]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
     filterTimeline();
   }));
-
-  document.querySelector("#status-filter").addEventListener("change", (event) => {
-    state.status = event.target.value;
-    filterTimeline();
-  });
 
   document.querySelector("#search-input").addEventListener("input", (event) => {
     state.search = event.target.value;
@@ -7312,41 +7372,37 @@ function setArchiveReady(ready) {
 async function init() {
   bindEvents();
   setArchiveReady(false);
+  state.events = SEED_BUNDLE.events;
+  elements.loading.hidden = true;
+  render();
   let currentVersion = 0;
+  let localReady = false;
   try {
     database = await openDatabase();
     currentVersion = await storedVersion();
-  } catch (error) {
-    console.error(error);
-    database = null;
-  }
-  try {
-    if (currentVersion < SEED_VERSION) {
-      if (!currentVersion && SEED_BUNDLE.preview) {
-        state.events = SEED_BUNDLE.preview;
-        render();
-      } else if (currentVersion) {
-        elements.loading.textContent = "正在更新档案，仍可浏览本地记录。";
-        state.events = await getEvents();
-        render();
-      }
-      const seeds = await loadSeeds(currentVersion);
-      if (database) await ensureSeedData(seeds);
-      else state.events = seeds.events;
+    if (currentVersion) {
+      state.events = await getEvents();
+      render();
+      localReady = true;
     }
-    if (database) state.events = await getEvents();
-    elements.loading.hidden = Boolean(database);
-    if (!database) elements.loading.textContent = "无法访问本地存储，当前仅展示公开档案。";
+    if (currentVersion < SEED_VERSION) {
+      const seeds = await loadSeeds(currentVersion);
+      await ensureSeedData(seeds);
+    }
+    state.events = await getEvents();
     render();
-    setArchiveReady(Boolean(database));
+    localReady = true;
   } catch (error) {
     console.error(error);
     elements.loading.hidden = false;
-    elements.loading.innerHTML = '完整档案暂时无法加载。<a href="">重新加载</a>';
+    elements.loading.textContent = localReady
+      ? "本地档案暂时无法更新，已保留现有记录。"
+      : "本地保存暂不可用，仍可浏览和筛选全部公开档案。";
   }
+  setArchiveReady(localReady);
 }
 
-if (SEED_BUNDLE.preview && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+if (SEED_BUNDLE.published && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
   navigator.serviceWorker.addEventListener("message", event => {
     if (event.data === "frontier-update") document.querySelector("#update-available").hidden = false;
   });
