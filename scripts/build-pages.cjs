@@ -53,7 +53,7 @@ if (require.main === module) {
   const out = path.join(root, "_site");
   fs.mkdirSync(out, { recursive: true });
   for (const name of fs.readdirSync(root)) {
-    if (name.endsWith(".md") || ["assets", "app.js", "styles.css", "LICENSE"].includes(name)) {
+    if (name.endsWith(".md") || ["assets", "app.js", "styles.css", "home-worker.js", "LICENSE"].includes(name)) {
       fs.cpSync(path.join(root, name), path.join(out, name), { recursive: true });
     }
   }

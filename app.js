@@ -7346,4 +7346,13 @@ async function init() {
   }
 }
 
+if (SEED_BUNDLE.preview && typeof navigator !== "undefined" && "serviceWorker" in navigator) {
+  navigator.serviceWorker.addEventListener("message", event => {
+    if (event.data === "frontier-update") document.querySelector("#update-available").hidden = false;
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./home-worker.js").catch(error => console.warn("首页缓存不可用", error));
+  });
+}
+
 init();
