@@ -26,7 +26,16 @@ test("the self-contained page includes every historical event and its migration 
   assert.deepEqual(bundle.events, events);
   assert.deepEqual(bundle.migrations, history.migrations);
   assert.deepEqual(bundle.revisions, history.revisions);
-  assert.equal(events.filter(e => e.domain === "cp").length, 11);
+  assert.equal(events.filter(e => e.domain === "cp").length, 12);
+});
+
+test("the linear subset sum tutorial reaches existing archives through the competition timeline", () => {
+  const id = "cp-2026-umnik-linear-subset-sum";
+  const history = JSON.parse(files["history.json"]);
+  assert.ok(history.migrations[29].includes(id));
+  const tutorial = events.find(e => e.id === id);
+  assert.equal(tutorial.domain, "cp");
+  assert.ok(tutorial.sources.some(s => s.url === "https://codeforces.com/blog/entry/160077"));
 });
 
 test("fresh and outdated clients can load the complete archive even when fetch fails", async () => {

@@ -175,3 +175,7 @@ Alpöge 原卡片补上作者公告、OpenAI 后续发布和独立机检的先�
 ## 2026-12-21 弱 BSD 专题
 
 [五领域更新与独立检查明细](RECENT_RESEARCH_2026-12-21.md)区分任意秩的弱 BSD、低 Selmer 余秩下的完整公式与全局函数域结果。补录 Refit 和宇宙学波函数研究，复查 QOJ 与 Claude Conjectures。种子版本 28，共 220 条。
+
+## 2026-12-24 算法竞赛界补录
+
+新增 Um_nik 于 12 月 22 日发布的 [O(S) 整数子集和教程](https://codeforces.com/blog/entry/160077)。S 为输入正整数的总和。条目记录 dvb1r 使用 ChatGPT 进行赛后研究的经过、算法思路和 CF755F 提交。种子版本 29 共 221 条，其中算法竞赛界 12 条。

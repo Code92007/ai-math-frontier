@@ -14,9 +14,30 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 28;
+const SEED_VERSION = 29;
 // Begin bundled data
 const SEED_EVENTS = [
+{
+  "id": "cp-2026-umnik-linear-subset-sum",
+  "domain": "cp",
+  "date": "2026-12-22",
+  "title": "Um_nik 详解如何用 O(S) 时间求出所有可达子集和",
+  "status": "community",
+  "evidenceLevel": "community",
+  "actor": "Um_nik（教程与实现） · dvb1r（赛后研究） · Ferume（转介）",
+  "model": "ChatGPT（据原帖致谢）",
+  "summary": "S 是输入正整数的总和。每加入一个数，算法只找这一轮新出现的子集和。从第二轮起，这些和可以分成若干等差数列，公差就是上一个加入的数。利用子集与补集的对称性，上一轮的每个新和只需给出两个候选起点。",
+  "impact": "从候选起点沿等差数列枚举，遇到已记录或不可达的和就停。各轮新增的和互不重复，合计至多 S 个，因此总耗时为 O(S)。按输入的二进制长度衡量，这仍是伪多项式算法。dvb1r 赛后用 ChatGPT 研究此题，Ferume 将解法介绍给 Um_nik。原帖未确定算法首创者。",
+  "before": "竞赛常用 bitset 优化 O(S√S / ω)，ω 为机器字长",
+  "after": "确定性 O(S) 时间、O(S) 空间",
+  "featured": true,
+  "sources": [
+    {"title":"Um_nik · Integer Subset Sum in O(S)","url":"https://codeforces.com/blog/entry/160077","type":"Codeforces 教程、证明与致谢"},
+    {"title":"dvb1r 分享的 ChatGPT 回答","url":"https://chatgpt.com/s/t_6b28d699641881918e995e8585d3b9a6","type":"原帖所引 · 俄文"},
+    {"title":"Um_nik 在 CF755F 中的 O(S) 实现","url":"https://codeforces.com/contest/755/submission/403183877","type":"原帖所列提交"},
+    {"title":"errorgorn · Subset Sum Speedup 1","url":"https://codeforces.com/blog/entry/98663","type":"竞赛做法对照"}
+  ]
+},
 {
   "id": "math-2026-openai-weak-bsd",
   "domain": "math",
@@ -6109,6 +6130,7 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  29: ["cp-2026-umnik-linear-subset-sum"],
   28: ["math-2026-openai-weak-bsd", "algorithms-2026-refit-mapf", "physics-2026-cosmological-wavefunction"],
   27: ["biology-2026-claude-conjectures", "math-2026-brocard-ramanujan-lean", "math-2026-aftd-open-formal-research", "math-2026-rocq4all-checker", "algorithms-2026-ecdlp-lhalf-claims", "algorithms-2026-binary-field-dlog-polynomial", "math-2026-granville-carmichael-prose", "physics-2026-discoverphysics-worlds"],
   26: [
