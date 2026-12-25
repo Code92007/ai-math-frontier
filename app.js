@@ -14,9 +14,267 @@ const EVIDENCE = {
   community: "社区整理 / 复现",
 };
 
-const SEED_VERSION = 29;
+const SEED_VERSION = 30;
 // Begin bundled data
 const SEED_EVENTS = [
+{
+  "id": "math-2026-granville-abcd",
+  "domain": "math",
+  "date": "2026-12-24",
+  "title": "Granville 与 Claude 推广多项 abc 型不等式，AxiomMath 公开 Lean 工程",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Andrew Granville / AxiomMath",
+  "model": "Claude 为主、ChatGPT 辅助；AxiomProver 形式化",
+  "summary": "预印本声称：n+1 个非零整数的本原零和元组，在适当代数例外集外满足 1+ε 的根基指数界；只排除真子和为零时，得到 n(n−1)/2+ε。四项两两互素时可改进到 2+ε，并给出高次幂方程的有限性应用。",
+  "impact": "作者提出问题，Claude 主要完成证明工作，AxiomMath 另作形式化。仓库报告主结果仅依赖三项标准公理，但部分猜想只证指定层级，一条附注仍以 Alpöge 的公告界为前提。不能删去例外集或互素条件。本站未独立重建，也未审定最新版论文与全部 Lean 定义的对应。",
+  "before": "从三项 abc 与 Vojta 向多项零和估计推广",
+  "after": "不同条件下的多项根基界 / 作者形式化",
+  "featured": true,
+  "sources": [
+    {
+      "title": "The abc…d-conjecture and beyond",
+      "url": "https://hexagonmath.org/2612.06917v1",
+      "type": "作者首版 · 2026-12-24"
+    },
+    {
+      "title": "AxiomMath：结果对应、已证层级及条件附注",
+      "url": "https://github.com/AxiomMath/AbcDConjecture",
+      "type": "公开 Lean 工程 · 本站未重建"
+    }
+  ]
+},
+{
+  "id": "algorithms-2026-doppio-machine-code-checker",
+  "domain": "algorithms",
+  "date": "2026-12-24",
+  "title": "Doppio 将证明检查器的保证延伸到 x86-64 可执行字节",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Lean / Doppio 项目团队",
+  "model": "人类引导的 AI 代理直接编写汇编、算法及 Lean 证明",
+  "summary": "项目公开 AI 直接编写的汇编检查器和针对固定二进制文件的 Doppio.sound：在所列机器与系统模型下，接受意味着输入获 con-leche 规则认可，并满足所述模型一致性结论。项目报告单 CPU 检查 Mathlib 导出用时 55.76 秒、峰值内存 10.65 GiB。",
+  "impact": "性能来自 12 月 24 日、单个 EPYC vCPU 与预热文件缓存的项目测试。证明依赖处理器、Linux 启动和读文件模型、集合论及 Lean 可信基础；正确接受导出文件不保证包含用户本想检查的命题。项目为实验预览，本站未执行二进制或重建证明。",
+  "before": "高级语言检查器的证明未涵盖编译与运行环节",
+  "after": "固定机器码的形式保证 / 项目报告基准",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Doppio：主定理、机器模型、基准与限制",
+      "url": "https://github.com/leanprover/doppio",
+      "type": "作者源码及 2026-12-24 基准"
+    },
+    {
+      "title": "可读说明：What you trust 与 Limits",
+      "url": "https://raw.githubusercontent.com/leanprover/doppio/main/README.md",
+      "type": "固定二进制、导出语义及可信基础"
+    }
+  ]
+},
+{
+  "id": "math-2026-quantum-topology-golden-library",
+  "domain": "math",
+  "date": "2026-12-23",
+  "title": "Jordan 与 Anthropic 发布量子拓扑形式化库及定义审计工具",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "David Jordan / Shayne Longpre / Agnes Beaudry / Nima Afkhami-Jeddi / Anthropic 团队",
+  "model": "Claude 代理团队（公告未逐项列模型版本）",
+  "summary": "团队报告量子拓扑库含 385 项地标定理、36 项高层猜想陈述，并公开来源编目、定义锁定、测试与审计流程。重点在检验 Lean 定义是否对应文献，涵盖配边假设和几何 Langlands 等既有研究。",
+  "impact": "这些是既有数学的形式化与基础设施，不等于新解 385 个开放问题。公告对外部库的机器审计标记为疑似问题，尚未经人工确认；不能据此宣称原结果被推翻。本站未重建数千万行工程；公开规模与工具效果属于作者报告，保留独立语义审阅的边界。",
+  "before": "形式化新定义的含义与文献对应难以规模检查",
+  "after": "量子拓扑公共库 / 定义锁定和审计流程",
+  "featured": true,
+  "sources": [
+    {
+      "title": "David Jordan：Tools for building a golden library",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "type": "作者及机构说明 · 2026-12-23"
+    },
+    {
+      "title": "公告所指量子拓扑库固定版本",
+      "url": "https://github.com/formal-math-library/quantum-topology/tree/4934c65",
+      "type": "源码链接 · 本次未成功完整读取"
+    }
+  ]
+},
+{
+  "id": "math-2026-axiom-partition-parity",
+  "domain": "math",
+  "date": "2026-12-22",
+  "title": "AxiomMath 发布分拆函数奇偶计数新下界，Lean 明列外部输入",
+  "status": "formalized",
+  "evidenceLevel": "reported",
+  "actor": "Axiom Math 研究团队",
+  "model": "AxiomProver（人类与 AI 协作，作者称自主形式化）",
+  "summary": "作者声称分拆数 p(n) 的奇偶两类较小计数 N(X) 满足 N(X) ≫ X^(3/4)/(√log X·log log X)。另区分一致截止点与无穷多个截止点，后者可达指数至少 (1+√5)/4≈0.809。配套工程列出 29 项编号结果。",
+  "impact": "0.809 是沿任意大截止点的指数，不能改成所有充分大 X 的一致界。Lean 目标签名保留模形式、有效素数估计等文献假设，具体输入按结果矩阵列出；仅用标准逻辑公理不表示这些假设均已内部证明。本站未重建或取得独立审阅，不宣称奇偶各半猜想已解决。",
+  "before": "分拆数奇偶计数的定量下界",
+  "after": "改进对数因子 / 次序列指数与条件形式化",
+  "featured": true,
+  "sources": [
+    {
+      "title": "The Parity of the Partition Function and the Arithmetic of Eta Powers",
+      "url": "https://hexagonmath.org/2612.06195v1",
+      "type": "作者首版 · 2026-12-22"
+    },
+    {
+      "title": "EtaPowers：目标、依赖及验证说明",
+      "url": "https://github.com/AxiomMath/EtaPowers",
+      "type": "29 项结果及 challenge"
+    },
+    {
+      "title": "DEPARTURES：签名中的文献假设与差异",
+      "url": "https://raw.githubusercontent.com/AxiomMath/EtaPowers/main/DEPARTURES.md",
+      "type": "作者形式化边界"
+    }
+  ]
+},
+{
+  "id": "biology-2026-isman-robotic-ultrasound",
+  "domain": "biology",
+  "date": "2026-12-22",
+  "title": "IS-MAN 机器人超声发表双中心前瞻性研究，保留人工监督",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "IS-MAN / SonoMind 研究团队（中山大学附属第一医院等）",
+  "model": "Qwen3 系列 / SonoMind 多代理与专用机器人控制",
+  "summary": "Nature Biomedical Engineering 报告 301 人双中心前瞻性随机交叉诊断研究。系统结合机器人探头控制、扫描规划、影像分析和报告，在甲状腺检查中扫描成功率为 91.7%，获得影像支持的结节风险分层 AUC 为 0.849。",
+  "impact": "这是受监督的流程自主性，存在扫描失败，成功率不等于诊断准确率。风险分层参考由独立超声专家建立，不是所有病例的病理确诊；肝脏和颈动脉扩展评测也不能直接继承甲状腺临床证据。结果限于研究人群及条件，本站未独立复现实验。",
+  "before": "超声采集及解释依赖熟练操作者",
+  "after": "真实参与者的受监督机器人检查 / 前瞻性评价",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Large-scale clinical validation of a large language model-driven embodied intelligence system for autonomous robotic ultrasound",
+      "url": "https://www.nature.com/articles/s41551-026-01856-8",
+      "type": "原始研究 · 2026-12-22"
+    },
+    {
+      "title": "研究 PDF：摘要、参照标准与失败病例",
+      "url": "https://www.nature.com/articles/s41551-026-01856-8.pdf",
+      "type": "同行评议论文 · 研究条件下证据"
+    },
+    {
+      "title": "IS-MAN 作者代码",
+      "url": "https://github.com/MedAI-UAIX/IS-MAN",
+      "type": "公开代码；个体临床数据有访问限制"
+    }
+  ]
+},
+{
+  "id": "physics-2026-claude-cal-axion-design",
+  "domain": "physics",
+  "date": "2026-12-22",
+  "title": "Safdi 与 Claude 开放轴子探测器仿真软件，推动 CAL 实验设计",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Ben Safdi / UC Berkeley CAL 合作团队",
+  "model": "Claude（所读公告未统一列明版本）",
+  "summary": "团队公开 axionMultiPhysics 多物理场有限元软件，用于磁体、拾取回路及噪声模型的联合优化，支持 CAL 等轴子探测器设计。作者称新设计有望降低大型实验成本，半米原型正在建设，计划于 2027 年初运行。",
+  "impact": "这是实验设计和软件进展，尚无轴子探测信号。成本节省属于设计估算；仓库将多项功能标为 alpha 或 beta，验证范围按模块而异。公告也披露代理把自行选择误当成人类要求的失败模式。本站未复跑数值基准或验证硬件性能。",
+  "before": "专有仿真与分散的探测器优化流程",
+  "after": "开放仿真 / CAL 原型与全尺寸设计支持",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Ben Safdi：Claude 与 CAL 实验的协作及限制",
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "type": "作者说明 · 2026-12-22"
+    },
+    {
+      "title": "axionMultiPhysics：源码、验证和 alpha / beta 状态",
+      "url": "https://github.com/bsafdi/axionMultiPhysics",
+      "type": "作者科学软件"
+    }
+  ]
+},
+{
+  "id": "physics-2026-ada-hamiltonian-chiral-lattice",
+  "domain": "physics",
+  "date": "2026-12-21",
+  "title": "Craig 与 GPT-Ada 提出连续时间的手征格点 Hamiltonian 构造",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "Nathaniel Craig / OpenAI Voyager",
+  "model": "GPT-Ada；人类主写正文、AI 主写补充材料并交叉编辑",
+  "summary": "新预印本在三维空间格点、连续时间中构造手征规范理论，以保持规范对称的相互作用给镜像费米子开隙。以三代 SU(5) 为主要例子，给出严格的存在原理构造及更接近可模拟参数的另一构造，推进实时演化研究。",
+  "impact": "严格构造限于充分弱的非零规范耦合及极端参数选择；第二构造的可模拟性以数值和弱耦合估计支持，测试并不全面。不能写成已完成任意参数下的标准模型实时模拟或解决所有连续极限。本站读取摘要、正文结论和 AI 披露，未审定 224 页完整证明或重建形式材料。日期取 12 月 21 日发布。",
+  "before": "此前欧氏格点候选定义仍有实时重建障碍",
+  "after": "连续时间 Hamiltonian / 原理证明和数值构造",
+  "featured": true,
+  "sources": [
+    {
+      "title": "Hamiltonian Formulation of Chiral Lattice Gauge Theories",
+      "url": "https://cdn.openai.com/pdf/e30847dd-30ae-4b10-94c2-d0797c97be47/hamiltonian-formulation-of-chiral-lattice-gauge-theories.pdf",
+      "type": "Nathaniel Craig 原始预印本"
+    },
+    {
+      "title": "官方发布：与此前欧氏格点工作的差别",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "type": "2026-12-21 · 两项物理研究"
+    }
+  ]
+},
+{
+  "id": "physics-2026-frontier-desitter-m-theory",
+  "domain": "physics",
+  "date": "2026-12-18",
+  "title": "De Luca、Silverstein、Torroba 与 GPT-Ada 给出 M 理论 de Sitter 模型",
+  "status": "review",
+  "evidenceLevel": "reported",
+  "actor": "G. Bruno De Luca / Eva Silverstein / Gonzalo Torroba",
+  "model": "OpenAI GPT-Ada",
+  "summary": "预印本给出显式 M 理论紧致化模型，结合通量、局域源与 Casimir 能量得到亚稳的正能局部极小值。团队以数值与解析估计研究均匀及 Kaluza–Klein 方向的稳定性，并公开 Python 计算与部分 Lean 材料。",
+  "impact": "结论依赖局域源匹配、响应及有效场论幂次计数等假设，未构成我们宇宙的实验证实。Lean 主要核对壁面向量丛等选定性质，不等于完整 M 理论模型已机检。本站未重跑；日期为 12 月 18 日首投，21 日机构发布是后续介绍。",
+  "before": "量子引力中可控制的加速膨胀模型构造",
+  "after": "有明确假设的亚稳 de Sitter 模型",
+  "featured": true,
+  "sources": [
+    {
+      "title": "A Frontier de Sitter model in M theory：首投和假设",
+      "url": "https://arxiv.org/abs/2612.30255",
+      "type": "作者首投 · 2026-12-18"
+    },
+    {
+      "title": "数值、参考数据及所选 Lean 证明",
+      "url": "https://github.com/gbdl/ds-frontier",
+      "type": "作者复现材料 · 本站未重跑"
+    },
+    {
+      "title": "GPT-Ada 协作与稳定性检验说明",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "type": "官方后续说明 · 2026-12-21"
+    }
+  ]
+},
+{
+  "id": "physics-2026-gptc-ptpb3bi-superconductor",
+  "domain": "physics",
+  "date": "2026-12-16",
+  "title": "GP-Tc 预测新超导候选 PtPb₃Bi，合成测得约 2.98 K 转变",
+  "status": "progress",
+  "evidenceLevel": "reported",
+  "actor": "Cornell / Princeton / MIT 等；Eun-Ah Kim、Leslie Schoop 团队",
+  "model": "GP-Tc 专用统计学习模型；AI 文献检索",
+  "summary": "研究以晶体局域图结构和电子亲和能差等特征训练 GP-Tc，预测 PtPb₃Bi 在 2.93 K 转为超导。Princeton 团队合成晶体并测得约 2.98 K 的转变，磁性和电学测量提供体超导证据。",
+  "impact": "本条为 12 月 16 日发表研究的历史补录。一个命中候选与邻近家族的实验，不意味着目录中逾千项预测均已验证，也不构成所有超导机理的统一解释。模型输出含不确定性；本站核对原论文信息及所属机构报告，未复做测量。",
+  "before": "材料候选的预测缺少同一候选的定量测量闭环",
+  "after": "结构驱动预测 / 合成与低温测量相符",
+  "featured": false,
+  "sources": [
+    {
+      "title": "Electron-affinity difference distributions as an organizing principle for superconductivity and the discovery of PtPb3Bi",
+      "url": "https://www.nature.com/articles/s41563-026-02819-9",
+      "type": "原始论文 · 2026-12-16"
+    },
+    {
+      "title": "Cornell：预测温度、合成与测量细节",
+      "url": "https://news.cornell.edu/stories/2026/12/chemical-clue-leads-custom-ai-model-new-family-superconductors",
+      "type": "所属机构研究报告 · 2026-12-16"
+    }
+  ]
+},
 {
   "id": "cp-2026-umnik-linear-subset-sum",
   "domain": "cp",
@@ -1259,13 +1517,13 @@ const SEED_EVENTS = [
   "id": "math-2026-deepmind-formal-papers-paperlib",
   "domain": "math",
   "date": "2026-12-04",
-  "title": "Google 论文形式化目录更新：当前开放快照列 24,807 篇",
+  "title": "Google 论文形式化目录：12 月 25 日开放快照列 24,834 篇",
   "status": "formalized",
   "evidenceLevel": "reported",
   "actor": "Google DeepMind / Formal Papers / PaperLib",
   "model": "AI 自动形式化系统；所查样例标注 Gemini 4",
-  "summary": "Formal Papers 将既有数学与计算机科学文献转为 Lean 4 工程，并共享 PaperLib。传播中的规模约 28,000 篇；本站此前读取的 12 月 8 日目录快照列 25,024 篇，本轮读取的 12 月 10 日 13:24:16 UTC 快照列 24,807 篇已开放条目。目录会变化，需保留快照与开放口径。",
-  "impact": "两个已开放目录快照相差 217 篇，本站未核实删减原因，不能据此断言这些论文被撤回或证明错误。该项目是既有文献的实验性形式化，不是新解数万问题；无 sorry 的检查仍需核对命题翻译和 megatheorem 额外公理。样例标注 agent-reviewed，作者未被联系；本站未批量重建。原事件日期与主仓库创建日保留。",
+  "summary": "Formal Papers 将既有数学与计算机科学文献转为 Lean 4 工程并共享 PaperLib。开放目录曾在 12 月 8 日列 25,024 篇、10 日列 24,807 篇；本轮读取 12 月 25 日 08:27:15 UTC 快照列 24,834 篇。不同快照与传播中的“约 2.8 万篇”须分开。",
+  "impact": "相对前次已记录规模增加 27 篇，目录变化原因未逐篇核实，不按新解决问题数计算。12 月 23 日 Anthropic 将该库列入语义审计对象；机器标记的疑似定义／文献对应问题尚未经人工确认，不能写成证明已推翻。仍须核对 megatheorem 额外公理和命题翻译；本站未批量重建。",
   "before": "研究论文逐篇形式化 / 背景理论重复建设",
   "after": "数万篇实验性形式化 + 共享 PaperLib",
   "featured": true,
@@ -1276,14 +1534,19 @@ const SEED_EVENTS = [
       "type": "一手资料 · 实验性 AI 形式化"
     },
     {
-      "title": "官方目录统计快照：paper_count = 24807",
+      "title": "官方目录快照：paper_count = 24834",
       "url": "https://google-deepmind.github.io/formal-papers/data/manifest.json",
-      "type": "本轮读取 · built_at 2026-12-10T13:24:16Z；上轮 25024"
+      "type": "本轮直接读取 · built_at 2026-12-25T08:27:15Z"
     },
     {
       "title": "样例元数据：模型、标准公理及 agent-reviewed",
       "url": "https://github.com/google-deepmind/formal-papers-2024/blob/main/arxiv/2407.14091/formalization.yaml",
       "type": "单篇样例 · 不代表全库均无额外公理"
+    },
+    {
+      "title": "Anthropic 的形式化语义审计及未确认限制",
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "type": "2026-12-23 · 疑似问题非人工确认"
     }
   ]
 },
@@ -2524,7 +2787,7 @@ const SEED_EVENTS = [
   "actor": "Nathaniel Craig / GPT-6 Astra / 外部格点理论专家",
   "model": "GPT-6 Astra",
   "summary": "Craig 的预印本提出四维欧氏格点上、包含标准模型的一类非阿贝尔手征规范理论的规范不变 overlap 费米子测度。11 月 15 日作者详述与 Astra 的协作：人类提出逐级细化格点的策略，模型推进构造、收敛论证及详细证明，外部专家参与提问和检查。",
-  "impact": "这是有限格距与可容许规范场条件下的候选定义。作者明确有限格距的反射正性、实用模拟及连续极限仍需研究，不能写成完整连续时空标准模型或 Yang–Mills 质量间隙已解决。与本站 QCD 存在性公告属于不同研究产物。日期采用 10 月 6 日预印本首发，11 月 15 日为后续作者说明；附录有形式化材料说明，本站未独立编译。",
+  "impact": "这是有限格距、可容许规范场下的欧氏候选定义；反射正性、实用模拟和连续极限的原有限制保留。12 月 21 日 Craig 与 GPT-Ada 另公开空间格点、连续时间的 Hamiltonian 构造，作为不同后续条目收录，不回写成原论文已解决实时模拟。与 QCD 存在性、Yang–Mills 质量间隙也不同。本站未独立编译或审定完整证明。",
   "before": "手征理论的格点费米子测度难题",
   "after": "有限格距的候选定义 / 后续审阅",
   "featured": true,
@@ -2538,6 +2801,11 @@ const SEED_EVENTS = [
       "title": "Craig：A step toward defining the Standard Model on a lattice",
       "url": "https://openai.com/index/step-toward-defining-the-standard-model/",
       "type": "作者研究说明 · 2026-11-15"
+    },
+    {
+      "title": "后续：连续时间 Hamiltonian 与 GPT-Ada",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "type": "2026-12-21 · 不同研究产物"
     }
   ]
 },
@@ -6130,6 +6398,7 @@ const SEED_EVENTS = [
 ];
 
 const SEED_MIGRATIONS = {
+  30: ["math-2026-granville-abcd", "algorithms-2026-doppio-machine-code-checker", "math-2026-quantum-topology-golden-library", "math-2026-axiom-partition-parity", "biology-2026-isman-robotic-ultrasound", "physics-2026-claude-cal-axion-design", "physics-2026-ada-hamiltonian-chiral-lattice", "physics-2026-frontier-desitter-m-theory", "physics-2026-gptc-ptpb3bi-superconductor"],
   29: ["cp-2026-umnik-linear-subset-sum"],
   28: ["math-2026-openai-weak-bsd", "algorithms-2026-refit-mapf", "physics-2026-cosmological-wavefunction"],
   27: ["biology-2026-claude-conjectures", "math-2026-brocard-ramanujan-lean", "math-2026-aftd-open-formal-research", "math-2026-rocq4all-checker", "algorithms-2026-ecdlp-lhalf-claims", "algorithms-2026-binary-field-dlog-polynomial", "math-2026-granville-carmichael-prose", "physics-2026-discoverphysics-worlds"],
@@ -6183,6 +6452,67 @@ const SEED_MIGRATIONS = {
 
 // Apply factual corrections only to untouched seeds; preserve edits and deletions.
 const SEED_REVISIONS = {
+  30: [
+  {
+    "id": "math-2026-deepmind-formal-papers-paperlib",
+    "domain": "math",
+    "date": "2026-12-04",
+    "title": "Google 论文形式化目录更新：当前开放快照列 24,807 篇",
+    "status": "formalized",
+    "evidenceLevel": "reported",
+    "actor": "Google DeepMind / Formal Papers / PaperLib",
+    "model": "AI 自动形式化系统；所查样例标注 Gemini 4",
+    "summary": "Formal Papers 将既有数学与计算机科学文献转为 Lean 4 工程，并共享 PaperLib。传播中的规模约 28,000 篇；本站此前读取的 12 月 8 日目录快照列 25,024 篇，本轮读取的 12 月 10 日 13:24:16 UTC 快照列 24,807 篇已开放条目。目录会变化，需保留快照与开放口径。",
+    "impact": "两个已开放目录快照相差 217 篇，本站未核实删减原因，不能据此断言这些论文被撤回或证明错误。该项目是既有文献的实验性形式化，不是新解数万问题；无 sorry 的检查仍需核对命题翻译和 megatheorem 额外公理。样例标注 agent-reviewed，作者未被联系；本站未批量重建。原事件日期与主仓库创建日保留。",
+    "before": "研究论文逐篇形式化 / 背景理论重复建设",
+    "after": "数万篇实验性形式化 + 共享 PaperLib",
+    "featured": true,
+    "sources": [
+      {
+        "title": "官方仓库：项目范围、megatheorem 与准确性说明",
+        "url": "https://github.com/google-deepmind/formal-papers",
+        "type": "一手资料 · 实验性 AI 形式化"
+      },
+      {
+        "title": "官方目录统计快照：paper_count = 24807",
+        "url": "https://google-deepmind.github.io/formal-papers/data/manifest.json",
+        "type": "本轮读取 · built_at 2026-12-10T13:24:16Z；上轮 25024"
+      },
+      {
+        "title": "样例元数据：模型、标准公理及 agent-reviewed",
+        "url": "https://github.com/google-deepmind/formal-papers-2024/blob/main/arxiv/2407.14091/formalization.yaml",
+        "type": "单篇样例 · 不代表全库均无额外公理"
+      }
+    ]
+  },
+  {
+    "id": "physics-2026-craig-chiral-lattice",
+    "domain": "physics",
+    "date": "2026-10-06",
+    "title": "Craig 与 GPT-6 Astra 提出标准模型的候选手征格点定义",
+    "status": "review",
+    "evidenceLevel": "reported",
+    "actor": "Nathaniel Craig / GPT-6 Astra / 外部格点理论专家",
+    "model": "GPT-6 Astra",
+    "summary": "Craig 的预印本提出四维欧氏格点上、包含标准模型的一类非阿贝尔手征规范理论的规范不变 overlap 费米子测度。11 月 15 日作者详述与 Astra 的协作：人类提出逐级细化格点的策略，模型推进构造、收敛论证及详细证明，外部专家参与提问和检查。",
+    "impact": "这是有限格距与可容许规范场条件下的候选定义。作者明确有限格距的反射正性、实用模拟及连续极限仍需研究，不能写成完整连续时空标准模型或 Yang–Mills 质量间隙已解决。与本站 QCD 存在性公告属于不同研究产物。日期采用 10 月 6 日预印本首发，11 月 15 日为后续作者说明；附录有形式化材料说明，本站未独立编译。",
+    "before": "手征理论的格点费米子测度难题",
+    "after": "有限格距的候选定义 / 后续审阅",
+    "featured": true,
+    "sources": [
+      {
+        "title": "A gauge-invariant measure for lattice chiral fermions",
+        "url": "https://arxiv.org/abs/2610.09093",
+        "type": "原始预印本 · 2026-10-06"
+      },
+      {
+        "title": "Craig：A step toward defining the Standard Model on a lattice",
+        "url": "https://openai.com/index/step-toward-defining-the-standard-model/",
+        "type": "作者研究说明 · 2026-11-15"
+      }
+    ]
+  }
+],
   27: [
   {
     "id": "math-2026-openai-effective-zilber-pink",
